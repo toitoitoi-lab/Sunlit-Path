@@ -177,7 +177,7 @@ hr.sep{border:0;border-top:2px dashed var(--line);margin:.8rem 0}
 .pdot{min-width:2.2rem;height:2.2rem;border-radius:1.1rem;border:2px solid var(--line);background:var(--panel2);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
 .pdot.done{border-color:var(--you);color:var(--you)}
 .pdot.on{background:var(--go);border-color:var(--go);color:var(--bg)}
-.rgrow{margin-top:.7rem}.rgbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}.rgbtns .b{min-width:4.2rem;font-size:1.1rem}.rgnow{margin-top:.7rem;font-size:1.3rem;font-weight:700;color:var(--accent,#ffd23f)}
+.rgrow{margin-top:.7rem}.rgbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}.rgbtns .b{min-width:4.2rem;font-size:1.1rem}.rgbtns .rgguest{margin-left:.6rem}.rgnow{margin-top:.7rem;font-size:1.3rem;font-weight:700;color:var(--accent,#ffd23f)}
 .trip .tripcities{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
 .trip .tripregs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
 .trip .tripbox{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:.7rem;align-items:start}
@@ -198,7 +198,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.28";
+var VERSION="v0.29";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -2513,14 +2513,19 @@ function vTeacher(){
     (r.fileId?(S.imgs[r.fileId]?'<img class="photo" src="'+S.imgs[r.fileId]+'" alt="">':'<button class="b sm" data-a="img" data-v="'+h(r.fileId)+'">見る</button>'):"")+'</td></tr>';}).join("")+'</table>');
  return bar(L("h_teacher"),"新しい順に200件")+'<div class="main"><div class="row"><button class="b go" data-a="build">集計する（学んだ日・成績素点・学びの記録）</button><span class="dim">毎晩も自動で集計します。結果はスプレッドシートの grades・grades_detail・days に入ります。重みや期間は settings で変えられます。</span></div><div class="row"><button class="b" data-a="treload">'+L("reload")+'</button><span class="dim">画面に出るのはクラスとニックネームだけです。手順の「t4-2」はテーマ4の手順2。生徒のノート（Google ドキュメント）はドライブの Sunlit_Path_records にあります。</span></div>'+body+'</div>';
 }
+var RG_ROLES=["生徒","保護者","教員","支援者","校外生"];
+function rgLabel(R){return R.g===9?"ゲスト（"+RG_ROLES[R.r-1]+"）":R.g+"年"+R.c+"組"+R.n+"番";}
 function vRegister(){
- /* v0.28：学年・クラス・出席番号をボタンで選んでから、ニックネームを入れる。クラスの欄には「1年3組5番」の形で残す */
- var R=S.rg||(S.rg={}),row=function(k,lab,n,unit){var b="";for(var i=1;i<=n;i++)b+='<button class="b'+(R[k]===i?" on":"")+'" data-a="rgsel" data-v="'+k+i+'">'+i+unit+'</button>';return '<div class="rgrow"><b>'+lab+'</b><div class="rgbtns">'+b+'</div></div>';};
- var ok=R.g&&R.c&&R.n;
+ /* v0.28：学年・クラス・出席番号をボタンで選んでから、ニックネームを入れる。クラスの欄には「1年3組5番」の形で残す
+    v0.29：学年に「ゲスト」。ゲストを選ぶと、クラス・出席番号のかわりに「立場」を選ぶ。クラスの欄には「ゲスト（保護者）」の形で残す */
+ var R=S.rg||(S.rg={}),row=function(k,lab,n,unit,extra){var b="";for(var i=1;i<=n;i++)b+='<button class="b'+(R[k]===i?" on":"")+'" data-a="rgsel" data-v="'+k+i+'">'+i+unit+'</button>';return '<div class="rgrow"><b>'+lab+'</b><div class="rgbtns">'+b+(extra||"")+'</div></div>';};
+ var guest=R.g===9,roles=RG_ROLES.map(function(r,i){return '<button class="b'+(R.r===i+1?" on":"")+'" data-a="rgsel" data-v="r'+(i+1)+'">'+r+'</button>';}).join("");
+ var ok=guest?R.r:(R.g&&R.c&&R.n);
  return bar("Sunlit Path","初めに")+'<div class="main"><div class="route"><div class="card"><div class="big">はじめに、自分のことを選ぼう</div>'+
-  row("g","① 学年",3,"年")+row("c","② クラス",8,"組")+row("n","③ 出席番号",8,"番")+
-  (ok?'<div class="rgnow">'+R.g+'年 '+R.c+'組 '+R.n+'番</div>':'<div class="dim">①②③を、それぞれ1つずつ押してください。</div>')+
-  '<div class="big" style="margin-top:1rem">④ 自分のニックネームをどうぞ</div><div>本当の名前は入れません。あとで変えられるのは先生だけです。</div>'+
+  row("g","① 学年",3,"年",'<button class="b rgguest'+(guest?" on":"")+'" data-a="rgsel" data-v="g9">ゲスト</button>')+
+  (guest?'<div class="rgrow"><b>② 立場</b><div class="rgbtns">'+roles+'</div></div>':row("c","② クラス",8,"組")+row("n","③ 出席番号",8,"番"))+
+  (ok?'<div class="rgnow">'+rgLabel(R)+'</div>':'<div class="dim">'+(guest?"①②を、それぞれ1つずつ押してください。":"①②③を、それぞれ1つずつ押してください。")+'</div>')+
+  '<div class="big" style="margin-top:1rem">'+(guest?"③":"④")+' 自分のニックネームをどうぞ</div><div>本当の名前は入れません。あとで変えられるのは先生だけです。</div>'+
   '<div style="margin-top:.6rem"><input type="text" id="rn" maxlength="12" placeholder="ニックネーム" value="'+h(R.nick||"")+'"></div>'+
   '<div class="row" style="margin-top:.8rem"><div class="sp"></div><button class="b go" data-a="reg"'+(ok?"":" disabled")+'>'+L("ok")+'</button></div></div></div></div>';
 }
@@ -2926,8 +2931,8 @@ var ACT={
  treload:function(){S.tlist=null;run("teacherList",null,function(r){S.tlist=r||[];render();});},
  rgsel:function(d){var R=S.rg||(S.rg={});var el=$("rn");if(el)R.nick=el.value;R[d.v.charAt(0)]=+d.v.slice(1);},
  reg:function(){
-  var R=S.rg||{};if(!(R.g&&R.c&&R.n)){toast("学年・クラス・出席番号を選んでください");return false;}
-  var n=$("rn").value.trim(),c=R.g+"年"+R.c+"組"+R.n+"番";if(!n){toast("ニックネームを入れてください");return false;}
+  var R=S.rg||{};if(R.g===9?!R.r:!(R.g&&R.c&&R.n)){toast(R.g===9?"立場を選んでください":"学年・クラス・出席番号を選んでください");return false;}
+  var n=$("rn").value.trim(),c=rgLabel(R);if(!n){toast("ニックネームを入れてください");return false;}
   run("register",{nick:n,cls:c},function(r){if(r&&r.ok){S.nick=n;S.cls=c;render();}else toast((r&&r.msg)||"登録できませんでした");});return false;
  }
 };
