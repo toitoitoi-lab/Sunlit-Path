@@ -171,6 +171,21 @@ html.uiruby .next::before{content:"つぎはここ ▼"}
 .thb{border-color:var(--go)}.serb{border-color:var(--line)}.thb .sw{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:linear-gradient(135deg,var(--go) 0 50%,var(--kai) 50% 100%);vertical-align:-.1em;margin-right:.3em;border:1px solid var(--tx)}
 hr.sep{border:0;border-top:2px dashed var(--line);margin:.8rem 0}
 .credit{font-size:.75rem;margin-top:.5rem}
+/* v0.26 道のり・旅の街 */
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.2rem 0 .5rem;padding:.4rem .7rem;border:2px solid var(--line);border-radius:.8rem;background:var(--panel)}
+.prog .pdots{display:flex;gap:.3rem;flex-wrap:wrap}
+.pdot{min-width:2.2rem;height:2.2rem;border-radius:1.1rem;border:2px solid var(--line);background:var(--panel2);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+.pdot.done{border-color:var(--you);color:var(--you)}
+.pdot.on{background:var(--go);border-color:var(--go);color:var(--bg)}
+.trip .tripcities{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
+.trip .tripbox{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:.7rem;align-items:start}
+@media(max-width:700px){.trip .tripbox{grid-template-columns:1fr}}
+.tripsvg{width:100%;max-width:20rem;height:auto;display:block}
+.triplist{display:grid;gap:.3rem}
+.tripsp{display:flex;gap:.5rem;align-items:center;text-align:left;border:2px solid var(--line);border-radius:.6rem;background:var(--panel2);color:var(--tx);font:inherit;padding:.3rem .5rem;cursor:pointer}
+.tripsp.on{border-color:var(--go)}
+.tripdirs{margin-top:.5rem;display:grid;gap:.25rem}
+.tripgm{width:100%;height:20rem;border:0;border-radius:.6rem;margin-top:.4rem}
 </style>
 </head>
 <body>
@@ -181,7 +196,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.24";
+var VERSION="v0.26";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -342,7 +357,21 @@ var THEMES=[
  ["違う意見に答える",[4,"反対する"],"決まった言い方",0,["I like a different season.","僕は違う季節が好きだな。"],["Thanks for sharing your opinion.","意見を聞かせてくれてありがとう。"],["I see your point, but I like summer better.","言いたいことは分かるけど、僕は夏の方が好きだな。"],
   [["I see. But I don't think so.","なるほど。でも私はそう思いません"],["I see your point, but I have a different opinion.","言いたいことは分かりますが、私の意見は違います"],["Fair enough, but I'm not so sure.","それもそうだけど、どうかなあ"]],null]]}
 ];
-THEMES.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:a[5],ka:a[6],lv:a[7],x:a[8]};});});
+/* 海外旅行の1日（v0.25）Lesson 4〜6 をつなぐテーマ。Kai は旅先の人（駅の近くの人・店の人・町の人・店員）の役 */
+THEMES.push({id:"t13",trip:true,ja:"海外旅行の1日を過ごそう",en:"A Day Abroad",kai:"旅先の人",endT:"通して話す",head:"Excuse me.",tail:"Thank you very much.",steps:[
+ ["行き方をたずねる",[5,"質問する"],"助動詞（Could you ～? / should）",0,["Hi. Can I help you?","こんにちは。どうしましたか。"],["Sure. You should take the number 3 bus.","いいですよ。3番のバスに乗るといいですよ。"],["Could you tell me how to get to the beach?","ビーチへの行き方を教えていただけますか。"],
+  [["How can I get to {x}?","～へはどうやって行けますか"],["Could you tell me how to get to {x}?","～への行き方を教えていただけますか"],["Which bus should I take to get to {x}?","～に行くには、どのバスに乗ればいいですか"]],
+  [["the station","駅"],["the museum","美術館・博物館"],["the beach","ビーチ"],["the market","市場"],["the stadium","スタジアム"],["the old town","旧市街"]]],
+ ["はじめての料理を食べる",[3,"説明する"],"現在完了形・現在完了進行形",1,["Have you ever tried this dish?","この料理を食べたことはありますか。"],[["Enjoy your meal!","どうぞ召し上がれ！"],["Great! I hope you like it.","いいですね！気に入るといいな。"],["Good choice. It's very popular here.","いい選択ですね。ここでとても人気があるんですよ。"]],["No. I have never eaten tacos before.","いいえ。タコスは一度も食べたことがありません。"],
+  [["I have never eaten {x} before.","一度も～を食べたことがありません"],["I have wanted to try {x} for a long time.","ずっと前から～を食べてみたいと思っていました"],["I've been looking forward to trying {x}!","～を食べるのをずっと楽しみにしていたんです！"]],
+  [["tacos","タコス"],["pho","フォー"],["paella","パエリア"],["bulgogi","プルコギ"],["dim sum","点心"],["pizza","ピザ"],["pad thai","パッタイ"],["fish and chips","フィッシュアンドチップス"],["gelato","ジェラート"],["croissants","クロワッサン"]]],
+ ["したいことを言う",[3,"説明する"],"to不定詞（目的・名詞的）",0,["Why did you come to this town?","どうしてこの町に来たのですか。"],[["Have a great time!","楽しんでくださいね！"],["That sounds fun! Enjoy your trip.","楽しそうですね！旅を楽しんで。"],["Nice! Don't forget to take pictures.","いいですね！写真を撮るのを忘れずに。"]],["I came here to watch a rugby game.","ラグビーの試合を見るために来ました。"],
+  [["I came here to {x}.","～するためにここに来ました"],["I wanted to {x} here.","ここで～したかったんです"],["I'm here to {x}!","～しに来たんです！"]],
+  [["see a soccer game","サッカーの試合を見る"],["visit a famous museum","有名な美術館に行く"],["go to a concert","コンサートに行く"],["walk around the old town","旧市街を歩き回る"],["take pictures of the sea","海の写真を撮る"],["see the night view","夜景を見る"],["go shopping","買い物をする"],["go to a night market","夜市に行く"],["ride a double-decker bus","2階建てバスに乗る"],["watch a musical","ミュージカルを見る"]]],
+ ["お土産を買う",[5,"依頼する"],"to不定詞（形容詞的・目的）・受け身",0,["Hello. May I help you?","いらっしゃいませ。何かお探しですか。"],[["How about these? They are made in this town.","こちらはいかがですか。この町で作られているんですよ。"],["These are very popular. They are made by local artists.","こちらはとても人気です。地元の作家さんが作っているんですよ。"],["Good idea. This one is made in this town.","いいですね。こちらはこの町で作られたものです。"]],["I'm looking for something to give my teacher.","先生にあげる物を探しています。"],
+  [["I'm looking for {x} for my teacher.","先生へのお土産に～を探しています"],["I want to buy {x} to give my teacher.","先生にあげるために～を買いたいです"],["Is this {y} made in this town?","この～はこの町で作られたものですか"]],
+  [["some chocolate","チョコレート","chocolate"],["some cookies","クッキー","cookie"],["a mug","マグカップ","mug"],["a key chain","キーホルダー","key chain"],["some tea","紅茶","tea"],["a T-shirt","Tシャツ","T-shirt"],["a postcard","絵はがき","postcard"],["a tote bag","トートバッグ","tote bag"],["some candy","キャンディ","candy"],["a magnet","マグネット","magnet"]]]]});
+THEMES.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:(a[5]&&Array.isArray(a[5][0]))?a[5][0]:a[5],rs:(a[5]&&Array.isArray(a[5][0]))?a[5]:null,ka:a[6],lv:a[7],x:a[8]};});});
 var THEMES_A2=THEMES;
 /* B1までの6テーマ（v0.18）。形は THEMES と同じ：
    [手順名,[働き,細目],文法,新出,[Kaiの問い,訳],[Kaiの返し,訳],[Kaiの答え,訳],[[言い方1],[言い方2],[言い方3]],[選べる言葉]] */
@@ -426,7 +455,7 @@ var THEMES_B1=[
   [["Let's {x} together.","いっしょに～しよう"],["If we all {x}, the earth will be a better place.","みんなが～すれば、地球はもっとよくなります"],["Why don't we {x}? It's easy!","～しようよ。かんたんだよ！"]],
   [["save energy","エネルギーを大切にする"],["use less plastic","プラスチックをへらす"],["recycle more","もっとリサイクルする"],["plant trees","木を植える"],["waste less food","食べ物をむだにしない"],["walk more","もっと歩く"]]]]}
 ];
-THEMES_B1.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:a[5],ka:a[6],lv:a[7],x:a[8]};});});
+THEMES_B1.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:(a[5]&&Array.isArray(a[5][0]))?a[5][0]:a[5],rs:(a[5]&&Array.isArray(a[5][0]))?a[5]:null,ka:a[6],lv:a[7],x:a[8]};});});
 /* B2までの6テーマ（v0.22）。形は THEMES と同じ。
    B2 では「自分の考え → 理由 → 例・事実 → 反対の意見に答える」の流れを中心にする。 */
 var THEMES_B2=[
@@ -509,7 +538,7 @@ var THEMES_B2=[
   [["If you come to Japan someday, you should {x}.","いつか日本に来たら、～するといいですよ"],["I'd recommend {y} to anyone who visits Japan.","日本に来る人には、～をすすめます"],["You won't regret it if you {x}.","～したら、きっとよかったと思いますよ"]],
   [["wear a yukata","浴衣を着る","wearing a yukata"],["visit a hot spring","温泉に行く","visiting a hot spring"],["eat at a local restaurant","地元の店で食べる","eating at a local restaurant"],["go to a summer festival","夏祭りに行く","going to a summer festival"],["see the cherry blossoms","桜を見る","seeing the cherry blossoms"]]]]}
 ];
-THEMES_B2.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:a[5],ka:a[6],lv:a[7],x:a[8]};});});
+THEMES_B2.forEach(function(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:(a[5]&&Array.isArray(a[5][0]))?a[5][0]:a[5],rs:(a[5]&&Array.isArray(a[5][0]))?a[5]:null,ka:a[6],lv:a[7],x:a[8]};});});
 /* 自分のテーマ（v0.18）。言葉の種類：
    act=趣味の言い方（～ing） feel=気持ち・様子（it is ～） past=したこと（過去形） like=～なら（if you ～）
    thing=物 place=場所 person=人 verb=動き desc=様子（物や人のようす。文の型には入れない） */
@@ -873,6 +902,23 @@ b6:{t:"Kai からの手紙：環境のこと",sc:"Kai が、日本の交流相�
   ["What do people in Kai's town do every summer?","Kai の町の人たちは、毎年夏に何をする？","w",null,0,6,"They clean the beach."],
   ["What has Kai been doing since then?","それから、Kai は何をしている？","c",["He has been using his own water bottle.","He has stopped going to the beach.","He has bought more plastic bottles."],0,8,""]]}
 };
+/* 「6 読む」海外旅行の1日（v0.25）。Kai はオーストラリアに2回行ったことがある（設定どおり）。日本のことは書かない */
+READ.t13={t:"Kai の旅先からのメッセージ",sc:"Kai が、オーストラリアのシドニーを家族と旅行しているときに、日本の友だちに送ったメッセージ。",s:[
+ ["Hi! I'm in Sydney, Australia, now.","やあ！今、オーストラリアのシドニーにいるよ。"],
+ ["Sydney is visited by many people from all over the world.","シドニーには、世界中からたくさんの人が訪れるんだ。"],
+ ["I came here with my family to watch a rugby game.","ラグビーの試合を見るために、家族とここに来たよ。"],
+ ["I have been looking forward to this trip for months.","何か月も前から、この旅行を楽しみにしていたんだ。"],
+ ["This morning, a kind woman showed us the way to the stadium.","今朝、親切な女の人が、スタジアムへの道を教えてくれたよ。"],
+ ["For lunch, we ate at a Thai restaurant.","お昼は、タイ料理の店で食べたよ。"],
+ ["I have never eaten such spicy curry before!","こんなに辛いカレーは、今まで一度も食べたことがないよ！"],
+ ["The game was really exciting.","試合は本当にわくわくしたよ。"],
+ ["Tomorrow, I'm going to look for something to give my friends.","明日は、友だちにあげる物を探すつもりだよ。"],
+ ["See you soon!","またね！"]],
+ q:[["Where is Kai now?","Kai は今どこにいる？","c",["in London","in Sydney","in Tokyo"],1,0,""],
+  ["Why did Kai come to Sydney?","Kai はなぜシドニーに来た？","w",null,0,2,"He came there to watch a rugby game."],
+  ["Who showed Kai's family the way to the stadium?","Kai の家族にスタジアムへの道を教えたのはだれ？","c",["a bus driver","a kind woman","Kai's brother"],1,4,""],
+  ["What has Kai never eaten before?","Kai が今まで一度も食べたことがないものは？","c",["such spicy curry","pizza","cake"],0,6,""],
+  ["What is Kai going to do tomorrow?","Kai は明日何をするつもり？","w",null,0,8,"He is going to look for something to give his friends."]]};
 Object.keys(READ_B1).forEach(function(k){READ[k]=READ_B1[k];});
 /* 「6 読む」（v0.22）B2 の6テーマ。Kai の設定に合わせた意見文・体験文（13〜15文、約150語） */
 var READ_B2={
@@ -1003,9 +1049,9 @@ var TIER4=TIERS.concat([["自分の言葉","オリジナル"]]);
 var S={gf:null,gflog:{},rlog:{},rd:null,lvset:"a2",nsent:4,srange:4,spick:[0,1,2,3],extra:{},my:[],mk:null,xk:null,kana:false,kbv:0,kbl:"qwerty",theme:"night",lastTh:{},prac:{},lastChk:{},ev:[],myrec:null,view:"home",ui:"ja",dsrc:"cefr",dlv:"",nick:"",cls:"",teacher:false,ready:!GAS,scale:0,rate:0.85,th:0,step:0,stage:0,level:null,
  sel:{},answers:{},tries:{},notes:[],notesLoaded:!GAS,noteUrl:"",inp:null,lvSel:0,
  hw:{strokes:[],full:false,thick:true},conv:null,swap:false,
- dict:null,dl:"a",dq:"",dqOn:false,dsel:null,tlist:null,imgs:{},saved:null,words:null};
+ trip:0,tripMap:false,rv:{},dict:null,dl:"a",dq:"",dqOn:false,dsel:null,tlist:null,imgs:{},saved:null,words:null};
 var KEY="sunlit_path_05";
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","rate","sel","level","ui","dsrc","prac","lastChk","ev","theme","kbl","lastTh","lvset","nsent","extra","my","kana","kbv","srange","spick","rlog","gflog"].forEach(function(k){if(o[k]!==undefined)S[k]=o[k];});
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","rate","sel","level","ui","dsrc","prac","lastChk","ev","theme","kbl","lastTh","lvset","nsent","extra","my","kana","kbv","srange","spick","rlog","gflog","trip"].forEach(function(k){if(o[k]!==undefined)S[k]=o[k];});
  /* v0.19：前の版の「文の数」を「どこまで学ぶ・話す文を選ぶ」に引きつぐ */
  if(o.srange===undefined&&o.nsent){S.srange=Math.max(1,Math.min(10,+o.nsent||4));S.spick=[];for(var q=0;q<S.srange;q++)S.spick.push(q);}
  if(!Array.isArray(S.spick))S.spick=[0,1,2,3];
@@ -1014,7 +1060,7 @@ function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","
  if(GAS)S.lvset="a2";if(!Array.isArray(S.my))S.my=[];
  if(!GAS){if(o.answers)S.answers=o.answers;if(o.tries)S.tries=o.tries;if(o.notes)S.notes=o.notes;}}catch(e){}}
 function store(){try{var a={};Object.keys(S.answers).forEach(function(k){var x=S.answers[k];a[k]={text:x.text,method:x.method,ok:x.ok};});
- var o={scale:S.scale,rate:S.rate,sel:S.sel,level:S.level,ui:S.ui,dsrc:S.dsrc,answers:a,tries:S.tries,prac:S.prac,lastChk:S.lastChk,ev:S.ev,theme:S.theme,kbl:S.kbl,lastTh:S.lastTh,lvset:S.lvset,nsent:S.nsent,srange:S.srange,spick:S.spick,rlog:S.rlog,gflog:S.gflog,extra:S.extra,my:S.my,kana:S.kana,kbv:S.kbv};
+ var o={scale:S.scale,rate:S.rate,sel:S.sel,level:S.level,ui:S.ui,dsrc:S.dsrc,answers:a,tries:S.tries,prac:S.prac,lastChk:S.lastChk,ev:S.ev,theme:S.theme,kbl:S.kbl,lastTh:S.lastTh,lvset:S.lvset,nsent:S.nsent,srange:S.srange,spick:S.spick,rlog:S.rlog,gflog:S.gflog,extra:S.extra,my:S.my,kana:S.kana,kbv:S.kbv,trip:S.trip};
  if(!GAS)o.notes=S.notes.map(function(n){return {time:n.time,label:n.label,text:n.text};});
  localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function run(fn,arg,cb){
@@ -1096,12 +1142,114 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function fill(t,o){if(!o)return t;var y=o[2]||o[0];return t.replace("{x}",o[0]).replace("{X}",cap(o[0])).replace("{y}",y).replace("{Y}",cap(y));}
 function blank(t){return t.replace(/\{[xyXY]\}/g,"～");}
 function slotHtml(t){return h(blank(t)).replace(/～/g,'<span class="slot">～</span>');}
-function T(){return THEMES[S.th];}
+function T(){var Tm=THEMES[S.th];if(Tm&&Tm.trip)tripApply(Tm);return Tm;}
+/* Kai の答え（v0.26）：何通りかあるときは、手順に入るたびに選び直す */
+function kr(st){if(st.rs){var k=(S.rv&&S.rv[st.id])||0;return st.rs[k%st.rs.length];}return st.r;}
+/* ---------- 旅の街（v0.26）テーマ「海外旅行の1日」の手順1で使う。Hello, World! の My Town の地図と道案内を移したもの ----------
+   ・街は海外の有名な観光地。地図はイメージ（本当の並びとはちがう）。本物は Google マップで見る
+   ・道は縦・横4本、ブロック9つ、信号2つ。駅から行き先への道を探し、英語の道案内を作る */
+function TS(en,ja,ic){return {en:en,ja:ja,ic:ic};}
+var TRIP=[
+ {id:"seoul",ja:"ソウル",en:"Seoul",land:"韓国",st:TS("Seoul Station","ソウル駅","🚉"),spots:[TS("Gyeongbokgung Palace","景福宮","🏯"),TS("N Seoul Tower","Nソウルタワー","🗼"),TS("Myeongdong","明洞","🛍️"),TS("Namdaemun Market","南大門市場","🛒"),TS("Bukchon Hanok Village","北村韓屋村","🏘️")]},
+ {id:"taipei",ja:"台北",en:"Taipei",land:"台湾",st:TS("Taipei Main Station","台北駅","🚉"),spots:[TS("Taipei 101","台北101","🏙️"),TS("Shilin Night Market","士林夜市","🏮"),TS("Longshan Temple","龍山寺","🛕"),TS("the National Palace Museum","故宮博物院","🏛️"),TS("Ximending","西門町","🛍️")]},
+ {id:"bangkok",ja:"バンコク",en:"Bangkok",land:"タイ",st:TS("Siam Station","サイアム駅","🚉"),spots:[TS("the Grand Palace","王宮","🏯"),TS("Wat Arun","ワット・アルン","🛕"),TS("Chatuchak Weekend Market","チャトゥチャック市場","🛒"),TS("Khao San Road","カオサン通り","🛍️"),TS("Lumphini Park","ルンピニー公園","🌳")]},
+ {id:"singapore",ja:"シンガポール",en:"Singapore",land:"シンガポール",st:TS("City Hall Station","シティホール駅","🚉"),spots:[TS("Merlion Park","マーライオン公園","🦁"),TS("Marina Bay Sands","マリーナベイ・サンズ","🏨"),TS("Gardens by the Bay","ガーデンズ・バイ・ザ・ベイ","🌳"),TS("Chinatown","チャイナタウン","🏮"),TS("the Singapore Zoo","シンガポール動物園","🦒")]},
+ {id:"honolulu",ja:"ホノルル",en:"Honolulu",land:"アメリカ（ハワイ）",st:TS("Ala Moana Center","アラモアナセンター","🚌"),spots:[TS("Waikiki Beach","ワイキキビーチ","🏖️"),TS("Diamond Head","ダイヤモンドヘッド","⛰️"),TS("the Honolulu Zoo","ホノルル動物園","🦒"),TS("Iolani Palace","イオラニ宮殿","🏛️"),TS("the Waikiki Aquarium","ワイキキ水族館","🐠")]},
+ {id:"sydney",ja:"シドニー",en:"Sydney",land:"オーストラリア",st:TS("Central Station","セントラル駅","🚉"),spots:[TS("the Sydney Opera House","オペラハウス","🎭"),TS("the Harbour Bridge","ハーバーブリッジ","🌉"),TS("Bondi Beach","ボンダイビーチ","🏖️"),TS("Taronga Zoo","タロンガ動物園","🐨"),TS("the Rocks","ロックス","🏘️")]},
+ {id:"london",ja:"ロンドン",en:"London",land:"イギリス",st:TS("King's Cross Station","キングス・クロス駅","🚉"),spots:[TS("Big Ben","ビッグ・ベン","🕰️"),TS("the British Museum","大英博物館","🏛️"),TS("Buckingham Palace","バッキンガム宮殿","🏰"),TS("Tower Bridge","タワーブリッジ","🌉"),TS("the London Eye","ロンドン・アイ","🎡")]},
+ {id:"paris",ja:"パリ",en:"Paris",land:"フランス",st:TS("Gare du Nord","パリ北駅","🚉"),spots:[TS("the Eiffel Tower","エッフェル塔","🗼"),TS("the Louvre Museum","ルーブル美術館","🖼️"),TS("the Arc de Triomphe","凱旋門","🏛️"),TS("Notre-Dame Cathedral","ノートルダム大聖堂","⛪"),TS("Montmartre","モンマルトル","🎨")]},
+ {id:"rome",ja:"ローマ",en:"Rome",land:"イタリア",st:TS("Roma Termini Station","テルミニ駅","🚉"),spots:[TS("the Colosseum","コロッセオ","🏟️"),TS("the Trevi Fountain","トレビの泉","⛲"),TS("the Pantheon","パンテオン","🏛️"),TS("the Spanish Steps","スペイン広場","🪜"),TS("Vatican City","バチカン市国","⛪")]},
+ {id:"barcelona",ja:"バルセロナ",en:"Barcelona",land:"スペイン",st:TS("Barcelona Sants Station","サンツ駅","🚉"),spots:[TS("the Sagrada Familia","サグラダ・ファミリア","⛪"),TS("Park Guell","グエル公園","🌳"),TS("La Rambla","ランブラス通り","🛍️"),TS("Camp Nou","カンプ・ノウ","⚽"),TS("Casa Batllo","カサ・バトリョ","🏠")]},
+ {id:"newyork",ja:"ニューヨーク",en:"New York",land:"アメリカ",st:TS("Grand Central Terminal","グランド・セントラル駅","🚉"),spots:[TS("Times Square","タイムズスクエア","🌃"),TS("Central Park","セントラルパーク","🌳"),TS("the Empire State Building","エンパイア・ステート・ビル","🏙️"),TS("the Statue of Liberty","自由の女神","🗽"),TS("the Metropolitan Museum of Art","メトロポリタン美術館","🖼️")]},
+ {id:"vancouver",ja:"バンクーバー",en:"Vancouver",land:"カナダ",st:TS("Waterfront Station","ウォーターフロント駅","🚉"),spots:[TS("Stanley Park","スタンレーパーク","🌲"),TS("Granville Island","グランビル・アイランド","🛒"),TS("Gastown","ガスタウン","🕰️"),TS("Canada Place","カナダ・プレイス","⛴️"),TS("the Vancouver Aquarium","バンクーバー水族館","🐬")]}
+];
+/* 地図：駅はブロック7（下のまん中）、行き先はブロック 0・2・3・5・8 */
+var TRIP_BLK=[0,2,3,5,8],TRIP_ST=7,TRIP_X=[20,130,240,350,460,570,680],TRIP_LIGHTS=[[2,2],[4,4]],TRIP_DIRS=[[-1,0],[0,1],[1,0],[0,-1]];
+function tripEnt(b){return [2*Math.floor(b/3)+2,2*(b%3)+1];}
+function tripLight(r,c){return TRIP_LIGHTS.some(function(x){return x[0]===r&&x[1]===c;});}
+/* 入口から入口への道（曲がる回数が少ない最短の道） */
+function tripRoute(a,b){
+ var key=function(r,c,d){return r*100+c*10+d;},start=tripEnt(a),goal=tripEnt(b),best={},queue=[],found=null,d;
+ for(d=0;d<4;d++){best[key(start[0],start[1],d)]=0;queue.push({r:start[0],c:start[1],d:d,cost:0,path:[start]});}
+ while(queue.length){
+  queue.sort(function(x,y){return x.cost-y.cost;});var cu=queue.shift();
+  if(cu.r===goal[0]&&cu.c===goal[1]){found=cu;break;}
+  for(d=0;d<4;d++){
+   if((d+2)%4===cu.d&&cu.path.length>1)continue;
+   var r=cu.r+TRIP_DIRS[d][0],c=cu.c+TRIP_DIRS[d][1];
+   if(r<0||c<0||r>6||c>6||(r%2===1&&c%2===1))continue;
+   if(d!==cu.d&&cu.path.length>1&&!(cu.r%2===0&&cu.c%2===0))continue;
+   var cost=cu.cost+1+(cu.path.length>1&&d!==cu.d?0.3:0),k=key(r,c,d);
+   if(best[k]!==undefined&&best[k]<=cost)continue;
+   best[k]=cost;queue.push({r:r,c:c,d:d,cost:cost,path:cu.path.concat([[r,c]])});
+  }
+ }
+ return found?found.path:[start,goal];
+}
+/* 道 → 英語の道案内 */
+function tripDirs(path){
+ var out=[];if(path.length<2)return out;
+ var dirOf=function(p,q){for(var i=0;i<4;i++)if(TRIP_DIRS[i][0]===q[0]-p[0]&&TRIP_DIRS[i][1]===q[1]-p[1])return i;return 0;};
+ var ORD=[["first","1つ目"],["second","2つ目"],["third","3つ目"]],h0=dirOf(path[0],path[1]),corners=0,lights=0;
+ out.push({en:"Go straight.",ja:"まっすぐ行ってください。",ic:"⬆️"});
+ for(var i=1;i<path.length-1;i++){
+  var p=path[i];if(!(p[0]%2===0&&p[1]%2===0))continue;
+  var h1=dirOf(p,path[i+1]),lt=tripLight(p[0],p[1]);
+  if(h1===h0){corners++;if(lt)lights++;continue;}
+  var right=h1===(h0+1)%4,side=right?["right","右"]:["left","左"];
+  if(lt&&lights===0)out.push({en:"Turn "+side[0]+" at the traffic light.",ja:"信号を"+side[1]+"に曲がってください。",ic:right?"➡️":"⬅️"});
+  else{var o=ORD[Math.min(2,corners)];out.push({en:"Turn "+side[0]+" at the "+o[0]+" corner.",ja:o[1]+"の角を"+side[1]+"に曲がってください。",ic:right?"➡️":"⬅️"});}
+  h0=h1;corners=0;lights=0;
+ }
+ var s2=h0===1?["left","左"]:["right","右"];
+ out.push({en:"It's on your "+s2[0]+".",ja:s2[1]+"にありますよ。",ic:"🏁"});
+ return out;
+}
+function tripCity(){return TRIP[Math.max(0,Math.min(TRIP.length-1,+S.trip||0))];}
+/* テーマに旅の街をあてはめる：手順1の行き先を街の名所に、Kai の答えをその道案内にする */
+function tripApply(Tm){
+ var st=Tm.steps[0];if(!st)return;var C=tripCity();
+ if(st._city!==C.id){st.x=C.spots.map(function(p){return [p.en,p.ja];});st._city=C.id;st._key=null;}
+ var s=S.sel[st.id],k=s&&s.x!=null&&st.x[s.x]?s.x:0,key=C.id+k;if(st._key===key)return;st._key=key;
+ var d=tripDirs(tripRoute(TRIP_ST,TRIP_BLK[k])),sp=C.spots[k];st.dirs=d;
+ st.r=["Sure. You can walk there. "+d.map(function(x){return x.en;}).join(" "),"いいですよ。歩いて行けます。"+d.map(function(x){return x.ja;}).join("")];
+ st.ka=["Could you tell me how to get to "+sp.en+"?",sp.ja+"への行き方を教えていただけますか。"];
+}
+function tripSvg(k){
+ var xy=function(c){return [TRIP_X[c[1]],TRIP_X[c[0]]];},C=tripCity();
+ var s='<svg class="tripsvg" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+h(C.ja)+'の地図（イメージ）"><rect width="700" height="700" rx="18" fill="#22222A"/>';
+ [20,240,460,680].forEach(function(v){s+='<line x1="20" y1="'+v+'" x2="680" y2="'+v+'" stroke="#3A3A46" stroke-width="34" stroke-linecap="round"/><line x1="'+v+'" y1="20" x2="'+v+'" y2="680" stroke="#3A3A46" stroke-width="34" stroke-linecap="round"/>';});
+ var path=tripRoute(TRIP_ST,TRIP_BLK[k]);
+ s+='<polyline points="'+path.map(function(c){return xy(c).join(",");}).join(" ")+'" fill="none" stroke="#FFD54A" stroke-width="10" stroke-dasharray="4 18" stroke-linecap="round" stroke-linejoin="round"/>';
+ for(var b=0;b<9;b++){
+  var bx=40+(b%3)*220,by=40+Math.floor(b/3)*220,i=TRIP_BLK.indexOf(b);
+  if(b===TRIP_ST){s+='<rect x="'+bx+'" y="'+by+'" width="180" height="180" rx="22" fill="#2E2E52" stroke="#8B8BFF" stroke-width="5"/><text x="'+(bx+90)+'" y="'+(by+110)+'" text-anchor="middle" font-size="80">'+C.st.ic+'</text><text x="'+(bx+90)+'" y="'+(by+160)+'" text-anchor="middle" font-size="26" fill="#B9B9FF">START</text>';continue;}
+  if(i<0){s+='<rect x="'+(bx+14)+'" y="'+(by+14)+'" width="152" height="152" rx="18" fill="#26262E"/><text x="'+(bx+90)+'" y="'+(by+112)+'" text-anchor="middle" font-size="60" opacity=".28">'+["🏠","🌲","🏢","🌳","🏡","🏠","🌲","🏢","🌳"][b]+'</text>';continue;}
+  var on=i===k;
+  s+='<g data-a="pick" data-v="'+i+'" style="cursor:pointer"><rect x="'+bx+'" y="'+by+'" width="180" height="180" rx="22" fill="'+(on?"#3A3410":"#2A2A32")+'" stroke="'+(on?"#FFD54A":"#4A4A58")+'" stroke-width="'+(on?8:5)+'"/><text x="'+(bx+90)+'" y="'+(by+110)+'" text-anchor="middle" font-size="80">'+C.spots[i].ic+'</text><text x="'+(bx+90)+'" y="'+(by+164)+'" text-anchor="middle" font-size="30" fill="'+(on?"#FFD54A":"#9A9AA6")+'">'+(i+1)+'</text></g>';
+ }
+ TRIP_LIGHTS.forEach(function(l){var p=xy(l);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="19" fill="#15151A" stroke="#55556A" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+10)+'" text-anchor="middle" font-size="26">🚦</text>';});
+ var me=xy(tripEnt(TRIP_ST));s+='<circle cx="'+me[0]+'" cy="'+me[1]+'" r="24" fill="#FFFFFF" stroke="#2BD67B" stroke-width="6"/><text x="'+me[0]+'" y="'+(me[1]+11)+'" text-anchor="middle" font-size="30">🙂</text>';
+ return s+'</svg>';
+}
+/* 手順1の画面に出す「旅の街」のカード */
+function tripCard(st){
+ var C=tripCity(),s=sel(st),k=s.x!=null&&st.x[s.x]?s.x:0,sp=C.spots[k];
+ var cities='<div class="tripcities">'+TRIP.map(function(c,i){return '<button class="b sm'+(c.id===C.id?" on":"")+'" data-a="tripcity" data-v="'+i+'">'+h(c.ja)+'</button>';}).join("")+'</div>';
+ var list='<div class="triplist">'+C.spots.map(function(p,i){return '<button class="tripsp'+(i===k?" on":"")+'" data-a="pick" data-v="'+i+'"><span class="no">'+(i+1)+'</span><span>'+p.ic+' '+h(p.ja)+'<br><span class="dim">'+h(p.en)+'</span></span></button>';}).join("")+'</div>';
+ var dirs='<div class="tripdirs"><b>Kai の道案内</b>'+st.dirs.map(function(d){return '<div>'+d.ic+' <button class="say you" data-a="say" data-w="K" data-t="'+h(d.en)+'">'+h(d.en)+'</button> <span class="dim">'+h(d.ja)+'</span></div>';}).join("")+'</div>';
+ var q=encodeURIComponent(sp.en+", "+C.en),from=encodeURIComponent(C.st.en+", "+C.en);
+ var gm=S.tripMap?'<iframe class="tripgm" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="'+h(sp.ja)+'の地図" src="https://www.google.com/maps?saddr='+from+'&daddr='+q+'&dirflg=w&output=embed"></iframe>':"";
+ return '<div class="card trip"><div class="row"><b>旅の街：'+h(C.ja)+'（'+h(C.land)+'）</b><span class="dim">'+C.st.ic+' '+h(C.st.ja)+'から出発。行き先を地図か一覧で選ぼう</span></div>'+cities+
+  '<div class="tripbox"><div class="tripmap">'+tripSvg(k)+'<div class="dim" style="font-size:.8rem">地図はイメージです（本当の並びとはちがいます）</div></div><div>'+list+dirs+'</div></div>'+
+  '<div class="row"><button class="b sm'+(S.tripMap?" on":"")+'" data-a="tripmap">🗺 本物の地図（Google マップ）'+(S.tripMap?"を閉じる":"で見る")+'</button><a class="b sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+from+'&destination='+q+'&travelmode=walking">新しいタブで開く</a></div>'+gm+'</div>';
+}
+
 function cur(){return T().steps[S.step];}
 function sel(st){return S.sel[st.id]||{lv:0,x:null};}
 function builtLv(st,lv){var s=sel(st);if(lv>2)return "";if(st.x&&s.x==null)return "";return fill(st.lv[lv][0],st.x?st.x[s.x]:null);}
 function built(st){return builtLv(st,sel(st).lv);}
-function sample(st){return fill(st.lv[0][0],st.x?st.x[0]:null);}
+function sample(st){var s=sel(st),i=(st.dirs&&s.x!=null&&st.x&&st.x[s.x])?s.x:0;return fill(st.lv[0][0],st.x?st.x[i]:null);}
 function formOk(st,text){
  var t=norm(text).toLowerCase().replace(/[.!?,]/g," ").replace(/\s+/g," ");
  return st.lv.some(function(l){var parts=l[0].split(/\{[xyXY]\}/).map(function(p){return p.replace(/[.!?,]/g," ").replace(/\s+/g," ").trim().toLowerCase();});
@@ -1163,7 +1311,7 @@ function levelCard(){
   '<div class="row" style="margin-top:.4rem">'+LEVELS.map(function(l,i){return '<button class="b lvb'+(S.level===i?" on":"")+'" data-a="level" data-v="'+i+'"><b>'+L("lv"+i)+'</b><br><span class="dim" style="font-size:.8rem">'+l[1]+'</span></button>';}).join("")+'</div></div>';
 }
 function sayBtn(w,en,ja,now,img){return '<button class="say '+(w==="K"?"kai":"you")+(now?" now":"")+'" data-a="say" data-w="'+w+'" data-t="'+h(en)+'"><span class="lab '+(w==="K"?"kai":"you")+'">'+(w==="K"?"Kai":L("you"))+'</span><span class="en">'+h(en)+'</span>'+(img?'<img class="mini" src="'+img+'" alt="手書き">':"")+(ja?'<span class="ja">'+h(ja)+'</span>':"")+'</button>';}
-function modelLines(st){return [["K",st.q[0],st.q[1]],["Y",sample(st),st.lv[0][1]],["K",st.r[0],st.r[1]]];}
+function modelLines(st){return [["K",st.q[0],st.q[1]],["Y",sample(st),st.lv[0][1]],["K",kr(st)[0],kr(st)[1]]];}
 function tierLine(st,l,i){
  return '<button class="say tier" data-a="say" data-w="Y" data-t="'+h(blank(l[0]))+'"><span class="lab t'+i+'">'+L("t"+i)+'</span><span class="en tl">'+slotHtml(l[0])+'</span>'+tierNew(st,l)+'<span class="ja">'+h(l[1])+'</span></button>';
 }
@@ -1333,7 +1481,7 @@ var MYFR=[
 var CATN={act:"すること",feel:"気持ち・様子",past:"したこと",like:"～なら",thing:"物・言葉",place:"場所",person:"人",verb:"動き",desc:"様子"};
 var MYMAX=150;
 function genOf(cat){return MYGEN.filter(function(w){return w[2]===cat;});}
-function mapT(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:a[5],ka:a[6],lv:a[7],x:a[8]};});return T;}
+function mapT(T){T.steps=T.steps.map(function(a,i){return {id:T.id+"-"+(i+1),title:a[0],f:a[1][0],sub:a[1][1],gram:a[2],isNew:!!a[3],q:a[4],r:(a[5]&&Array.isArray(a[5][0]))?a[5][0]:a[5],rs:(a[5]&&Array.isArray(a[5][0]))?a[5]:null,ka:a[6],lv:a[7],x:a[8]};});return T;}
 function myThemes(){
  return (S.my||[]).map(function(m){
   var on=m.words.filter(function(w){return w[3];});
@@ -2179,16 +2327,26 @@ function vFuncs(){
   return '<div class="card"><b>'+FUNCS[f]+'</b>　<span class="dim">'+rows.length+'</span><div class="route" style="margin-top:.4rem">'+rows.join("")+'</div></div>';}).join("");
  return bar(L("h_expr"),"言葉の働き（文法）")+'<div class="main"><div class="route">'+out+'</div></div>';
 }
+/* 道のり（v0.26）：テーマの中で、いま何番目の手順か・何番目の段階かを出す */
+function progStrip(Tm){
+ var n=Tm.steps.length,rd=!!rdOf(Tm),tot=n+1+(rd?1:0),i=S.step;
+ var names=Tm.steps.map(function(s){return s.title;}).concat([Tm.endT||"通して話す"]).concat(rd?["読む"]:[]);
+ var dots=names.map(function(nm,k){var d=k<n?cleared(Tm.steps[k]):k===n?!!S.answers[endId(Tm)]:!!(S.rlog&&S.rlog[Tm.id]);
+  return '<button class="pdot'+(k===i?" on":"")+(d?" done":"")+'" data-a="open" data-v="'+k+'" title="'+h(nm)+'" aria-label="手順'+(k+1)+' '+h(nm)+'">'+(d&&k!==i?"✓":(k+1))+'</button>';}).join("");
+ var stg=i<n?'<span class="pst">段階 <b>'+(S.stage+1)+' / '+STAGES.length+'</b>　'+h(STAGES[S.stage])+'</span>':"";
+ return '<div class="prog"><span class="pnum">手順 <b>'+(i+1)+' / '+tot+'</b>　'+h(names[i]||"")+'</span><span class="pdots">'+dots+'</span>'+stg+'</div>';
+}
+function withProg(html,Tm){var k=html.indexOf('<div class="split">');return k<0?html:html.slice(0,k)+progStrip(Tm)+html.slice(k);}
 function vStep(){
  var Tm=T();
- if(S.step===4)return vEnd(Tm);
- if(S.step===5)return vRead(Tm);
+ if(S.step===4)return withProg(vEnd(Tm),Tm);
+ if(S.step===5)return withProg(vRead(Tm),Tm);
  var st=cur(),r;
  if(S.stage===0)r=vListen();
  else if(S.stage===1)r=vMake(st);
  else if(S.stage===2)r=vConv(st);
  else r=S.saved?vSaved(st):vAnswer(st);
- return bar((S.step+1)+" "+st.title,Tm.ja)+'<div class="split">'+leftPane(st)+'<div class="pane">'+stageBar()+r+'</div></div>';
+ return bar((S.step+1)+" "+st.title,Tm.ja)+progStrip(Tm)+'<div class="split">'+leftPane(st)+'<div class="pane">'+stageBar()+(Tm.trip&&S.step===0?tripCard(st):"")+r+'</div></div>';
 }
 function vListen(){
  return '<div class="big">お手本を聞こう</div><div>左の「3つの言い方」と「お手本の会話」を、1つずつ押して聞けます。</div>'+
@@ -2207,8 +2365,8 @@ function vMake(st){
   '<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="0">'+L("back")+'</button><div class="sp"></div><button class="b go'+(sent?" next":"")+'" data-a="stage" data-v="2"'+(sent?"":" disabled")+'>'+L("next")+'</button></div>';
 }
 function convLines(st){
- if(S.swap)return [["Y",st.q[0],st.q[1]],["K",st.ka[0],st.ka[1]],["Y",st.r[0],st.r[1]]];
- return [["K",st.q[0],st.q[1]],["Y",built(st)||sample(st),""],["K",st.r[0],st.r[1]]];
+ if(S.swap)return [["Y",st.q[0],st.q[1]],["K",st.ka[0],st.ka[1]],["Y",kr(st)[0],kr(st)[1]]];
+ return [["K",st.q[0],st.q[1]],["Y",built(st)||sample(st),""],["K",kr(st)[0],kr(st)[1]]];
 }
 function vConv(st){
  var lines=convLines(st),c=S.conv,mine=c?c.mine:{},imgs=c?c.img:{};
@@ -2418,7 +2576,8 @@ var QW=/^(do|does|did|are|is|am|was|were|can|could|will|would|shall|should|may|h
 function autoEnd(t){t=norm(t);if(!t||/[.?!]$/.test(t))return t;return t+(QW.test(t)?"?":".");}
 var TW=null;
 function themeWords(){if(TW)return TW;TW={};var add=function(s){(String(s||"").toLowerCase().match(/[a-z]+/g)||[]).forEach(function(w){TW[w]=1;});};
- THEMES.forEach(function(Tm){add(Tm.head);add(Tm.tail);Tm.steps.forEach(function(st){add(st.q&&st.q[0]);add(st.r&&st.r[0]);add(st.ka&&st.ka[0]);st.lv.forEach(function(l){add(l[0].replace(/\{[xyXY]\}/g," "));});(st.x||[]).forEach(function(o){add(o[0]);add(o[2]);});});});
+ TRIP.forEach(function(c){add(c.en);add(c.st.en);c.spots.forEach(function(p){add(p.en);});});["walk","there","straight","turn","right","left","traffic","light","corner","first","second","third","sure"].forEach(add);
+ THEMES.forEach(function(Tm){add(Tm.head);add(Tm.tail);Tm.steps.forEach(function(st){add(st.q&&st.q[0]);add(st.r&&st.r[0]);(st.rs||[]).forEach(function(v){add(v[0]);});add(st.ka&&st.ka[0]);st.lv.forEach(function(l){add(l[0].replace(/\{[xyXY]\}/g," "));});(st.x||[]).forEach(function(o){add(o[0]);add(o[2]);});});});
  "i a an the and or but so to of in on at for with from by about me my you your he him his she her it its we us our they them their this that these those yes no not do does did am is are was were be been have has had will would can could".split(" ").forEach(function(w){TW[w]=1;});
  return TW;}
 function knownWord(w,first){if(/^\d+$/.test(w))return true;var k=w.toLowerCase();if(themeWords()[k])return true;if(lookup(k))return true;
@@ -2579,7 +2738,7 @@ function vMine(){
 function freshInp(ctx){return {ctx:ctx,method:"",text:"",img:"",caps:false};}
 function ansInp(lv){var st=cur();return lv===3?{ctx:"ans",method:"abc",text:"",img:"",caps:false}:{ctx:"ans",method:"keep",text:builtLv(st,lv),img:"",caps:false};}
 function resetHW(){S.hw.strokes=[];S.hw.full=false;}
-function enterStep(i){S.step=i;S.stage=0;S.conv=null;S.swap=false;S.saved=null;S.inp=null;S.view="step";resetHW();if(i===5)rdFresh();if(typeof recStop==="function")recStop();}
+function enterStep(i){var st0=T().steps[i];S.rv=S.rv||{};if(st0&&st0.rs)S.rv[st0.id]=Math.floor(Math.random()*st0.rs.length);S.step=i;S.stage=0;S.conv=null;S.swap=false;S.saved=null;S.inp=null;S.view="step";resetHW();if(i===5)rdFresh();if(typeof recStop==="function")recStop();}
 function setStage(n){
  var st=cur();S.stage=n;S.conv=null;S.saved=null;resetHW();
  if(n===1)S.inp=freshInp("make");
@@ -2631,6 +2790,8 @@ function doNote(){
  });
 }
 var ACT={
+ tripcity:function(d){var Tm=T(),st=Tm.steps[0];S.trip=+d.v;if(st)S.sel[st.id]={lv:sel(st).lv,x:null};store();},
+ tripmap:function(){S.tripMap=!S.tripMap;},
  home:function(){S.view="home";S.hw.full=false;S.mk=null;},
  go:function(d){S.view=d.v;S.hw.full=false;if(d.v==="teacher"&&!S.tlist)ACT.treload();
   if(d.v==="notes"&&GAS){S.notesLoaded=false;run("getNotes",null,function(r){S.notesLoaded=true;if(r){S.notes=r.notes||[];if(r.url)S.noteUrl=r.url;}render();});}},
