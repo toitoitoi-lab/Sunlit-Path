@@ -178,6 +178,11 @@ hr.sep{border:0;border-top:2px dashed var(--line);margin:.8rem 0}
 .pdot.done{border-color:var(--you);color:var(--you)}
 .pdot.on{background:var(--go);border-color:var(--go);color:var(--bg)}
 .rgrow{margin-top:.7rem}.rgbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}.rgbtns .b{min-width:4.2rem;font-size:1.1rem}.rgbtns .rgguest{margin-left:.6rem}.rgnow{margin-top:.7rem;font-size:1.3rem;font-weight:700;color:var(--accent,#ffd23f)}
+.tlbox{display:flex;flex-direction:column;gap:.5rem}.tlmodes{display:flex;flex-wrap:wrap;gap:.35rem}.tlja{line-height:1.6}
+.tlans{min-height:3.6rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.5rem;border-bottom:2px solid var(--line);}
+.tlans.ok{border-bottom-color:var(--you)}.tlbank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.4rem 0}
+.tlt{font:inherit;font-size:1.2rem;padding:.55rem .85rem;min-height:2.8rem;border-radius:.7rem;border:2px solid var(--line);background:var(--panel2);color:var(--tx);box-shadow:0 3px 0 var(--line);cursor:pointer}
+.tlt.used{opacity:.25;box-shadow:none}.tlt.ng{border-color:#ff6b6b;color:#ff9a9a}.tlt:disabled{cursor:default}.tlwrap{border-style:dashed}
 .trip .tripcities{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
 .trip .tripregs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
 .trip .tripbox{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:.7rem;align-items:start}
@@ -198,7 +203,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.29.1";
+var VERSION="v0.30";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1809,6 +1814,100 @@ function rQAcheck(R){var r=S.rd,Tm=T();if(r.qaLogged||rqDone(R)<R.q.length)retur
  var ok=rqOk(R),l=rlog(Tm);R.q.forEach(function(q,i){if(r.first[i])l.qa[i]=1;});l.last=ok;store();
  rLog("qa",{label:Tm.ja+" ／ 6 読む（QA）",rok:ok,rn:R.q.length});}
 
+
+/* ---------- ならべて深める（v0.30）：単語のタイルを押して文を並べる（聞いて並べる・日本語を見て並べる） ----------
+   使わない単語を2〜3個まぜる。まぜる単語は、文の中の単語から「まちがえやすい形」を選ぶ（TL_DIS）。
+   テーマの「表現する」と、文法フォーカスの使い方ごとの練習で使う。記録には残さない。 */
+var TL_DIS={i:["me","my"],me:["my"],my:["me"],you:["your"],your:["you"],he:["him","his"],she:["her"],we:["us","our"],they:["them","their"],him:["he"],her:["she"],
+ am:["is","are"],is:["are","am"],are:["is","am"],was:["were","is"],were:["was","are"],be:["is","been"],
+ "do":["does","did"],does:["do","did"],did:["do","does"],have:["has","had"],has:["have","had"],had:["have","has"],
+ can:["must","will"],could:["can","would"],should:["must","will"],must:["should","have"],will:["would","going"],would:["will","could"],may:["can","must"],
+ to:["for","at"],"for":["to","since"],since:["for","from"],"in":["on","at"],on:["in","at"],at:["in","on"],of:["for","from"],from:["of","to"],by:["with","from"],"with":["by","for"],
+ been:["gone","be"],gone:["been","went"],go:["went","going"],went:["go","gone"],going:["go","gone"],come:["came","coming"],came:["come","coming"],
+ take:["took","taking"],took:["take","taken"],eat:["ate","eating"],ate:["eat","eaten"],eaten:["ate","eat"],see:["saw","seen"],saw:["see","seen"],seen:["saw","see"],
+ make:["made","making"],made:["make","making"],buy:["bought","buying"],bought:["buy","buying"],get:["got","getting"],tell:["told","telling"],give:["gave","giving"],
+ play:["plays","played"],playing:["play","played"],played:["play","playing"],like:["likes","liked"],want:["wants","wanted"],wanted:["want","wants"],
+ never:["ever","not"],ever:["never"],already:["yet"],yet:["already"],just:["yet"],"not":["no"],
+ how:["what","where"],what:["how","which"],which:["what","where"],where:["when","how"],when:["where","what"],why:["what","how"],who:["what","which"],
+ "this":["these","that"],these:["this","those"],that:["this","those"],some:["any"],any:["some"],much:["many"],many:["much"],
+ "i'm":["i'am","me"],"it's":["its","is"],"don't":["doesn't","didn't"],"doesn't":["don't","didn't"],"can't":["don't","mustn't"],"i've":["i'm","i"],"i'll":["i'm","will"]};
+var TL_POOL=["did","is","for","was","be","at","does","been"];
+function tlToks(en){return en.trim().split(/\s+/).map(function(w){return w.replace(/^["“(]+/,"").replace(/[.,!?;:"”)]+$/,"");}).filter(function(w){return w;});}
+function tlKey(w){return w.toLowerCase().replace(/[’]/g,"'");}
+function tlSeed(k){var s=0;for(var z=0;z<k.length;z++)s=(s*31+k.charCodeAt(z))%100003;return s;}
+/* タイルを作る：文の単語＋使わない単語（2〜3個）を、決まった順にまぜる */
+function tlMake(en,key,extra){
+ var w=tlToks(en),have={};w.forEach(function(x){have[tlKey(x)]=1;});
+ var cand=[],seen={};
+ (extra||[]).concat([]).forEach(function(d){cand.push([d,-1]);});
+ w.forEach(function(x,i){(TL_DIS[tlKey(x)]||[]).forEach(function(d){cand.push([d,i]);});});
+ TL_POOL.forEach(function(d){cand.push([d,-1]);});
+ var seed=tlSeed(key),n=w.length>=5?3:2,dis=[];
+ cand=cand.filter(function(c){var k=tlKey(c[0]);if(have[k]||seen[k])return false;seen[k]=1;return true;});
+ /* 文の中の単語から作ったものを先に、まぜる順は key で決める */
+ var near=cand.filter(function(c){return c[1]>=0||(extra||[]).indexOf(c[0])>=0;}),far=cand.filter(function(c){return near.indexOf(c)<0;});
+ near.sort(function(a,b){return ((tlSeed(a[0])+seed)%97)-((tlSeed(b[0])+seed)%97);});
+ near.concat(far).slice(0,n).forEach(function(c){dis.push(c[1]===0&&w[0]!=="I"?cap(c[0]):c[0]);});
+ var tiles=w.concat(dis),ord=tiles.map(function(t,i){return i;});
+ ord.sort(function(a,b){return ((a*37+seed)%53)-((b*37+seed)%53)||a-b;});
+ return {words:w,tiles:ord.map(function(i){return tiles[i];})};
+}
+function tlState(ctx,items){
+ var t=S.tl;if(!t||t.ctx!==ctx){t=S.tl={ctx:ctx,m:"listen",i:0,ans:[],res:null,hint:false,ok:{}};}
+ if(t.i>=items.length)t.i=0;return t;
+}
+function tlSlow(text){var r=S.rate;S.rate=Math.min(r,0.6);var back=function(){S.rate=r;};speak(text,back,"Y");setTimeout(back,20000);}
+/* 画面：items=[[英文,日本語],…]、ctx=どこの練習か、extra=まぜたい単語 */
+function tlView(items,ctx,extra){
+ if(!items.length)return "";
+ var t=tlState(ctx,items),it=items[t.i],mk=tlMake(it[0],ctx+"#"+t.i,extra),used={};t.ans.forEach(function(k){used[k]=1;});
+ var bad={};if(t.res===false){var a=t.ans.map(function(k){return tlKey(mk.tiles[k]);});mk.words.forEach(function(w,i){if(a[i]!==tlKey(w))bad[i]=1;});a.forEach(function(x,i){if(i>=mk.words.length)bad[i]=1;});}
+ var modes='<div class="tlmodes"><button class="b'+(t.m==="listen"?" on":"")+'" data-a="tlmode" data-v="listen">🎧 聞いて並べる</button><button class="b'+(t.m==="ja"?" on":"")+'" data-a="tlmode" data-v="ja">あ 日本語を見て並べる</button></div>';
+ var prompt=t.m==="listen"?'<div class="row"><button class="b go" data-a="tlsay">▶ 聞く</button><button class="b" data-a="tlslow">ゆっくり</button><button class="b'+(t.hint?" on":"")+'" data-a="tlhint">ヒント（日本語）</button><span class="dim">'+(t.i+1)+' / '+items.length+'</span></div>'+(t.hint?'<div class="dim">'+h(it[1])+'</div>':'<div class="dim">聞こえた順に、下の単語を押そう。</div>')
+  :'<div class="row"><span class="dim">'+(t.i+1)+' / '+items.length+'</span></div><div class="big tlja">'+h(it[1])+'</div><div class="dim">この日本語に合うように、下の単語を押そう。</div>';
+ var line='<div class="tlans'+(t.res===true?" ok":"")+'">'+(t.ans.length?t.ans.map(function(k,i){return '<button class="tlt en'+(bad[i]?" ng":"")+'" data-a="tlrm" data-v="'+i+'"'+(t.res===true?" disabled":"")+'>'+h(mk.tiles[k])+'</button>';}).join(""):'<span class="dim">ここに文ができます</span>')+'</div>';
+ var bank='<div class="tlbank">'+mk.tiles.map(function(w,k){return '<button class="tlt en'+(used[k]?" used":"")+'" data-a="tladd" data-v="'+k+'"'+(used[k]||t.res===true?" disabled":"")+'>'+h(w)+'</button>';}).join("")+'</div>';
+ var fb="";
+ if(t.res===true)fb='<div class="praise">◎ '+h(PRAISE[(t.i+tlSeed(ctx))%PRAISE.length])+'</div>'+'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button><div class="dim">'+h(it[1])+'</div>';
+ else if(t.res===false)fb='<div class="hl"><b>赤いところが違います。</b></div><div class="dim">正しい文：</div><button class="sent en" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button>'+(t.m==="listen"?'<div class="dim">'+h(it[1])+'</div>':"");
+ var acts='<div class="row">'+(t.res===null?'<button class="b" data-a="tlclr"'+(t.ans.length?"":" disabled")+'>やり直す</button><div class="sp"></div><button class="b go" data-a="tlchk"'+(t.ans.length?"":" disabled")+'>確かめる</button>'
+  :t.res===false?'<button class="b" data-a="tlclr">もう一度</button><div class="sp"></div><button class="b go" data-a="tlnext">次の文 ▶</button>'
+  :'<div class="sp"></div><button class="b go next" data-a="tlnext">次の文 ▶</button>')+'</div>';
+ var done=Object.keys(t.ok).filter(function(k){return t.ok[k];}).length;
+ return '<div class="tlbox">'+modes+prompt+line+bank+fb+acts+'<div class="dim" style="font-size:.85rem">1回目で正解：'+done+' / '+items.length+'　（使わない単語が2〜3個まじっています）</div></div>';
+}
+var TL_ITEMS=null;/* いま画面に出ている items（ボタンの動きで使う） */
+var TACT={
+ tlopen:function(){S.tlOpen=!S.tlOpen;},
+ tlmode:function(d){var t=S.tl;t.m=d.v;t.ans=[];t.res=null;t.hint=false;if(d.v==="listen"&&TL_ITEMS)speak(TL_ITEMS[t.i][0],null,"Y");},
+ tladd:function(d){var t=S.tl;if(t.res!==null)return false;var k=+d.v;if(t.ans.indexOf(k)<0)t.ans.push(k);},
+ tlrm:function(d){var t=S.tl;if(t.res===true)return false;t.ans.splice(+d.v,1);t.res=null;},
+ tlclr:function(){var t=S.tl;t.ans=[];t.res=null;},
+ tlchk:function(){var t=S.tl,it=TL_ITEMS[t.i],mk=tlMake(it[0],t.ctx+"#"+t.i,TL_EXTRA);
+  var a=t.ans.map(function(k){return tlKey(mk.tiles[k]);}).join(" "),b=mk.words.map(tlKey).join(" ");
+  t.res=a===b;if(t.ok[t.i]===undefined)t.ok[t.i]=t.res;
+  if(t.res)speak(it[0],null,"Y");},
+ tlnext:function(){var t=S.tl;t.i=(t.i+1)%TL_ITEMS.length;t.ans=[];t.res=null;t.hint=false;if(t.m==="listen")speak(TL_ITEMS[t.i][0],null,"Y");},
+ tlsay:function(){speak(TL_ITEMS[S.tl.i][0],null,"Y");return false;},
+ tlslow:function(){tlSlow(TL_ITEMS[S.tl.i][0]);return false;},
+ tlhint:function(){S.tl.hint=!S.tl.hint;}
+};
+var TL_EXTRA=null;
+function tlUse(items,ctx,extra){TL_ITEMS=items;TL_EXTRA=extra||null;return tlView(items,ctx,extra);}
+/* テーマの「表現する」：3つの言い方（選んだ言葉を入れて）と、Kai との会話の文 */
+function themeTlItems(st){
+ var s=sel(st),xi=s.x!=null?s.x:0,xo=st.x?st.x[xi]:null,out=[],seen={};
+ var add=function(en,ja){if(!en||seen[en])return;seen[en]=1;out.push([en,ja]);};
+ st.lv.forEach(function(l){add(fill(l[0],xo),xo?l[1].replace(/～/g,xo[1]):l[1]);});
+ add(st.q[0],st.q[1]);add(st.ka[0],st.ka[1]);var r=kr(st);if(r)add(r[0],r[1]);
+ return out;
+}
+function themeTl(st){
+ var s=sel(st),xi=s.x!=null?s.x:0;
+ return '<div class="card tlwrap"><div class="row"><b>🧩 ならべて深める</b><span class="dim">聞いた文・日本語の文を、単語を並べて組み立てる</span><div class="sp"></div><button class="b'+(S.tlOpen?" on":"")+'" data-a="tlopen">'+(S.tlOpen?"閉じる":"開く")+'</button></div>'+
+  (S.tlOpen?tlUse(themeTlItems(st),"t:"+st.id+":"+xi):"")+'</div>';
+}
+
 /* 文法フォーカス（v0.24）：1つの文法を集中して練習する。英文は Kai の設定（プロジェクトの Sunlit_Path_Kaiの設定.md）に合わせる。
    1つの文法は「使い方（parts）」に分け、使い方ごとに 意味と形 → 基本文 → 作る → 確かめる → 自分の文 を練習する。
    そのあと 見分ける（まぜて）・くらべる（似ている文法との違い）・まとめテスト（使い方ごとの点数）。
@@ -2105,7 +2204,7 @@ var GRAM=[
    手順：①しくみ（全体） → 使い方ごと（意味と形・基本文・作る・確かめる・自分の文） → 見分ける（まぜて） → くらべる（似ている文法） → まとめテスト
    録音は使っている人の iPad やパソコンの中だけ（外には送らない）。まとめテストの点数は記録（events の type=gram）に残す。 */
 var GNUM=["①","②","③","④","⑤","⑥","⑦","⑧","⑨"];
-var PTABS=["意味と形","基本文","作る","確かめる","自分の文"];
+var PTABS=["意味と形","基本文","作る","確かめる","ならべて深める","自分の文"];
 function gSteps(g){var s=[{k:"rule",name:"しくみ",sub:"全体を見る"}];
  g.parts.forEach(function(p,i){s.push({k:"part",p:i,name:p.name,sub:"使い方 "+(i+1),color:p.color});});
  s.push({k:"sort",name:"見分ける",sub:"まぜて練習"},{k:"comp",name:"くらべる",sub:"似ている文法"},{k:"test",name:"まとめテスト",sub:g.test.length+"問"});
@@ -2118,9 +2217,9 @@ function gP(){var s=gSt();return s&&s.k==="part"?gG().parts[s.p]:null;}
 function gShuffle(arr,key){var ord=arr.map(function(o,i){return i;}),seed=0;for(var z=0;z<key.length;z++)seed=(seed*31+key.charCodeAt(z))%9973;
  ord.sort(function(x,y){return ((x*7+seed)%11)-((y*7+seed)%11)||x-y;});return ord;}
 /* 選ぶ問い（見分ける・作るの選ぶ・確かめる・くらべる・テストで共通） */
-function gChoice(q,key,picked,act,showFb){
- var ord=gShuffle(q[2],key);
- var html='<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(q[0].replace(/\(\s*\)/g,"blank").replace(/　.*$/,""))+'">'+h(q[0])+'</button><div class="dim">'+h(q[1])+'</div>'+
+function gChoice(q,key,picked,act,showFb,inline){
+ var ord=gShuffle(q[2],key),qt=inline&&/\(\s*\)/.test(q[0])?q[0].replace(/\(\s*\)/,"( "+ord.map(function(i){return q[2][i];}).join(" / ")+" )"):q[0];
+ var html='<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(q[0].replace(/\(\s*\)/g,"blank").replace(/　.*$/,""))+'">'+h(qt)+'</button><div class="dim">'+h(q[1])+'</div>'+
   '<div class="tiles rqc">'+ord.map(function(i){var o=q[2][i],cls=picked===i?(i===q[3]?" ok":" ng"):"";return '<button class="tile'+cls+'" data-a="'+act+'" data-v="'+i+'"><span class="'+(/[A-Za-z]/.test(o)?"en":"ja")+'">'+h(o)+'</span></button>';}).join("")+'</div>';
  if(picked!=null&&showFb!==false)html+=picked===q[3]?'<div class="praise">◎ その通り！</div><div>'+h(q[4])+'</div>':'<div class="hl"><b>もう一度考えてみよう。</b></div>';
  return html;
@@ -2148,7 +2247,7 @@ function gPart(g,p){
  var f=S.gf,st=gSt();
  var head='<div class="card gfph" style="border-color:'+p.color+'"><b style="color:'+p.color+';font-size:1.2rem">'+st.no+' '+h(p.name)+'</b>　<span>'+h(p.mean)+'</span></div>'+
   '<div class="gfpt">'+PTABS.map(function(t,i){return '<button class="b'+(f.pt===i?" on":"")+'" data-a="gpt" data-v="'+i+'">'+(i+1)+' '+t+'</button>';}).join("")+'</div>';
- return head+[gPMean,gBase,gMake,gChk,gOwn][f.pt](g,p);
+ return head+[gPMean,gBase,gMake,gChk,gTl,gOwn][f.pt](g,p);
 }
 function gPMean(g,p){
  return '<div class="gfmean"><div class="card">'+gLine(p.svg,p.color)+gSay(p.ex[0],p.ex[1])+'</div>'+
@@ -2202,10 +2301,15 @@ function gMake(g,p){
  var q=p.make.pick[f.pi];
  return tabs+gChoice(q,g.id+p.key+"p"+f.pi,f.pp[f.pi],"gpick")+gNav(f.pi,p.make.pick.length,"gpi","確かめるへ ▶","gptnext");
 }
+function gTlItems(p){var out=[],seen={};p.base.concat(p.make.order.map(function(m){return [m[0],m[1]];})).forEach(function(b){if(!seen[b[0]]){seen[b[0]]=1;out.push([b[0],b[1]]);}});return out;}
+function gTl(g,p){
+ return '<div class="card"><b>🧩 ならべて深める</b>　<span class="dim">基本文と作るの文を、聞いて・日本語を見て、単語を並べて組み立てよう。</span></div>'+
+  tlUse(gTlItems(p),"g:"+g.id+":"+p.key,p.tdis||g.tdis)+gNext("自分の文へ ▶");
+}
 function gChk(g,p){
  var f=S.gf,n=p.chk.length,ok=Object.keys(f.kf).filter(function(k){return f.kf[k];}).length;
  return '<div class="card"><span class="lab go">'+h(p.name)+' だけの問い</span>　<span class="dim">1回目で正解 '+ok+' / 答えた '+Object.keys(f.kf).length+'（全部で '+n+'問）</span></div>'+
-  gChoice(p.chk[f.ki],g.id+p.key+"k"+f.ki,f.kp[f.ki],"gchk")+gNav(f.ki,n,"gki","自分の文へ ▶","gptnext");
+  gChoice(p.chk[f.ki],g.id+p.key+"k"+f.ki,f.kp[f.ki],"gchk")+gNav(f.ki,n,"gki","ならべて深めるへ ▶","gptnext");
 }
 function gCheck(g,p,t){
  var s=" "+norm(t).toLowerCase().replace(/[.,!?]/g," ")+" ",form=g.check.test(norm(t)),marks=p.marks.filter(function(m){return s.indexOf(" "+m+" ")>=0;});
@@ -2249,7 +2353,7 @@ function gTest(g){
    '<div class="card">'+g.test.map(function(q,i){var a=f.ta[i],good=a===q[3];return '<div class="row"><span class="lab '+(good?"you":"rev")+'">'+(good?"◎":"×")+'</span><span class="en">'+h(q[0])+'</span><span class="dim">答え：</span><span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+h(q[2][q[3]])+'</span></div>'+(good?"":'<div class="dim" style="margin-left:2.2rem">'+h(q[4])+'</div>');}).join("")+'</div>'+
    '<div class="row"><button class="b go" data-a="gtretry">もう一度テストする</button></div>';}
  var q=g.test[f.ti],a=f.ta[f.ti];
- return '<div class="card"><span class="lab go">問い '+(f.ti+1)+' / '+n+'</span>　<span class="dim">答えると、すぐに正しいか分かります。</span></div>'+gChoice(q,g.id+"t"+f.ti,a,"gtans")+
+ return '<div class="card"><span class="lab go">問い '+(f.ti+1)+' / '+n+'</span>　<span class="dim">答えると、すぐに正しいか分かります。</span></div>'+gChoice(q,g.id+"t"+f.ti,a,"gtans",true,true)+
   (a!=null&&a!==q[3]?'<div class="dim">正しい答え：<span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+h(q[2][q[3]])+'</span>　'+h(q[4])+'</div>':"")+
   '<div class="row"><div class="sp"></div>'+(a!=null?'<button class="b go next" data-a="gtnext">'+(f.ti<n-1?"次の問い ▶":"結果を見る ▶")+'</button>':"")+'</div>';
 }
@@ -2272,7 +2376,7 @@ function gLog(ok,n){var g=gG(),o={type:"gram",theme:"gram-"+g.id,step:"gram-"+g.
 function gInp(){
  var f=S.gf,p=gP();
  if(p&&f.pt===1){if(f.bm==="listen")S.inp=freshInp("conv");else{S.inp=freshInp("ans");S.inp.method=f.bm==="voice"?"voice":f.bm==="type"?"abc":"hand";}}
- else if(p&&f.pt===4)S.inp=freshInp("ans");
+ else if(p&&f.pt===5)S.inp=freshInp("ans");
  else S.inp=null;
  resetHW();
 }
@@ -2404,7 +2508,7 @@ function vMake(st){
   '<div class="dim">'+L("yoursent")+'（押すと聞けます）</div>'+(sent?'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(sent)+'">'+h(sent)+'</button>':'<div class="sent dim">上から選ぶと、ここに文ができます。</div>')+
   (sent?'<div class="card">'+methodRow(["abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem">'+chkBtn()+'<span class="dim" style="font-size:.85rem">書いた文・言った文を、4つの見方で点検します</span></div>'+chkCard(S.inp.chk):'<div class="dim" style="font-size:.85rem">見ながら打つ・声で言う・手で書くと、文が身につきます。</div>')+
    '<div class="row" style="margin-top:.4rem">'+noteBtn()+'<span class="dim" style="font-size:.85rem">気に入った文を自分のノートに残せます</span></div></div>':"")+
-  '<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="0">'+L("back")+'</button><div class="sp"></div><button class="b go'+(sent?" next":"")+'" data-a="stage" data-v="2"'+(sent?"":" disabled")+'>'+L("next")+'</button></div>';
+  themeTl(st)+'<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="0">'+L("back")+'</button><div class="sp"></div><button class="b go'+(sent?" next":"")+'" data-a="stage" data-v="2"'+(sent?"":" disabled")+'>'+L("next")+'</button></div>';
 }
 function convLines(st){
  if(S.swap)return [["Y",st.q[0],st.q[1]],["K",st.ka[0],st.ka[1]],["Y",kr(st)[0],kr(st)[1]]];
@@ -2936,7 +3040,7 @@ var ACT={
   run("register",{nick:n,cls:c},function(r){if(r&&r.ok){S.nick=n;S.cls=c;render();}else toast((r&&r.msg)||"登録できませんでした");});return false;
  }
 };
-Object.keys(MYACT).forEach(function(k){ACT[k]=MYACT[k];});Object.keys(RACT).forEach(function(k){if(ACT[k])throw new Error("ACT key dup "+k);ACT[k]=RACT[k];});Object.keys(GACT).forEach(function(k){if(ACT[k])throw new Error("ACT key dup "+k);ACT[k]=GACT[k];});
+Object.keys(MYACT).forEach(function(k){ACT[k]=MYACT[k];});Object.keys(RACT).forEach(function(k){if(ACT[k])throw new Error("ACT key dup "+k);ACT[k]=RACT[k];});Object.keys(GACT).forEach(function(k){if(ACT[k])throw new Error("ACT key dup "+k);ACT[k]=GACT[k];});Object.keys(TACT).forEach(function(k){if(ACT[k])throw new Error("ACT key dup "+k);ACT[k]=TACT[k];});
 document.addEventListener("click",function(e){
  var el=e.target.closest?e.target.closest("[data-a]"):null;if(!el||el.disabled)return;
  var f=ACT[el.dataset.a];if(!f)return;
@@ -2976,7 +3080,7 @@ if(GAS){
   run("getDict",null,function(t){try{S.dict=JSON.parse(t);render();}catch(e){}});
  });
 }
-window.__WP={S:S,render:render,READ:READ,GRAM:GRAM};
+window.__WP={tlMake:tlMake,tlKey:tlKey,tlNow:function(){return [TL_ITEMS,TL_EXTRA];},S:S,render:render,READ:READ,GRAM:GRAM};
 })();
 </script>
 </body>
