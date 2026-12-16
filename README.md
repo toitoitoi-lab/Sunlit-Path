@@ -2,13 +2,13 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.27 public
+- Version: v0.27.1 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
 - Theme "A Day Abroad" (v0.25): asking the way, trying local food, doing what you love and buying a souvenir — joins modals, the present perfect (progressive), infinitives and the passive in one trip.
 - v0.26: a progress strip (step n / 6, stage m / 4) on every theme; in "A Day Abroad", step 1 has a town map of 12 famous cities (Seoul, Taipei, Bangkok, Singapore, Honolulu, Sydney, London, Paris, Rome, Barcelona, New York, Vancouver) with automatic directions and a Google Maps view; more word choices and three different Kai replies.
-- v0.27: the town map now has 47 cities around the world, grouped by region (Asia & Middle East, Germany, Europe, Eastern Europe & Russia, Africa, the Americas, Oceania & Hawaii). Each city has a station and five places, including food or a market and a shopping area; local names are shown next to the English names (e.g. Munich / München).
+- v0.27: the town map now has 48 cities (v0.27.1: Freiburg added) around the world, grouped by region (Asia & Middle East, Germany, Europe, Eastern Europe & Russia, Africa, the Americas, Oceania & Hawaii). Each city has a station and five places, including food or a market and a shopping area; local names are shown next to the English names (e.g. Munich / München).
 - "My theme": students build their own word book and route. Saved only on the device.
 
 Note: The levels (A1–C2) are practice stages based on word lists such as CEFR-J. This app is not test preparation for Eiken or CEFR exams and does not certify a level.
