@@ -198,7 +198,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.29";
+var VERSION="v0.29.1";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -2513,7 +2513,7 @@ function vTeacher(){
     (r.fileId?(S.imgs[r.fileId]?'<img class="photo" src="'+S.imgs[r.fileId]+'" alt="">':'<button class="b sm" data-a="img" data-v="'+h(r.fileId)+'">見る</button>'):"")+'</td></tr>';}).join("")+'</table>');
  return bar(L("h_teacher"),"新しい順に200件")+'<div class="main"><div class="row"><button class="b go" data-a="build">集計する（学んだ日・成績素点・学びの記録）</button><span class="dim">毎晩も自動で集計します。結果はスプレッドシートの grades・grades_detail・days に入ります。重みや期間は settings で変えられます。</span></div><div class="row"><button class="b" data-a="treload">'+L("reload")+'</button><span class="dim">画面に出るのはクラスとニックネームだけです。手順の「t4-2」はテーマ4の手順2。生徒のノート（Google ドキュメント）はドライブの Sunlit_Path_records にあります。</span></div>'+body+'</div>';
 }
-var RG_ROLES=["生徒","保護者","教員","支援者","校外生"];
+var RG_ROLES=["校外生","支援者","保護者","教員"];
 function rgLabel(R){return R.g===9?"ゲスト（"+RG_ROLES[R.r-1]+"）":R.g+"年"+R.c+"組"+R.n+"番";}
 function vRegister(){
  /* v0.28：学年・クラス・出席番号をボタンで選んでから、ニックネームを入れる。クラスの欄には「1年3組5番」の形で残す
