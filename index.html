@@ -203,7 +203,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.31";
+var VERSION="v0.32";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1048,7 +1048,7 @@ var KANA="a:ア|swims:スイムズ|it's:イッツ|thai:タイ|speaks:スピー�
 
 var PRAISE=["Great!","Nice work!","Well done!","Good job!","Awesome!","You did it!"];
 var STAGES=["聞く","表現する","やり取り","自分の文"];
-var METHODS={keep:"選んだ文",abc:"ABCキーボード",voice:"声で",hand:"手書き",photo:"写真"};
+var METHODS={keep:"選んだ文",tile:"並べて",abc:"ABCキーボード",voice:"声で",hand:"手書き",photo:"写真"};
 var LEVELS=[["やさしい","言い方 1つでクリア（言い方1だけでもOK）",1],["標準","言い方 2つでクリア",2],["実践","言い方 3つでクリア",3]];
 var TIER4=TIERS.concat([["自分の言葉","オリジナル"]]);
 
@@ -1328,7 +1328,7 @@ var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Theme
  note:["Save to notes","ノートに{残|のこ}す"],more:["Try another way","ほかの{言|い}い{方|かた}も{試|ため}す"],redo:["Try again","{同|おな}じ{言|い}い{方|かた}をもう{一度|いちど}"],toroute:["Back to route","{道|みち}へ{戻|もど}る"],
  submit:["Done (submit)","できた（{提出|ていしゅつ}）"],resubmit:["Submit again","もう{一度|いちど}{提出|ていしゅつ}する"],thick:["Thick pen","{太|ふと}いペン"],read:["Read text","{文字|もじ}を{読|よ}み{取|と}る"],
  showkb:["Show keyboard","ABCキーボードを{出|だ}す"],caps:["Caps","{大文字|おおもじ}"],space:["Space","スペース"],photobtn:["Take / choose a photo","{写真|しゃしん}を{撮|と}る・{選|えら}ぶ"],
- m_keep:["Chosen sentence","{選|えら}んだ{文|ぶん}"],m_abc:["ABC keyboard","ABCキーボード"],m_voice:["Voice","{声|こえ}で"],m_hand:["Handwriting","{手書|てが}き"],m_photo:["Photo","{写真|しゃしん}"],
+ m_keep:["Chosen sentence","{選|えら}んだ{文|ぶん}"],m_tile:["Word tiles","{並|なら}べる"],m_abc:["ABC keyboard","ABCキーボード"],m_voice:["Voice","{声|こえ}で"],m_hand:["Handwriting","{手書|てが}き"],m_photo:["Photo","{写真|しゃしん}"],
  t0:["Way 1","{言|い}い{方|かた}1"],t1:["Way 2","{言|い}い{方|かた}2"],t2:["Way 3","{言|い}い{方|かた}3"],t3:["My own","{自分|じぶん}の{言葉|ことば}"],
  ts0:["",""],ts1:["",""],ts2:["",""],check:["Check","{点検|てんけん}する"],h_mine:["My learning","{学|まな}びの{記録|きろく}"],color:["Color","{色|いろ}"],kblabel:["Layout","{並|なら}び"],ser_mieru:["Clear","{見|み}やすい"],ser_pastel:["Pastel","パステル"],th_ichigo:["Strawberry", "いちごミルク"],th_lavender:["Lavender", "ラベンダー"],th_mint:["Mint", "ミント"],th_lemon:["Lemon", "レモン"],th_sora:["Sky", "そらいろ"],th_peach:["Peach", "ピーチ"],kbl_abc:["ABC order","ABC{順|じゅん}"],kbl_qw:["Keyboard","キーボード{順|じゅん}"],th_night:["Night", "{夜|よる}"],th_neon:["Neon", "ネオン"],th_ocean:["Ocean", "{海|うみ}"],th_sakura:["Sakura", "{桜|さくら}"],th_mori:["Forest", "{森|もり}"],checkres:["Check","{点検|てんけん}"],ts3:["Original","オリジナル"],
  lv0:["Easy","やさしい"],lv1:["Standard","{標準|ひょうじゅん}"],lv2:["Challenge","{実践|じっせん}"],level:["Level","{取|と}り{組|く}み{方|かた}"],
@@ -1381,6 +1381,7 @@ function methodRow(list,closable){
 function inputBody(){
  var a=S.inp;
  if(a.method==="keep")return '<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(a.text)+'">'+h(a.text)+'</button><div class="dim">選んだ文をそのまま使います。自分で書きたいときは、ほかの答え方を選びます。</div>';
+ if(a.method==="tile")return tileInput();
  if(a.method==="abc")return typedBox()+kb();
  if(a.method==="voice")return '<div>下の枠を押して、キーボードの <b>マイク</b> を押してから英語で話します。違う所は直せます。</div><textarea id="ta" class="en" lang="en" autocapitalize="sentences" autocomplete="off" spellcheck="false">'+h(a.text)+'</textarea>'+
   '<button class="b" data-a="sayta">▶ '+L("play")+'</button>';
@@ -1389,6 +1390,13 @@ function inputBody(){
   (a.img?'<img class="photo" src="'+a.img+'" alt="撮った写真">'+(GAS?'<button class="b" data-a="read">'+L("read")+'</button>':""):"")+(a.read!==undefined||(a.img&&!GAS)?readBox():"");
  return "";
 }
+/* 作文の答え方「並べる」（v0.32）：いま作る文を、単語のタイルを並べて組み立てる。できたら、その文で点検・保存できる */
+function tileJa(st){var s=sel(st),xi=s.x!=null?s.x:0,xo=st.x?st.x[xi]:null;
+ if(S.stage===2&&S.conv){var ls=convLines(st),l=ls[Math.min(S.conv.i,ls.length-1)];if(l&&l[2])return l[2];}
+ var lv=S.stage===3?S.lvSel:s.lv,L1=st.lv[Math.min(lv,2)];return xo?L1[1].replace(/～/g,xo[1]):L1[1];}
+function tileInput(){var st=cur(),tg=st?chkTarget(st):"";
+ if(!tg)return '<div class="dim">'+LJ("上で言い方と言葉を選ぶと、単語を並べて文を作れます。","Choose a way and a word above. Then build the sentence with word tiles.")+'</div>';
+ return tlUse([[tg,tileJa(st)]],"in:"+st.id+":"+S.stage+":"+tg,null,true);}
 function typedBox(){return '<div class="typed en" data-a="say" data-w="Y" data-t="'+h(S.inp.text)+'">'+h(S.inp.text)+'<span class="cur"></span></div>';}
 function readBox(){
  return '<div class="dim">'+(GAS?"読み取った文（違う所は ABCキーボードで直せます）":"書いた文を ABCキーボードで入れます（公開版は読み取りなし）")+'</div>'+typedBox()+
@@ -1815,6 +1823,22 @@ function rQAcheck(R){var r=S.rd,Tm=T();if(r.qaLogged||rqDone(R)<R.q.length)retur
  rLog("qa",{label:Tm.ja+" ／ 6 読む（QA）",rok:ok,rn:R.q.length});}
 
 
+/* ---------- 表示の切りかえ（v0.32）：文法フォーカスと「ならべて深める」も「漢字／ふりがな／English」に合わせる ----------
+   LJ(日本語,英語)：画面の言葉。English のときは英語、ふりがなのときはルビ付き。
+   fu(日本語)：説明や訳。English のときも日本語のまま（テーマの画面と同じ）、ふりがなのときはルビ付き。
+   ふりがなは FURI（言葉:読み）で付ける。長い言葉から先に当てる。 */
+var FURI="言:い|使:つか|長:なが|話:はな|知:し|習:なら|乗:の|動詞:どうし|原形:げんけい|問:とい|正解:せいかい|長:なが|聞く:きく|現在:げんざい|完了:かんりょう|答え:こたえ|使わ:つかわ|考え:かんがえ|分かり:わかり|疲れ:つかれ|日:にち|中:なか|働い:はたらい|空:そら|自分:じぶん|料理:りょうり|人:ひと|笑顔:えがお|本場:ほんば|寿司:すし|食べる:たべる|行き:いき|日本:にほん|文化:ぶんか|紹介:しょうかい|医者:いしゃ|病気:びょうき|見つける:みつける|助ける:たすける|過去:かこ|分詞:ぶんし|歳:さい|彼女:かのじょ|知っ:しっ|去年:きょねん|見る:みる|使い:つかい|頂上:ちょうじょう|私:わたし|友達:ともだち|英語:えいご|勉強:べんきょう|練習:れんしゅう|応援:おうえん|先生:せんせい|何:なに|買え:かえ|大丈夫:だいじょうぶ|世界中:せかいじゅう|紅茶:こうちゃ|新しい:あたらしい|映画:えいが|見:み|時間:じかん|走っ:はしっ|文:ぶん|点検:てんけん|保存:ほぞん|和食:わしょく|年:ねん|無形:むけい|遺産:いさん|登録:とうろく|言葉:ことば|書く:かく|機械:きかい|間:あいだ|期間:きかん|言う:いう|前:まえ|看板:かんばん|言語:げんご|書か:かか|食べ:たべ|家族:かぞく|考える:かんがえる|理由:りゆう|京都:きょうと|回:かい|訪れ:おとずれ|写真:しゃしん|撮る:とる|毎日:まいにち|使っ:つかっ|接続詞:せつぞくし|今:いま|納豆:なっとう|許可:きょか|本:ほん|読ん:よん|農家:のうか|今日:きょう|様子:ようす|使う:つかう|時:とき|表す:あらわす|目印:めじるし|行っ:いっ|意見:いけん|言お:いお|夢:ゆめ|国:くに|教え:おしえ|人気:にんき|水:みず|選ぶ:えらぶ|選び:えらび|有名:ゆうめい|美術館:びじゅつかん|行く:いく|頑張っ:がんばっ|必要:ひつよう|駅:えき|道:みち|学校:がっこう|町:まち|見え:みえ|意味:いみ|大きく:おおきく|違い:ちがい|上手:じょうず|反対:はんたい|聞い:きい|日本語:にほんご|単語:たんご|並べ:ならべ|組み立てる:くみたてる|家庭:かてい|科:か|富士山:ふじさん|登っ:のぼっ|場所:ばしょ|数:かず|買い:かい|状態:じょうたい|使い方:つかいかた|節:せつ|働く:はたらく|目標:もくひょう|楽しい:たのしい|興味:きょうみ|仕組み:しくみ|知り:しり|案内:あんない|絵:え|好き:すき|試合:しあい|来:き|家:いえ|環境:かんきょう|学ぶ:まなぶ|禁止:きんし|動物:どうぶつ|園:えん|宿題:しゅくだい|終え:おえ|遊べ:あそべ|備える:そなえる|動:どう|名詞:めいし|湖:みずうみ|集め:あつめ|疑問:ぎもん|主語:しゅご|入れる:いれる|住ん:すん|進行:しんこう|形:かたち|表し:あらわし|通り:とおり|継続:けいぞく|昼:ひる|姉:あね|大阪:おおさか|気に入っ:きにいっ|手:て|貸し:かし|思い:おもい|不定:ふてい|詞:し|目的:もくてき|値段:ねだん|尋ねる:たずねる|入っ:はいっ|見せ:みせ|合う:あう|決め:きめ|作る:つくる|助動詞:じょどうし|情報:じょうほう|副詞:ふくし|的:てき|用法:ようほう|生み出す:うみだす|力:ちから|一:いち|度:ど|博物館:はくぶつかん|大事:だいじ|体育:たいいく|月曜日:げつようび|具合:ぐあい|悪い:わるい|友だち:ともだち|犬:いぬ|飼っ:かっ|花火:はなび|体験:たいけん|話す:はなす|切る:きる|待っ:まっ|旅行:りょこう|忘れ:わすれ|描写:びょうしゃ|大好き:だいすき|海外:かいがい|最後:さいご|付けよ:つけよ|学習:がくしゅう|思う:おもう|一緒:いっしょ|相手:あいて|画面:がめん|録音:ろくおん|使え:つかえ|音声:おんせい|入力:にゅうりょく|遊べる:あそべる|公園:こうえん|作ら:つくら|思い出:おもいで|乗れ:のれ|困っ:こまっ|押す:おす|言え:いえ|手書き:てがき|針:はり|店:みせ|暮らし:くらし|大切:たいせつ|夕食:ゆうしょく|作っ:つくっ|教科:きょうか|経験:けいけん|買い物:かいもの|強い:つよい|話し手:はなして|気持ち:きもち|仕事:しごと|変わり:かわり|続ける:つづける|皿:さら|事情:じじょう|命令:めいれい|夏:なつ|祭り:まつり|並べる:ならべる|切符:きっぷ|普通:ふつう|入れ:いれ|比較:ひかく|級:きゅう|年間:ねんかん|準備:じゅんび|予定:よてい|言い方:いいかた|包丁:ほうちょう|夜:よる|気:き|得意:とくい|習う:ならう|天気:てんき|予想:よそう|大変:たいへん|働き:はたらき|話し掛ける:はなしかける|会う:あう|気分:きぶん|接着:せっちゃく|沖縄:おきなわ|古い:ふるい|お寺:おてら|桜:さくら|音楽:おんがく|歩い:あるい|思っ:おもっ|お願い:おねがい|やり方:やりかた|生徒:せいと|教える:おしえる|貯金:ちょきん|本当に:ほんとうに|分から:わから|海:うみ|心配:しんぱい|話せ:はなせ|土産:みやげ|探し:さがし|持っ:もっ|否定:ひてい|動作:どうさ|歩か:あるか|派:は|合わせ:あわせ|退屈:たいくつ|聞か:きか|風邪:かぜ|分:ふん|次:つぎ|週末:しゅうまつ|学ん:まなん|今年:ことし|全力:ぜんりょく|尽くし:つくし|楽しめる:たのしめる|空港:くうこう|待た:また|集める:あつめる|今夜:こんや|寒く:さむく|買っ:かっ|以上:いじょう|母:はは|魚:さかな|部屋:へや|掃除:そうじ|最近:さいきん|言い:いい|朝:あさ|早く:はやく|釣り:つり|結果:けっか|出る:でる|困ら:こまら|電車:でんしゃ|待ち:まち|続い:つづい|寒い:さむい|例:れい|出会っ:であっ|過ごし:すごし|便利:べんり|排出:はいしゅつ|減らす:へらす|役立つ:やくだつ|定番:ていばん|歌っ:うたっ|明日:あした|拾お:ひろお|選手:せんしゅ|買わ:かわ|電気:でんき|再生:さいせい|可能:かのう|公平:こうへい|窓:まど|開け:あけ|問い:とい|場:ば|一番:いちばん|来月:らいげつ|役に立つ:やくにたつ|物:もの|地元:じもと|出会う:であう|日曜日:にちようび|起き:おき|世界:せかい|大きな:おおきな|問題:もんだい|飲む:のむ|健康:けんこう|外国:がいこく|語:ご|信じ:しんじ|山:やま|登る:のぼる|作り:つくり|作れる:つくれる|お礼:おれい|所:ところ|多く:おおく|単純:たんじゅん|作業:さぎょう|読む:よむ|川:かわ|自然:しぜん|楽しむ:たのしむ|食べ物:たべもの|手伝い:てつだい|春:はる|声:こえ|長い:ながい|人々:ひとびと|事実:じじつ|確かめる:たしかめる|仕上げ:しあげ|子ども:こども|関わる:かかわる|途中:とちゅう|続け:つづけ|手紙:てがみ|学び:まなび|過ごそ:すごそ|国語:こくご|違う:ちがう|答える:こたえる|小さな:ちいさな|変化:へんか|生む:うむ|六甲山:ろっこうざん|医学:いがく|地熱:ちねつ|発電:はつでん|お金:おかね|受け身:うけみ|話せる:はなせる|昨日:きのう|始まっ:はじまっ|唐:とう|揚げ:あげ|焼く:やく|別:べつ|頼む:たのむ|資格:しかく|知れる:しれる|方:かた|工学:こうがく|脳:のう|科学:かがく|今月:こんげつ|冊:さつ|読み:よみ|増え:ふえ|浜辺:はまべ|洗わ:あらわ|妹:いもうと|曲:きょく|泳げ:およげ|関係:かんけい|代名詞:だいめいし|受ける:うける|もう一度:もういちど|頭痛:ずつう|読書:どくしょ|地面:じめん|蒸し焼き:むしやき|将来:しょうらい|腹痛:はらいた|荷物:にもつ|運ぶ:はこぶ|手伝っ:てつだっ|言わ:いわ|簡単:かんたん|祖父母:そふぼ|訪ね:たずね|作家:さっか|楽しん:たのしん|雪:ゆき|降る:ふる|風力:ふうりょく|身近:みぢか|紙:かみ|終わっ:おわっ|伝え:つたえ|弾け:ひけ|話し:はなし|試す:ためす|目当て:めあて|言っ:いっ|名前:なまえ|覚える:おぼえる|生まれる:うまれる|電話:でんわ|行動:こうどう|強:つよ|土地:とち|雪だるま:ゆきだるま|作業場:さぎょうば|付け:つけ|習慣:しゅうかん|形容詞:けいようし|日の出:ひので|日間:にちかん|奈良:なら|散歩:さんぽ|自己:じこ|会話:かいわ|通訳:つうやく|個:こ|水族館:すいぞくかん|解け:とけ|動か:うごか|読め:よめ|一部:いちぶ|助け:たすけ|温泉:おんせん|泳ぐ:およぐ|僕:ぼく|知ら:しら|小さい:ちいさい|字:じ|叶える:かなえる|義務:ぎむ|役に立ち:やくにたち|車:くるま|運転:うんてん|仮定:かてい|法:ほう|目:め|兄:あに|図書館:としょかん|説明:せつめい|心:こころ|残る:のこる|北海道:ほっかいどう|動画:どうが|旅先:たびさき|話しかける:はなしかける|安心:あんしん|目上:めうえ|合っ:あっ|絶対:ぜったい|型:かた|今朝:けさ|赤い:あかい|聞き:きき|無料:むりょう|払わ:はらわ|看護:かんご|師:し|来年:らいねん|趣味:しゅみ|帽子:ぼうし|動かさ:うごかさ|頻度:ひんど|句:く|体:からだ|強く:つよく|提案:ていあん|たった今:たったいま|信じる:しんじる|広島:ひろしま|書き:かき|階:かい|建て:だて|乗る:のる|宇宙:うちゅう|選択:せんたく|足す:たす|急:きゅう|旅:たび|計画:けいかく|立てる:たてる|消す:けす|顔:かお|空気:くうき|休み:やすみ|楽しかっ:たのしかっ|辛い:つらい|撮っ:とっ|明るい:あかるい|色:いろ|弾い:ひい|求める:もとめる|眠い:ねむい|浴衣:ゆかた|着る:きる|夜ふかし:よふかし|君:きみ|何で:なんで|同じ:おなじ|頭:あたま|箱:はこ|市場:いちば|危ない:あぶない|主:しゅ|必ず:かならず|素敵:すてき|知り合っ:しりあっ|短く:みじかく|先週:せんしゅう|末:まつ|船:ふね|走り:はしり|雨がっぱ:あまがっぱ|感じ:かんじ|譲歩:じょうほ|雨:あめ|降ら:ふら|折り紙:おりがみ|考え方:かんがえかた|技術:ぎじゅつ|描く:えがく|分かる:わかる|夜景:やけい|未来:みらい|挑戦:ちょうせん|道具:どうぐ|以前:いぜん|東京:とうきょう|引っ越し:ひっこし|節約:せつやく|頼も:たのも|商店:しょうてん|街:まち|木:き|伝える:つたえる|詳しく:くわしく|助言:じょげん|格:かく|省略:しょうりゃく|動かす:うごかす|解く:とく|学べる:まなべる|線:せん|読み取る:よみとる|押し:おし|歌手:かしゅ|会っ:あっ|置く:おく|痛い:いたい|賛成:さんせい|修学旅行:しゅうがくりょこう|気に入り:きにいり|始め:はじめ|一人暮らし:ひとりぐらし|笑える:わらえる|美しい:うつくしい|近づく:ちかづく|最初:さいしょ|秋:あき|見つから:みつから|最高:さいこう|残さ:のこさ|障害:しょうがい|暮らせる:くらせる|城:しろ|食品:しょくひん|賞:しょう|大きい:おおきい|開ける:あける|基本:きほん|今週:こんしゅう|季節:きせつ|欲しい:ほしい|午前:ごぜん|めん類:めんるい|行か:いか|祝日:しゅくじつ|出:で|着:ちゃく|何と:なんと|身:み|安い:やすい|釣り糸:つりいと|行け:いけ|楽し:たのし|疲れる:つかれる|自転車:じてんしゃ|迷っ:まよっ|表現:ひょうげん|本当:ほんとう|保健:ほけん|室:しつ|景色:けしき|調べる:しらべる|祭:さい|座っ:すわっ|点:てん|支え:ささえ|正しい:ただしい|韓国:かんこく|合える:あえる|祖母:そぼ|訪ねる:たずねる|喉:のど|痛み:いたみ|気候:きこう|砂糖:さとう|走る:はしる|相撲:すもう|歴史:れきし|生まれ:うまれ|男の子:おとこのこ|参加:さんか|欠かさ:かかさ|乗り換えれ:のりかえれ|木工:もっこう|遊ぶ:あそぶ|歌う:うたう|面白い:おもしろい|毎年:まいとし|最上級:さいじょうきゅう|地球:ちきゅう|台所:だいどころ|もう少し:もうすこし|少なく:すくなく|約束:やくそく|覚え:おぼえ|緊張:きんちょう|分野:ぶんや|助かっ:たすかっ|変わる:かわる|注意:ちゅうい|勝っ:かっ|庭:にわ|祖父:そふ|補語:ほご|近く:ちかく|長年:ながねん|愛さ:あいさ|歌:うた|温暖:おんだん|化:か|似:に|文法:ぶんぽう|閉じる:とじる|見つかっ:みつかっ|旧:きゅう|市街:しがい|歩き回る:あるきまわる|時に:ときに|温かい:あたたかい|茶道:さどう|回数:かいすう|上着:うわぎ|美容:びよう|記録:きろく|残し:のこし|午後:ごご|感謝:かんしゃ|絵はがき:えはがき|置き:おき|乗っ:のっ|解決:かいけつ|来週:らいしゅう|会える:あえる|人生:じんせい|話:はなし|主題歌:しゅだいか|寝る:ねる|発表:はっぴょう|機器:きき|使いこなす:つかいこなす|地図:ちず|用意:ようい|焼い:やい|気に入る:きにいる|誕生:たんじょう|数学:すうがく|帰ら:かえら|音読:おんどく|熱々:あつあつ|呼びかける:よびかける|買う:かう|忙しい:いそがしい|花:はな|特別:とくべつ|甘い:あまい|来る:くる|山登り:やまのぼり|近い:ちかい|入る:はいる|作者:さくしゃ|置い:おい|場面:ばめん|分け:わけ|火山:かざん|多い:おおい|豊富:ほうふ|楽しま:たのしま|話そ:はなそ|肉:にく|幸せ:しあわせ|見分ける:みわける|戻っ:もどっ|上:うえ|帯:おび|前向き:まえむき|野菜:やさい|大:だい|点心:てんしん|月:つき|車いす:くるまいす|用:よう|取る:とる|社会:しゃかい|館:かん|少し:すこし|最終:さいしゅう|相談:そうだん|断る:ことわる|父:ちち|光:ひかり|夕日:ゆうひ|頃:ころ|勧める:すすめる|馬:うま|若い:わかい|最も:もっとも|充電:じゅうでん|決まっ:きまっ|新幹線:しんかんせん|増やす:ふやす|届く:とどく|医:い|靴:くつ|脱が:ぬが|台湾:たいわん|観光:かんこう|客:きゃく|物語:ものがたり|声優:せいゆう|太陽光:たいようこう|歯:は|一般:いっぱん|文字:もじ|暗い:くらい|夢中:むちゅう|主人公:しゅじんこう|歩く:あるく|植える:うえる|毎週:まいしゅう|やり取り:やりとり|実は:じつは|引い:ひい|寝:ね|座る:すわる|悲しい:かなしい|番:ばん|山道:さんどう|石油:せきゆ|出す:だす|名人:めいじん|落ち着い:おちつい|降っ:ふっ|習い事:ならいごと|部活:ぶかつ|高校:こうこう|分別:ふんべつ|体調:たいちょう|伝えよ:つたえよ|分間:ふんかん|報告:ほうこく|週:しゅう|毎朝:まいあさ|結婚式:けっこんしき|会え:あえ|介護:かいご|士:し|広まる:ひろまる|食べれ:たべれ|種類:しゅるい|使い分け:つかいわけ|勧め:すすめ|聞こえ:きこえ|順:じゅん|下:した|押そ:おそ|持つ:もつ|発音:はつおん|弟:おとうと|残っ:のこっ|進歩:しんぽ|お昼:おひる|軽い:かるい|飛行機:ひこうき|港:みなと|泳げる:およげる|昨夜:さくや|乗り換え:のりかえ|調子:ちょうし|使える:つかえる|伝わり:つたわり|礼:れい|工夫:くふう|多様:たよう|性:せい|守る:まもる|働け:はたらけ|楽しみ:たのしみ|終わら:おわら|冬:ふゆ|果物:くだもの|変動:へんどう|伝統:でんとう|招待:しょうたい|気遣う:きづかう|小学校:しょうがっこう|両面:りょうめん|直し:なおし|決意:けつい|山小屋:やまごや|外:そと|休む:やすむ|神戸:こうべ|生活:せいかつ|夜市:よいち|池:いけ|行ける:いける|がまん強く:がまんづよく|速く:はやく|音:おと|安く:やすく|出し:だし|世話:せわ|知る:しる|文章:ぶんしょう|翻訳:ほんやく|鳥:とり|感想:かんそう|変える:かえる|飽きる:あきる|変わら:かわら|周り:まわり|聞こえる:きこえる|訪れる:おとずれる|見つけ:みつけ|勝つ:かつ|承諾:しょうだく|者:しゃ|着物:きもの|美術:びじゅつ|理科:りか|見直す:みなおす|安全:あんぜん|役割:やくわり|果たす:はたす|熱:ねつ|店員:てんいん|赤信号:あかしんごう|止まら:とまら|個人:こじん|年寄り:としより|お客:おきゃく|見つかる:みつかる|服:ふく|召し上がれ:めしあがれ|開く:ひらく|音楽家:おんがくか|省エネ:しょうえね|教材:きょうざい|登山:とざん|依頼:いらい|初心者:しょしんしゃ|赤ちゃん:あかちゃん|見逃さ:みのがさ|全体:ぜんたい|塩:しお|電球:でんきゅう|昔ながら:むかしながら|少ない:すくない|光る:ひかる|教室:きょうしつ|無理:むり|静か:しずか|愛し:あいし|やり直す:やりなおす|姫路:ひめじ|誘う:さそう|速い:はやい|深める:ふかめる|確信:かくしん|森:もり|全部:ぜんぶ|兄さん:にいさん|役:やく|立ち:たち|見せる:みせる|出かけ:でかけ|通し:とおし|代わり:かわり|会社:かいしゃ|員:いん|残す:のこす|求め:もとめ|晴れる:はれる|牛乳:ぎゅうにゅう|質問:しつもん|水力:すいりょく|長く:ながく|正午:しょうご|合わせる:あわせる|過去形:かこけい|現在形:げんざいけい|進行形:しんこうけい|完了形:かんりょうけい|ing 形:ing けい|ing形:ingけい|不定詞:ふていし|to不定詞:toふていし|何回:なんかい|何時:なんじ|何年:なんねん|何人:なんにん|中学校:ちゅうがっこう|午前中:ごぜんちゅう|1日中:1にちじゅう|唐揚げ:からあげ|商店街:しょうてんがい|長い間:ながいあいだ|その間:そのあいだ|現在完了:げんざいかんりょう|現在進行形:げんざいしんこうけい|能動態:のうどうたい|日本人:にほんじん|一人:ひとり|1人:1ひとり|2人:2ふたり|過去分詞:かこぶんし|1時:1じ|1月:1がつ|2時:2じ|2月:2がつ|3時:3じ|3月:3がつ|4時:4じ|4月:4がつ|5時:5じ|5月:5がつ|6時:6じ|6月:6がつ|7時:7じ|7月:7がつ|8時:8じ|8月:8がつ|9時:9じ|9月:9がつ|10時:10じ|10月:10がつ|11時:11じ|11月:11がつ|12時:12じ|12月:12がつ|1年:1ねん|1日:1にち|1分:1ふん|2年:2ねん|2日:2にち|2分:2ふん|3人:3にん|3年:3ねん|3日:3にち|3分:3ふん|4人:4にん|4年:4ねん|4日:4にち|4分:4ふん|5人:5にん|5年:5ねん|5日:5にち|5分:5ふん|6人:6にん|6年:6ねん|6日:6にち|6分:6ふん|7人:7にん|7年:7ねん|7日:7にち|7分:7ふん|8人:8にん|8年:8ねん|8日:8にち|8分:8ふん|9人:9にん|9年:9ねん|9日:9にち|9分:9ふん|10人:10にん|10年:10ねん|10日:10にち|10分:10ふん|20人:20にん|20年:20ねん|20日:20にち|20分:20ふん|30人:30にん|30年:30ねん|30日:30にち|30分:30ふん|50人:50にん|50年:50ねん|50日:50にち|50分:50ふん";
+var FURI_M=null,FURI_RE=null;
+function furiInit(){FURI_M={};var ks=[];FURI.split("|").forEach(function(e){var i=e.indexOf(":");if(i>0){var k=e.slice(0,i);FURI_M[k]=e.slice(i+1);ks.push(k);}});
+ ks.sort(function(a,b){return b.length-a.length;});FURI_RE=new RegExp(ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|"),"g");}
+function rubyOf(sf,rd){var a=0,b=0;while(a<sf.length&&a<rd.length&&sf[a]===rd[a])a++;
+ while(b<sf.length-a&&b<rd.length-a&&sf[sf.length-1-b]===rd[rd.length-1-b])b++;
+ var mid=sf.slice(a,sf.length-b),rm=rd.slice(a,rd.length-b);if(!mid||!rm)return sf;
+ return sf.slice(0,a)+"<ruby>"+mid+"<rt>"+rm+"</rt></ruby>"+sf.slice(sf.length-b);}
+function furi(t){if(!FURI_RE)furiInit();return t.replace(FURI_RE,function(m){return rubyOf(m,FURI_M[m]);});}
+function fu(t){t=h(t==null?"":String(t));return S.ui==="ruby"?furi(t):t;}
+function LJ(ja,en){return S.ui==="en"?h(en):fu(ja);}
+function gNm(x){return S.ui==="en"&&x.en?h(x.en):fu(x.name);}
 /* ---------- ならべて深める（v0.30）：単語のタイルを押して文を並べる（聞いて並べる・日本語を見て並べる） ----------
    使わない単語を2〜3個まぜる。まぜる単語は、文の中の単語から「まちがえやすい形」を選ぶ（TL_DIS）。
    テーマの「表現する」と、文法フォーカスの使い方ごとの練習で使う。記録には残さない。 */
@@ -1858,23 +1882,23 @@ function tlState(ctx,items){
 }
 function tlSlow(text){var r=S.rate;S.rate=Math.min(r,0.6);var back=function(){S.rate=r;};speak(text,back,"Y");setTimeout(back,20000);}
 /* 画面：items=[[英文,日本語],…]、ctx=どこの練習か、extra=まぜたい単語 */
-function tlView(items,ctx,extra){
+function tlView(items,ctx,extra,single){
  if(!items.length)return "";
- var t=tlState(ctx,items),it=items[t.i],mk=tlMake(it[0],ctx+"#"+t.i,extra),used={};t.ans.forEach(function(k){used[k]=1;});
+ var t=tlState(ctx,items),cnt=single?"":'<span class="dim">'+(t.i+1)+' / '+items.length+'</span>',it=items[t.i],mk=tlMake(it[0],ctx+"#"+t.i,extra),used={};t.ans.forEach(function(k){used[k]=1;});
  var bad={};if(t.res===false){var a=t.ans.map(function(k){return tlKey(mk.tiles[k]);});mk.words.forEach(function(w,i){if(a[i]!==tlKey(w))bad[i]=1;});a.forEach(function(x,i){if(i>=mk.words.length)bad[i]=1;});}
- var modes='<div class="tlmodes"><button class="b'+(t.m==="listen"?" on":"")+'" data-a="tlmode" data-v="listen">🎧 聞いて並べる</button><button class="b'+(t.m==="ja"?" on":"")+'" data-a="tlmode" data-v="ja">あ 日本語を見て並べる</button></div>';
- var prompt=t.m==="listen"?'<div class="row"><button class="b go" data-a="tlsay">▶ 聞く</button><button class="b" data-a="tlslow">ゆっくり</button><button class="b'+(t.hint?" on":"")+'" data-a="tlhint">ヒント（日本語）</button><span class="dim">'+(t.i+1)+' / '+items.length+'</span></div>'+(t.hint?'<div class="dim">'+h(it[1])+'</div>':'<div class="dim">聞こえた順に、下の単語を押そう。</div>')
-  :'<div class="row"><span class="dim">'+(t.i+1)+' / '+items.length+'</span></div><div class="big tlja">'+h(it[1])+'</div><div class="dim">この日本語に合うように、下の単語を押そう。</div>';
- var line='<div class="tlans'+(t.res===true?" ok":"")+'">'+(t.ans.length?t.ans.map(function(k,i){return '<button class="tlt en'+(bad[i]?" ng":"")+'" data-a="tlrm" data-v="'+i+'"'+(t.res===true?" disabled":"")+'>'+h(mk.tiles[k])+'</button>';}).join(""):'<span class="dim">ここに文ができます</span>')+'</div>';
+ var modes='<div class="tlmodes"><button class="b'+(t.m==="listen"?" on":"")+'" data-a="tlmode" data-v="listen">🎧 '+LJ("聞いて並べる","Listen and build")+'</button><button class="b'+(t.m==="ja"?" on":"")+'" data-a="tlmode" data-v="ja">あ '+LJ("日本語を見て並べる","Build from Japanese")+'</button></div>';
+ var prompt=t.m==="listen"?'<div class="row"><button class="b go" data-a="tlsay">▶ '+LJ("聞く","Listen")+'</button><button class="b" data-a="tlslow">'+LJ("ゆっくり","Slow")+'</button><button class="b'+(t.hint?" on":"")+'" data-a="tlhint">'+LJ("ヒント（日本語）","Hint (Japanese)")+'</button>'+cnt+'</div>'+(t.hint?'<div class="dim">'+fu(it[1])+'</div>':'<div class="dim">'+LJ("聞こえた順に、下の単語を押そう。","Tap the words in the order you hear them.")+'</div>')
+  :'<div class="row">'+cnt+'</div><div class="big tlja">'+fu(it[1])+'</div><div class="dim">'+LJ("この日本語に合うように、下の単語を押そう。","Tap the words to make this sentence in English.")+'</div>';
+ var line='<div class="tlans'+(t.res===true?" ok":"")+'">'+(t.ans.length?t.ans.map(function(k,i){return '<button class="tlt en'+(bad[i]?" ng":"")+'" data-a="tlrm" data-v="'+i+'"'+(t.res===true?" disabled":"")+'>'+h(mk.tiles[k])+'</button>';}).join(""):'<span class="dim">'+LJ("ここに文ができます","Your sentence appears here")+'</span>')+'</div>';
  var bank='<div class="tlbank">'+mk.tiles.map(function(w,k){return '<button class="tlt en'+(used[k]?" used":"")+'" data-a="tladd" data-v="'+k+'"'+(used[k]||t.res===true?" disabled":"")+'>'+h(w)+'</button>';}).join("")+'</div>';
  var fb="";
- if(t.res===true)fb='<div class="praise">◎ '+h(PRAISE[(t.i+tlSeed(ctx))%PRAISE.length])+'</div>'+'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button><div class="dim">'+h(it[1])+'</div>';
- else if(t.res===false)fb='<div class="hl"><b>赤いところが違います。</b></div><div class="dim">正しい文：</div><button class="sent en" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button>'+(t.m==="listen"?'<div class="dim">'+h(it[1])+'</div>':"");
- var acts='<div class="row">'+(t.res===null?'<button class="b" data-a="tlclr"'+(t.ans.length?"":" disabled")+'>やり直す</button><div class="sp"></div><button class="b go" data-a="tlchk"'+(t.ans.length?"":" disabled")+'>確かめる</button>'
-  :t.res===false?'<button class="b" data-a="tlclr">もう一度</button><div class="sp"></div><button class="b go" data-a="tlnext">次の文 ▶</button>'
-  :'<div class="sp"></div><button class="b go next" data-a="tlnext">次の文 ▶</button>')+'</div>';
+ if(t.res===true)fb='<div class="praise">◎ '+h(PRAISE[(t.i+tlSeed(ctx))%PRAISE.length])+'</div>'+'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button><div class="dim">'+fu(it[1])+'</div>'+(single?'<div class="dim">'+LJ("この文で、点検・保存ができます。","You can now check or save this sentence.")+'</div>':"");
+ else if(t.res===false)fb='<div class="hl"><b>'+LJ("赤いところが違います。","The red words are wrong.")+'</b></div><div class="dim">'+LJ("正しい文：","Correct sentence:")+'</div><button class="sent en" data-a="say" data-w="Y" data-t="'+h(it[0])+'">'+h(it[0])+'</button>'+(t.m==="listen"?'<div class="dim">'+fu(it[1])+'</div>':"");
+ var acts='<div class="row">'+(t.res===null?'<button class="b" data-a="tlclr"'+(t.ans.length?"":" disabled")+'>'+LJ("やり直す","Clear")+'</button><div class="sp"></div><button class="b go" data-a="tlchk"'+(t.ans.length?"":" disabled")+'>'+LJ("確かめる","Check")+'</button>'
+  :t.res===false?'<button class="b'+(single?" go":"")+'" data-a="tlclr">'+LJ("もう一度","Try again")+'</button>'+(single?"":'<div class="sp"></div><button class="b go" data-a="tlnext">'+LJ("次の文","Next sentence")+' ▶</button>')
+  :(single?"":'<div class="sp"></div><button class="b go next" data-a="tlnext">'+LJ("次の文","Next sentence")+' ▶</button>'))+'</div>';
  var done=Object.keys(t.ok).filter(function(k){return t.ok[k];}).length;
- return '<div class="tlbox">'+modes+prompt+line+bank+fb+acts+'<div class="dim" style="font-size:.85rem">1回目で正解：'+done+' / '+items.length+'　（使わない単語が2〜3個まじっています）</div></div>';
+ return '<div class="tlbox">'+modes+prompt+line+bank+fb+acts+(single?'<div class="dim" style="font-size:.85rem">'+LJ("使わない単語が2〜3個まじっています。","There are 2 or 3 extra words.")+'</div>':'<div class="dim" style="font-size:.85rem">'+LJ("1回目で正解："+done+" / "+items.length+"　（使わない単語が2〜3個まじっています）","Right the first time: "+done+" / "+items.length+" (2 or 3 extra words)")+'</div>')+'</div>';
 }
 var TL_ITEMS=null;/* いま画面に出ている items（ボタンの動きで使う） */
 var TACT={
@@ -1886,14 +1910,15 @@ var TACT={
  tlchk:function(){var t=S.tl,it=TL_ITEMS[t.i],mk=tlMake(it[0],t.ctx+"#"+t.i,TL_EXTRA);
   var a=t.ans.map(function(k){return tlKey(mk.tiles[k]);}).join(" "),b=mk.words.map(tlKey).join(" ");
   t.res=a===b;if(t.ok[t.i]===undefined)t.ok[t.i]=t.res;
-  if(t.res)speak(it[0],null,"Y");},
+  if(t.res){speak(it[0],null,"Y");if(TL_SINGLE&&S.inp){S.inp.text=it[0];S.inp.chk=null;}}},
  tlnext:function(){var t=S.tl;t.i=(t.i+1)%TL_ITEMS.length;t.ans=[];t.res=null;t.hint=false;if(t.m==="listen")speak(TL_ITEMS[t.i][0],null,"Y");},
  tlsay:function(){speak(TL_ITEMS[S.tl.i][0],null,"Y");return false;},
  tlslow:function(){tlSlow(TL_ITEMS[S.tl.i][0]);return false;},
  tlhint:function(){S.tl.hint=!S.tl.hint;}
 };
 var TL_EXTRA=null;
-function tlUse(items,ctx,extra){TL_ITEMS=items;TL_EXTRA=extra||null;return tlView(items,ctx,extra);}
+var TL_SINGLE=false;
+function tlUse(items,ctx,extra,single){TL_ITEMS=items;TL_EXTRA=extra||null;TL_SINGLE=!!single;return tlView(items,ctx,extra,single);}
 /* テーマの「表現する」：3つの言い方（選んだ言葉を入れて）と、Kai との会話の文 */
 function themeTlItems(st){
  var s=sel(st),xi=s.x!=null?s.x:0,xo=st.x?st.x[xi]:null,out=[],seen={};
@@ -1904,11 +1929,11 @@ function themeTlItems(st){
 }
 /* 手順の文法の名前から、文法フォーカスの項目を探す（v0.31）。押すと文法フォーカスへ行き、「テーマにもどる」で戻れる */
 var GRAM_LINK=[[/助動詞|can|could|should|must|have to|will|be going to/i,"modal"],[/現在完了進行形/,"ppc"],[/現在完了/,"pp"]];
-function gramLinks(st){var seen={},b="";GRAM_LINK.forEach(function(r){if(r[0].test(st.gram||"")&&!seen[r[1]]){var g=GRAM.filter(function(x){return x.id===r[1];})[0];if(g){seen[r[1]]=1;b+='<button class="b" data-a="ggo" data-v="'+g.id+'">📘 文法フォーカス「'+h(g.title)+'」で練習する</button>';}}});
+function gramLinks(st){var seen={},b="";GRAM_LINK.forEach(function(r){if(r[0].test(st.gram||"")&&!seen[r[1]]){var g=GRAM.filter(function(x){return x.id===r[1];})[0];if(g){seen[r[1]]=1;b+='<button class="b" data-a="ggo" data-v="'+g.id+'">📘 '+(S.ui==="en"?"Grammar focus: "+h(g.en||g.title):fu("文法フォーカス「"+g.title+"」で練習する"))+'</button>';}}});
  return b?'<div class="row gflinks">'+b+'</div>':"";}
 function themeTl(st){
  var s=sel(st),xi=s.x!=null?s.x:0;
- return '<div class="card tlwrap"><div class="row"><b>🧩 ならべて深める</b><span class="dim">聞いた文・日本語の文を、単語を並べて組み立てる</span><div class="sp"></div><button class="b'+(S.tlOpen?" on":"")+'" data-a="tlopen">'+(S.tlOpen?"閉じる":"開く")+'</button></div>'+
+ return '<div class="card tlwrap"><div class="row"><b>🧩 '+LJ("ならべて深める","Build it")+'</b><span class="dim">'+LJ("聞いた文・日本語の文を、単語を並べて組み立てる","Build sentences from what you hear or from Japanese")+'</span><div class="sp"></div><button class="b'+(S.tlOpen?" on":"")+'" data-a="tlopen">'+(S.tlOpen?LJ("閉じる","Close"):LJ("開く","Open"))+'</button></div>'+
   (S.tlOpen?tlUse(themeTlItems(st),"t:"+st.id+":"+xi):"")+'</div>';
 }
 
@@ -2452,14 +2477,20 @@ var GRAM=[
   ["This one is nice. I ( ) take it.","これいいね。これにします。",["will","am going to"],0,"その場で決めたので will。","くらべる"],
   ["This cake is delicious. You ( ) try it.","このケーキおいしいよ。食べてみるといいよ。",["should","must"],0,"やわらかいすすめなので should。","くらべる"]]}
 ];
+/* 英語の名前（表示：English のとき） */
+var FORM_EN={"普通の文":"Statement","否定の文":"Negative","疑問の文":"Question","答え方":"Answers","様子のわけ":"Giving a reason","お願い（普通）":"Request (casual)","お願い（ていねい）":"Request (polite)","許可（普通）":"Permission (casual)","許可（ていねい）":"Permission (polite)","普通の文（must）":"Statement (must)","普通の文（have to）":"Statement (have to)","主語が he / she / Kai":"Subject: he / she / Kai"};
+var GRAM_EN={pp:{en:"Present perfect",suben:"completion, experience, continuation",sortQen:"Completion, experience, or continuation?",parts:{"完了":"Completion","経験":"Experience","継続":"Continuation"},comps:["Past tense vs. present perfect (completion)","Past tense vs. present perfect (experience)","have been to vs. have gone to","Present tense vs. present perfect (continuation) / ago vs. for"]},
+ ppc:{en:"Present perfect progressive",suben:"an action that keeps going",sortQen:"Which one goes in ( )?",parts:{"長い間":"For a long time","さっきから":"Since earlier / all day"},comps:["Present progressive vs. present perfect progressive","Present perfect (continuation) vs. present perfect progressive","Present perfect (completion) vs. present perfect progressive"]},
+ modal:{en:"Modal verbs",suben:"can, requests, should, must / have to, will / be going to",sortQen:"What does the modal verb mean?",parts:{"can":"can (ability, permission)","お願い":"Requests & permission (Could you / May I)","should":"should (advice)","must":"must / have to (necessity)","will":"will / be going to (future)"},comps:["can vs. be able to","Can you / Could you vs. Can I / May I","should vs. have to / must","must not vs. don't have to","will vs. be going to"]}};
+GRAM.forEach(function(g){var e=GRAM_EN[g.id];if(!e)return;g.en=e.en;g.suben=e.suben;g.sortQen=e.sortQen;g.parts.forEach(function(p){if(e.parts[p.key])p.en=e.parts[p.key];});g.comps.forEach(function(c,i){if(e.comps[i])c.en=e.comps[i];});});
 /* ---------- 文法フォーカス（v0.24）：1つの文法を集中して練習する（ストーリーの道とは別のページ） ----------
    手順：①しくみ（全体） → 使い方ごと（意味と形・基本文・作る・確かめる・自分の文） → 見分ける（まぜて） → くらべる（似ている文法） → まとめテスト
    録音は使っている人の iPad やパソコンの中だけ（外には送らない）。まとめテストの点数は記録（events の type=gram）に残す。 */
 var GNUM=["①","②","③","④","⑤","⑥","⑦","⑧","⑨"];
-var PTABS=["意味と形","基本文","作る","確かめる","ならべて深める","自分の文"];
-function gSteps(g){var s=[{k:"rule",name:"しくみ",sub:"全体を見る"}];
- g.parts.forEach(function(p,i){s.push({k:"part",p:i,name:p.name,sub:"使い方 "+(i+1),color:p.color});});
- s.push({k:"sort",name:"見分ける",sub:"まぜて練習"},{k:"comp",name:"くらべる",sub:"似ている文法"},{k:"test",name:"まとめテスト",sub:g.test.length+"問"});
+var PTABS=["意味と形","基本文","作る","確かめる","ならべて深める","自分の文"],PTABS_EN=["Meaning & form","Model sentences","Build","Check","Build it","My sentence"];
+function gSteps(g){var s=[{k:"rule",name:"しくみ",en:"Overview",sub:"全体を見る",suben:"The big picture"}];
+ g.parts.forEach(function(p,i){s.push({k:"part",p:i,name:p.name,en:p.en,sub:"使い方 "+(i+1),suben:"Use "+(i+1),color:p.color});});
+ s.push({k:"sort",name:"見分ける",en:"Tell them apart",sub:"まぜて練習",suben:"Mixed practice"},{k:"comp",name:"くらべる",en:"Compare",sub:"似ている文法",suben:"Similar grammar"},{k:"test",name:"まとめテスト",en:"Final check",sub:g.test.length+"問",suben:g.test.length+" questions"});
  s.forEach(function(x,i){x.no=GNUM[i];});return s;}
 function gPartReset(f){f.pt=0;f.bi=0;f.cur=-1;f.heard=null;f.peek=false;f.rec={};f.recOn=false;f.mk="order";f.mi=0;f.built=[];f.pi=0;f.pp={};f.ki=0;f.kp={};f.kf={};f.oi=0;f.own=null;}
 function gfFresh(g){S.gf={g:g||0,step:0,bm:"listen",see:true,q:0,sp:{},sf:{},ct:0,ci:0,cp:{},ti:0,ta:{},tlog:false};gPartReset(S.gf);}
@@ -2471,97 +2502,97 @@ function gShuffle(arr,key){var ord=arr.map(function(o,i){return i;}),seed=0;for(
 /* 選ぶ問い（見分ける・作るの選ぶ・確かめる・くらべる・テストで共通） */
 function gChoice(q,key,picked,act,showFb,inline){
  var ord=gShuffle(q[2],key),qt=inline&&/\(\s*\)/.test(q[0])?q[0].replace(/\(\s*\)/,"( "+ord.map(function(i){return q[2][i];}).join(" / ")+" )"):q[0];
- var html='<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(q[0].replace(/\(\s*\)/g,"blank").replace(/　.*$/,""))+'">'+h(qt)+'</button><div class="dim">'+h(q[1])+'</div>'+
-  '<div class="tiles rqc">'+ord.map(function(i){var o=q[2][i],cls=picked===i?(i===q[3]?" ok":" ng"):"";return '<button class="tile'+cls+'" data-a="'+act+'" data-v="'+i+'"><span class="'+(/[A-Za-z]/.test(o)?"en":"ja")+'">'+h(o)+'</span></button>';}).join("")+'</div>';
- if(picked!=null&&showFb!==false)html+=picked===q[3]?'<div class="praise">◎ その通り！</div><div>'+h(q[4])+'</div>':'<div class="hl"><b>もう一度考えてみよう。</b></div>';
+ var html='<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(q[0].replace(/\(\s*\)/g,"blank").replace(/　.*$/,""))+'">'+fu(qt)+'</button><div class="dim">'+fu(q[1])+'</div>'+
+  '<div class="tiles rqc">'+ord.map(function(i){var o=q[2][i],cls=picked===i?(i===q[3]?" ok":" ng"):"";return '<button class="tile'+cls+'" data-a="'+act+'" data-v="'+i+'"><span class="'+(/[A-Za-z]/.test(o)?"en":"ja")+'">'+fu(o)+'</span></button>';}).join("")+'</div>';
+ if(picked!=null&&showFb!==false)html+=picked===q[3]?'<div class="praise">◎ '+LJ("その通り！","That's right!")+'</div><div>'+fu(q[4])+'</div>':'<div class="hl"><b>'+LJ("もう一度考えてみよう。","Think again.")+'</b></div>';
  return html;
 }
 function gNav(cur,n,act,doneLabel,doneAct,doneV){
- return '<div class="row"><button class="b" data-a="'+act+'" data-v="'+(cur-1)+'"'+(cur>0?"":" disabled")+'>◀ 前</button><span class="dim">'+(cur+1)+' / '+n+'</span><div class="sp"></div>'+
-  (cur<n-1?'<button class="b go" data-a="'+act+'" data-v="'+(cur+1)+'">次へ ▶</button>':(doneAct?'<button class="b go next" data-a="'+doneAct+'"'+(doneV!=null?' data-v="'+doneV+'"':"")+'>'+doneLabel+'</button>':""))+'</div>';
+ return '<div class="row"><button class="b" data-a="'+act+'" data-v="'+(cur-1)+'"'+(cur>0?"":" disabled")+'>◀ '+LJ("前","Back")+'</button><span class="dim">'+(cur+1)+' / '+n+'</span><div class="sp"></div>'+
+  (cur<n-1?'<button class="b go" data-a="'+act+'" data-v="'+(cur+1)+'">'+LJ("次へ","Next")+' ▶</button>':(doneAct?'<button class="b go next" data-a="'+doneAct+'"'+(doneV!=null?' data-v="'+doneV+'"':"")+'>'+doneLabel+'</button>':""))+'</div>';
 }
-function gLine(svg,color){if(!svg)return "";return '<svg viewBox="0 0 300 70" class="gfline" role="img" aria-label="時間の線"><line x1="10" y1="40" x2="290" y2="40" stroke="#6b707a" stroke-width="3"/><text x="10" y="64" fill="#b9bdc6" font-size="12">過去</text><text x="240" y="64" fill="#ffd23f" font-size="12">今</text><line x1="250" y1="20" x2="250" y2="50" stroke="#ffd23f" stroke-width="3"/><path d="'+svg+'" stroke="'+color+'" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';}
-function gSay(en,ja){return '<button class="say en" data-a="say" data-w="Y" data-t="'+h(en)+'"><span class="en">'+h(en)+'</span>'+(ja?'<span class="ja">'+h(ja)+'</span>':"")+'</button>';}
+function gLine(svg,color){if(!svg)return "";return '<svg viewBox="0 0 300 70" class="gfline" role="img" aria-label="時間の線"><line x1="10" y1="40" x2="290" y2="40" stroke="#6b707a" stroke-width="3"/><text x="10" y="64" fill="#b9bdc6" font-size="12">'+(S.ui==="en"?"Past":"過去")+'</text><text x="240" y="64" fill="#ffd23f" font-size="12">'+(S.ui==="en"?"Now":"今")+'</text><line x1="250" y1="20" x2="250" y2="50" stroke="#ffd23f" stroke-width="3"/><path d="'+svg+'" stroke="'+color+'" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';}
+function gSay(en,ja){return '<button class="say en" data-a="say" data-w="Y" data-t="'+h(en)+'"><span class="en">'+fu(en)+'</span>'+(ja?'<span class="ja">'+fu(ja)+'</span>':"")+'</button>';}
 function gNext(label){return '<div class="row"><div class="sp"></div><button class="b go next" data-a="gptnext">'+label+'</button></div>';}
 /* ① しくみ（全体）：使い方をならべて見る。カードを押すと、その使い方の練習へ */
 function gRule(g){
  var st=gSteps(g);
- return '<div class="card"><span class="lab go">形</span> <span class="en big">'+h(g.form)+'</span> <span class="dim">'+h(g.formNote)+'</span></div>'+
-  '<div class="card" style="line-height:1.7">'+h(g.intro)+'</div>'+
-  '<div class="gfuses">'+g.parts.map(function(p,i){return '<div class="card"><b style="color:'+p.color+';font-size:1.15rem">'+GNUM[i+1]+' '+h(p.name)+'</b><div class="dim">'+h(p.mean)+'</div>'+gLine(p.svg,p.color)+gSay(p.ex[0],p.ex[1])+
-   '<div>目印：<span class="en" style="color:'+p.color+'">'+h(p.signals.map(function(s){return s[0];}).join(" / "))+'</span></div>'+
-   '<div class="row"><div class="sp"></div><button class="b go" data-a="gstep" data-v="'+(i+1)+'">'+h(p.name)+' を練習 ▶</button></div></div>';}).join("")+
-  (g.warn?'<div class="card" style="border-color:'+g.warn[1]+'"><b style="color:'+g.warn[1]+';font-size:1.15rem">'+h(g.warn[0])+'</b><div class="dim">'+h(g.warn[2])+'</div>'+gSay(g.warn[3],g.warn[4])+'</div>':"")+'</div>'+
-  '<div class="row"><div class="sp"></div><button class="b go next" data-a="gstep" data-v="1">'+st[1].no+' '+h(st[1].name)+' へ ▶</button></div>';
+ return '<div class="card"><span class="lab go">'+LJ("形","Form")+'</span> <span class="en big">'+fu(g.form)+'</span> <span class="dim">'+fu(g.formNote)+'</span></div>'+
+  '<div class="card" style="line-height:1.7">'+fu(g.intro)+'</div>'+
+  '<div class="gfuses">'+g.parts.map(function(p,i){return '<div class="card"><b style="color:'+p.color+';font-size:1.15rem">'+GNUM[i+1]+' '+gNm(p)+'</b><div class="dim">'+fu(p.mean)+'</div>'+gLine(p.svg,p.color)+gSay(p.ex[0],p.ex[1])+
+   '<div>'+LJ("目印：","Key words: ")+'<span class="en" style="color:'+p.color+'">'+fu(p.signals.map(function(s){return s[0];}).join(" / "))+'</span></div>'+
+   '<div class="row"><div class="sp"></div><button class="b go" data-a="gstep" data-v="'+(i+1)+'">'+(S.ui==="en"?"Practice "+gNm(p):gNm(p)+fu(" を練習"))+' ▶</button></div></div>';}).join("")+
+  (g.warn?'<div class="card" style="border-color:'+g.warn[1]+'"><b style="color:'+g.warn[1]+';font-size:1.15rem">'+fu(g.warn[0])+'</b><div class="dim">'+fu(g.warn[2])+'</div>'+gSay(g.warn[3],g.warn[4])+'</div>':"")+'</div>'+
+  '<div class="row"><div class="sp"></div><button class="b go next" data-a="gstep" data-v="1">'+st[1].no+' '+gNm(st[1])+' ▶</button></div>';
 }
 /* 使い方ごとの練習 */
 function gPart(g,p){
  var f=S.gf,st=gSt();
- var head='<div class="card gfph" style="border-color:'+p.color+'"><b style="color:'+p.color+';font-size:1.2rem">'+st.no+' '+h(p.name)+'</b>　<span>'+h(p.mean)+'</span></div>'+
-  '<div class="gfpt">'+PTABS.map(function(t,i){return '<button class="b'+(f.pt===i?" on":"")+'" data-a="gpt" data-v="'+i+'">'+(i+1)+' '+t+'</button>';}).join("")+'</div>';
+ var head='<div class="card gfph" style="border-color:'+p.color+'"><b style="color:'+p.color+';font-size:1.2rem">'+st.no+' '+gNm(p)+'</b>　<span>'+fu(p.mean)+'</span></div>'+
+  '<div class="gfpt">'+PTABS.map(function(t,i){return '<button class="b'+(f.pt===i?" on":"")+'" data-a="gpt" data-v="'+i+'">'+(i+1)+' '+LJ(t,PTABS_EN[i])+'</button>';}).join("")+'</div>';
  return head+[gPMean,gBase,gMake,gChk,gTl,gOwn][f.pt](g,p);
 }
 function gPMean(g,p){
  return '<div class="gfmean"><div class="card">'+gLine(p.svg,p.color)+gSay(p.ex[0],p.ex[1])+'</div>'+
-  '<div class="card"><b>文の形</b><div class="gfforms">'+p.forms.map(function(r){return '<div class="lab rev">'+h(r[0])+'</div><div>'+gSay(r[1],r[2])+'</div>';}).join("")+'</div></div></div>'+
-  '<div class="card"><b>目印の言葉</b>'+p.signals.map(function(s){return '<div class="gfsig"><span class="en" style="color:'+p.color+'">'+h(s[0])+'</span><span>'+h(s[1])+'</span></div>';}).join("")+'</div>'+
-  '<div class="card"><b>ここに注意</b><ul class="gful">'+p.points.map(function(t){return '<li>'+h(t)+'</li>';}).join("")+'</ul></div>'+gNext("基本文へ ▶");
+  '<div class="card"><b>'+LJ("文の形","Sentence forms")+'</b><div class="gfforms">'+p.forms.map(function(r){return '<div class="lab rev">'+(S.ui==="en"&&FORM_EN[r[0]]?h(FORM_EN[r[0]]):fu(r[0]))+'</div><div>'+gSay(r[1],r[2])+'</div>';}).join("")+'</div></div></div>'+
+  '<div class="card"><b>'+LJ("目印の言葉","Key words")+'</b>'+p.signals.map(function(s){return '<div class="gfsig"><span class="en" style="color:'+p.color+'">'+fu(s[0])+'</span><span>'+fu(s[1])+'</span></div>';}).join("")+'</div>'+
+  '<div class="card"><b>'+LJ("ここに注意","Watch out")+'</b><ul class="gful">'+p.points.map(function(t){return '<li>'+fu(t)+'</li>';}).join("")+'</ul></div>'+gNext(LJ("基本文へ","Model sentences")+" ▶");
 }
 function gBase(g,p){
  var f=S.gf,i=f.bi,b=p.base[i],last=i===p.base.length-1;
- var left='<div class="pane"><div class="card rdtx">'+p.base.map(function(x,k){return '<button class="rds'+(k===(f.cur>=0?f.cur:i)?" on":"")+'" data-a="gbsel" data-v="'+k+'"><span class="no">'+(k+1)+'</span><span class="en">'+h(x[0])+'</span><span class="ja">'+h(x[1])+'</span></button>';}).join("")+'</div>'+
-  '<div class="row"><button class="b go" data-a="gball">▶ 全部聞く</button></div></div>';
- var modes=[["listen","聞く・音読"],["voice","音声入力"],["type","タイピング"],["hand","手書き"]];
- var tabs='<div class="rtabs">'+modes.map(function(m){return '<button class="b'+(f.bm===m[0]?" on":"")+'" data-a="gbm" data-v="'+m[0]+'">'+m[1]+'</button>';}).join("")+'</div>';
+ var left='<div class="pane"><div class="card rdtx">'+p.base.map(function(x,k){return '<button class="rds'+(k===(f.cur>=0?f.cur:i)?" on":"")+'" data-a="gbsel" data-v="'+k+'"><span class="no">'+(k+1)+'</span><span class="en">'+fu(x[0])+'</span><span class="ja">'+fu(x[1])+'</span></button>';}).join("")+'</div>'+
+  '<div class="row"><button class="b go" data-a="gball">▶ '+LJ("全部聞く","Play all")+'</button></div></div>';
+ var modes=[["listen","聞く・音読","Listen & read aloud"],["voice","音声入力","Voice input"],["type","タイピング","Typing"],["hand","手書き","Handwriting"]];
+ var tabs='<div class="rtabs">'+modes.map(function(m){return '<button class="b'+(f.bm===m[0]?" on":"")+'" data-a="gbm" data-v="'+m[0]+'">'+LJ(m[1],m[2])+'</button>';}).join("")+'</div>';
  var body="",heard="";
  if(f.bm==="listen"||f.bm==="voice"){
   var rec=f.rec[i];
   if(f.heard&&f.heard.i===i){var hs={};toks(f.heard.t).forEach(function(w){hs[w]=1;});var miss=[];
-   heard='<div class="card"><div class="dim">声入力で読んだ文：<span class="en">'+h(f.heard.t)+'</span></div><div class="en big">'+b[0].split(/\s+/).map(function(w){var k=toks(w)[0];var ok=!k||hs[k];if(!ok)miss.push(w.replace(/[.,!?"]/g,""));return ok?h(w):'<span class="wv">'+h(w)+'</span>';}).join(" ")+'</div>'+
-    (miss.length?'<div class="hl"><b>「'+h(miss.join("」「"))+'」をもう一度読んでみよう。</b></div>':'<div class="praise">◎ 全部読めました！</div>')+'</div>';}
-  body='<button class="sent en big" data-a="gbsay">'+h(b[0])+'</button><div class="dim">'+h(b[1])+'</div>'+
-   '<div class="ondk"><button class="b" data-a="gbsay">▶ お手本</button><button class="b'+(f.recOn?" rec":" go")+'" data-a="grec">'+(f.recOn?"■ 止める（録音中）":(rec?"● もう一度録音":"● 録音して読む"))+'</button><button class="b" data-a="gplay"'+(rec?"":" disabled")+'>▶ 自分の声</button></div>'+
-   '<div class="dim" style="font-size:.85rem">録音は、使っている iPad やパソコンの中だけに残ります（外には送りません。画面を閉じると消えます）。</div>';
-  if(f.bm==="voice")body='<button class="sent en big" data-a="gbsay">'+h(b[0])+'</button><div class="dim">'+h(b[1])+'</div>'+
-   '<div class="card">'+(S.inp?inputBody():"")+'<div class="row"><button class="b go" data-a="gheard">お手本とくらべる</button></div><div class="dim" style="font-size:.85rem">音声入力で文を言うと、言えなかった言葉に印が付きます。</div></div>'+heard;
+   heard='<div class="card"><div class="dim">'+LJ("声入力で読んだ文：","What you said: ")+'<span class="en">'+fu(f.heard.t)+'</span></div><div class="en big">'+b[0].split(/\s+/).map(function(w){var k=toks(w)[0];var ok=!k||hs[k];if(!ok)miss.push(w.replace(/[.,!?"]/g,""));return ok?fu(w):'<span class="wv">'+fu(w)+'</span>';}).join(" ")+'</div>'+
+    (miss.length?'<div class="hl"><b>'+(S.ui==="en"?"Read again: "+h(miss.join(", ")):"「"+h(miss.join("」「"))+"」"+fu("をもう一度読んでみよう。"))+'</b></div>':'<div class="praise">◎ '+LJ("全部読めました！","You read every word!")+'</div>')+'</div>';}
+  body='<button class="sent en big" data-a="gbsay">'+fu(b[0])+'</button><div class="dim">'+fu(b[1])+'</div>'+
+   '<div class="ondk"><button class="b" data-a="gbsay">▶ '+LJ("お手本","Model")+'</button><button class="b'+(f.recOn?" rec":" go")+'" data-a="grec">'+(f.recOn?"■ "+LJ("止める（録音中）","Stop (recording)"):(rec?"● "+LJ("もう一度録音","Record again"):"● "+LJ("録音して読む","Record yourself")))+'</button><button class="b" data-a="gplay"'+(rec?"":" disabled")+'>▶ '+LJ("自分の声","My voice")+'</button></div>'+
+   '<div class="dim" style="font-size:.85rem">'+LJ("録音は、使っている iPad やパソコンの中だけに残ります（外には送りません。画面を閉じると消えます）。","Your recording stays only on this iPad or computer. It is not sent anywhere and disappears when you close the page.")+'</div>';
+  if(f.bm==="voice")body='<button class="sent en big" data-a="gbsay">'+fu(b[0])+'</button><div class="dim">'+fu(b[1])+'</div>'+
+   '<div class="card">'+(S.inp?inputBody():"")+'<div class="row"><button class="b go" data-a="gheard">'+LJ("お手本とくらべる","Compare with the model")+'</button></div><div class="dim" style="font-size:.85rem">'+LJ("音声入力で文を言うと、言えなかった言葉に印が付きます。","Say the sentence with voice input. Words you missed are marked.")+'</div></div>'+heard;
  }else if(f.bm==="type"){
   var show=f.see||f.peek,d=S.inp&&S.inp.method==="abc"?rDiff(S.inp.text,b[0]):null;
-  body='<div class="row"><button class="b'+(f.see?" on":"")+'" data-a="gsee" data-v="1">見ながら書く</button><button class="b'+(!f.see?" on":"")+'" data-a="gsee" data-v="0">見ないで書く</button></div>'+
-   (show?'<div class="sent en big">'+h(b[0])+'</div>':'<div class="sent dim">お手本はかくれています　<button class="b sm" data-a="gpeek">1回だけ見る</button>　<span class="ja">'+h(b[1])+'</span></div>')+
-   (d?'<div class="card"><div class="en big cdiff">'+(d.html||'<span class="dim">ここに、書いた文字が色つきで出ます</span>')+'</div><div class="'+(d.same?"praise":"dim")+'">'+(d.same?"◎ お手本と同じに書けました！":d.bad?"赤い文字が、お手本とちがいます（"+d.bad+"か所）。":"緑は、お手本と同じ文字です。")+'</div></div>':"")+
+  body='<div class="row"><button class="b'+(f.see?" on":"")+'" data-a="gsee" data-v="1">'+LJ("見ながら書く","Copy")+'</button><button class="b'+(!f.see?" on":"")+'" data-a="gsee" data-v="0">'+LJ("見ないで書く","From memory")+'</button></div>'+
+   (show?'<div class="sent en big">'+fu(b[0])+'</div>':'<div class="sent dim">'+LJ("お手本はかくれています","The model is hidden")+'　<button class="b sm" data-a="gpeek">'+LJ("1回だけ見る","Peek once")+'</button>　<span class="ja">'+fu(b[1])+'</span></div>')+
+   (d?'<div class="card"><div class="en big cdiff">'+(d.html||'<span class="dim">'+LJ("ここに、書いた文字が色つきで出ます","Your letters appear here in color")+'</span>')+'</div><div class="'+(d.same?"praise":"dim")+'">'+(d.same?"◎ "+LJ("お手本と同じに書けました！","Same as the model!"):d.bad?LJ("赤い文字が、お手本と違います（"+d.bad+"か所）。","Red letters are different from the model ("+d.bad+")."):LJ("緑は、お手本と同じ文字です。","Green letters match the model."))+'</div></div>':"")+
    '<div class="card">'+(S.inp?inputBody():"")+'</div>';
  }else{
-  body='<div class="sent en big">'+h(b[0])+'</div><div class="dim">'+h(b[1])+'</div>'+
-   '<div class="card">'+(S.inp?inputBody():"")+'<div class="dim">お手本を見ながら書こう。書けたら「次の文」へ。</div></div>';
+  body='<div class="sent en big">'+fu(b[0])+'</div><div class="dim">'+fu(b[1])+'</div>'+
+   '<div class="card">'+(S.inp?inputBody():"")+'<div class="dim">'+LJ("お手本を見ながら書こう。書けたら「次の文」へ。","Copy the model by hand. Then go to the next sentence.")+'</div></div>';
  }
- var right='<div class="pane">'+tabs+body+'<div class="row"><button class="b" data-a="gbsel" data-v="'+(i-1)+'"'+(i>0?"":" disabled")+'>◀ 前の文</button><span class="dim">'+(i+1)+' / '+p.base.length+'</span><div class="sp"></div>'+
-  (last?'<button class="b go next" data-a="gptnext">作るへ ▶</button>':'<button class="b go" data-a="gbsel" data-v="'+(i+1)+'">次の文 ▶</button>')+'</div></div>';
+ var right='<div class="pane">'+tabs+body+'<div class="row"><button class="b" data-a="gbsel" data-v="'+(i-1)+'"'+(i>0?"":" disabled")+'>◀ '+LJ("前の文","Back")+'</button><span class="dim">'+(i+1)+' / '+p.base.length+'</span><div class="sp"></div>'+
+  (last?'<button class="b go next" data-a="gptnext">'+LJ("作るへ","Build")+' ▶</button>':'<button class="b go" data-a="gbsel" data-v="'+(i+1)+'">'+LJ("次の文","Next sentence")+' ▶</button>')+'</div></div>';
  return '<div class="split gfsplit">'+left+right+'</div>';
 }
 function gMake(g,p){
- var f=S.gf,tabs='<div class="row"><button class="b'+(f.mk==="order"?" on":"")+'" data-a="gmk" data-v="order">並べる</button><button class="b'+(f.mk==="pick"?" on":"")+'" data-a="gmk" data-v="pick">選ぶ</button></div>';
+ var f=S.gf,tabs='<div class="row"><button class="b'+(f.mk==="order"?" on":"")+'" data-a="gmk" data-v="order">'+LJ("並べる","Order")+'</button><button class="b'+(f.mk==="pick"?" on":"")+'" data-a="gmk" data-v="pick">'+LJ("選ぶ","Choose")+'</button></div>';
  if(f.mk==="order"){
   var m=p.make.order[f.mi],end=(m[0].match(/[.?!]$/)||[""])[0],ans=m[0].replace(/[.?!]$/,"").split(" "),words=ans.concat([m[2]]);
   var ord=gShuffle(words,g.id+p.key+"o"+f.mi),used={};f.built.forEach(function(k){used[k]=1;});
   var built=f.built.map(function(k){return words[k];}),done=built.length===ans.length,ok=done&&built.join(" ")===ans.join(" ");
-  return tabs+'<div class="dim">語を押して、日本語の文に合う英文を作ろう（使わない語が1つあります）。</div><div class="big">'+h(m[1])+'</div>'+
-   '<div class="typed en gfbuilt">'+(built.length?h(built.join(" "))+(done?end:""):'<span class="dim">ここに文ができます</span>')+'</div>'+
-   '<div class="row gfchips">'+ord.map(function(k){return '<button class="b en'+(used[k]?" used":"")+'" data-a="gchip" data-v="'+k+'"'+(used[k]?" disabled":"")+'>'+h(words[k])+'</button>';}).join("")+'</div>'+
-   (done?(ok?'<div class="praise">◎ 正しい文になりました！</div>'+gSay(m[0]):'<div class="hl"><b>おしい。語の順番をもう一度見てみよう。</b></div>'):"")+
-   '<div class="row"><button class="b" data-a="gclr">← やり直す</button><button class="b" data-a="gback1"'+(built.length?"":" disabled")+'>1語もどす</button></div>'+gNav(f.mi,p.make.order.length,"gmi","選ぶへ ▶","gmk","pick");
+  return tabs+'<div class="dim">'+LJ("語を押して、日本語の文に合う英文を作ろう（使わない語が1つあります）。","Tap the words to make the English sentence for the Japanese. One word is not used.")+'</div><div class="big">'+fu(m[1])+'</div>'+
+   '<div class="typed en gfbuilt">'+(built.length?fu(built.join(" "))+(done?end:""):'<span class="dim">'+LJ("ここに文ができます","Your sentence appears here")+'</span>')+'</div>'+
+   '<div class="row gfchips">'+ord.map(function(k){return '<button class="b en'+(used[k]?" used":"")+'" data-a="gchip" data-v="'+k+'"'+(used[k]?" disabled":"")+'>'+fu(words[k])+'</button>';}).join("")+'</div>'+
+   (done?(ok?'<div class="praise">◎ '+LJ("正しい文になりました！","Correct!")+'</div>'+gSay(m[0]):'<div class="hl"><b>'+LJ("おしい。語の順番をもう一度見てみよう。","Close. Check the word order again.")+'</b></div>'):"")+
+   '<div class="row"><button class="b" data-a="gclr">← '+LJ("やり直す","Start over")+'</button><button class="b" data-a="gback1"'+(built.length?"":" disabled")+'>'+LJ("1語もどす","Undo")+'</button></div>'+gNav(f.mi,p.make.order.length,"gmi",LJ("選ぶへ","Choose")+" ▶","gmk","pick");
  }
  var q=p.make.pick[f.pi];
- return tabs+gChoice(q,g.id+p.key+"p"+f.pi,f.pp[f.pi],"gpick")+gNav(f.pi,p.make.pick.length,"gpi","確かめるへ ▶","gptnext");
+ return tabs+gChoice(q,g.id+p.key+"p"+f.pi,f.pp[f.pi],"gpick")+gNav(f.pi,p.make.pick.length,"gpi",LJ("確かめるへ","Check")+" ▶","gptnext");
 }
 function gTlItems(p){var out=[],seen={};p.base.concat(p.make.order.map(function(m){return [m[0],m[1]];})).forEach(function(b){if(!seen[b[0]]){seen[b[0]]=1;out.push([b[0],b[1]]);}});return out;}
 function gTl(g,p){
- return '<div class="card"><b>🧩 ならべて深める</b>　<span class="dim">基本文と作るの文を、聞いて・日本語を見て、単語を並べて組み立てよう。</span></div>'+
-  tlUse(gTlItems(p),"g:"+g.id+":"+p.key,p.tdis||g.tdis)+gNext("自分の文へ ▶");
+ return '<div class="card"><b>🧩 '+LJ("ならべて深める","Build it")+'</b>　<span class="dim">'+LJ("基本文と作るの文を、聞いて・日本語を見て、単語を並べて組み立てよう。","Listen or read the Japanese, then build the sentences with word tiles.")+'</span></div>'+
+  tlUse(gTlItems(p),"g:"+g.id+":"+p.key,p.tdis||g.tdis)+gNext(LJ("自分の文へ","My sentence")+" ▶");
 }
 function gChk(g,p){
  var f=S.gf,n=p.chk.length,ok=Object.keys(f.kf).filter(function(k){return f.kf[k];}).length;
- return '<div class="card"><span class="lab go">'+h(p.name)+' だけの問い</span>　<span class="dim">1回目で正解 '+ok+' / 答えた '+Object.keys(f.kf).length+'（全部で '+n+'問）</span></div>'+
-  gChoice(p.chk[f.ki],g.id+p.key+"k"+f.ki,f.kp[f.ki],"gchk")+gNav(f.ki,n,"gki","ならべて深めるへ ▶","gptnext");
+ return '<div class="card"><span class="lab go">'+(S.ui==="en"?"Only: "+gNm(p):gNm(p)+fu(" だけの問い"))+'</span>　<span class="dim">'+LJ("1回目で正解 "+ok+" / 答えた "+Object.keys(f.kf).length+"（全部で "+n+"問）","Right the first time: "+ok+" / answered "+Object.keys(f.kf).length+" ("+n+" in all)")+'</span></div>'+
+  gChoice(p.chk[f.ki],g.id+p.key+"k"+f.ki,f.kp[f.ki],"gchk")+gNav(f.ki,n,"gki",LJ("ならべて深めるへ","Build it")+" ▶","gptnext");
 }
 function gCheck(g,p,t){
  var s=" "+norm(t).toLowerCase().replace(/[.,!?]/g," ")+" ",form=g.check.test(norm(t)),marks=p.marks.filter(function(m){return s.indexOf(" "+m+" ")>=0;});
@@ -2569,28 +2600,28 @@ function gCheck(g,p,t){
 }
 function gOwn(g,p){
  var f=S.gf,o=p.own[f.oi],r=f.own,st=gSteps(g),nx=st[f.step+1];
- var res=r&&r.i===f.oi?'<div class="card"><b>✓ 点検</b><div>'+(r.c.form?'◎ 形（'+h(g.form)+'）が使えています。':'△ 形（'+h(g.form)+'）を使ってみよう。型を参考にしてね。')+'</div>'+
-  '<div>'+(r.c.marks.length?'◎ 目印の言葉：<span class="en">'+h(r.c.marks.join(", "))+'</span>':'・'+h(p.name)+'の目印の言葉（<span class="en">'+h(p.marks.slice(0,3).join("・"))+'</span> など）も使えると、伝わりやすくなります。')+'</div>'+
-  (r.c.end?"":'<div>・文の最後に「.」か「?」を付けよう。</div>')+'</div>':"";
- return '<div class="split gfsplit"><div class="pane"><div class="row"><span class="lab rev">Kai</span><button class="sent en big" data-a="say" data-w="K" data-t="'+h(o[0])+'">'+h(o[0])+'</button></div><div class="dim">'+h(o[1])+'</div>'+
-  '<div class="card"><b>答えの型（3つの言い方）</b>'+o[2].map(function(fr){return '<button class="say en" data-a="say" data-w="Y" data-t="'+h(fr.replace(/～/g,""))+'"><span class="en">'+h(fr)+'</span></button>';}).join("")+'<div class="dim" style="font-size:.85rem">「～」には自分のことを入れます。</div></div>'+
-  '<div class="card"><span class="dim">Kai の答え：</span><button class="say en" data-a="say" data-w="K" data-t="'+h(o[3])+'"><span class="en">'+h(o[3])+'</span></button></div></div>'+
-  '<div class="pane"><div class="card">'+(S.inp?methodRow(["abc","voice","hand"],false)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem"><button class="b go" data-a="gown">✓ 点検する</button></div>':""):"")+'</div>'+res+
-  gNav(f.oi,p.own.length,"goi",nx.no+" "+h(nx.name)+" へ ▶","gnext")+'</div></div>';
+ var res=r&&r.i===f.oi?'<div class="card"><b>✓ '+LJ("点検","Check")+'</b><div>'+(r.c.form?'◎ '+LJ("形（"+g.form+"）が使えています。","You used the form ("+g.form+")."):'△ '+LJ("形（"+g.form+"）を使ってみよう。型を参考にしてね。","Try to use the form ("+g.form+"). Look at the patterns."))+'</div>'+
+  '<div>'+(r.c.marks.length?'◎ '+LJ("目印の言葉：","Key words: ")+'<span class="en">'+h(r.c.marks.join(", "))+'</span>':'・'+(S.ui==="en"?"Try key words like <span class=\"en\">"+h(p.marks.slice(0,3).join(", "))+"</span>.":gNm(p)+fu("の目印の言葉（")+'<span class="en">'+h(p.marks.slice(0,3).join("・"))+'</span>'+fu(" など）も使えると、伝わりやすくなります。")))+'</div>'+
+  (r.c.end?"":'<div>・'+LJ("文の最後に「.」か「?」を付けよう。","End your sentence with . or ?")+'</div>')+'</div>':"";
+ return '<div class="split gfsplit"><div class="pane"><div class="row"><span class="lab rev">Kai</span><button class="sent en big" data-a="say" data-w="K" data-t="'+h(o[0])+'">'+fu(o[0])+'</button></div><div class="dim">'+fu(o[1])+'</div>'+
+  '<div class="card"><b>'+LJ("答えの型（3つの言い方）","Answer patterns (3 ways)")+'</b>'+o[2].map(function(fr){return '<button class="say en" data-a="say" data-w="Y" data-t="'+h(fr.replace(/～/g,""))+'"><span class="en">'+fu(fr)+'</span></button>';}).join("")+'<div class="dim" style="font-size:.85rem">'+LJ("「～」には自分のことを入れます。","Put your own words in ～.")+'</div></div>'+
+  '<div class="card"><span class="dim">'+LJ("Kai の答え：","Kai's answer: ")+'</span><button class="say en" data-a="say" data-w="K" data-t="'+h(o[3])+'"><span class="en">'+fu(o[3])+'</span></button></div></div>'+
+  '<div class="pane"><div class="card">'+(S.inp?methodRow(["abc","voice","hand"],false)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem"><button class="b go" data-a="gown">✓ '+LJ("点検する","Check")+'</button></div>':""):"")+'</div>'+res+
+  gNav(f.oi,p.own.length,"goi",nx.no+" "+gNm(nx)+" ▶","gnext")+'</div></div>';
 }
 function gSort(g){
  var f=S.gf,q=g.sort[f.q],n=g.sort.length,done=Object.keys(f.sf).length,ok=Object.keys(f.sf).filter(function(k){return f.sf[k];}).length;
- return '<div class="card"><span class="lab go">'+h(g.sortQ)+'</span>　<span class="dim">使い方をまぜた問いです。1回目で正解 '+ok+' / 答えた '+done+'</span></div>'+
-  gChoice(q,g.id+"s"+f.q,f.sp[f.q],"gsort")+gNav(f.q,n,"gq","くらべるへ ▶","gnext");
+ return '<div class="card"><span class="lab go">'+(S.ui==="en"&&g.sortQen?h(g.sortQen):fu(g.sortQ))+'</span>　<span class="dim">'+LJ("使い方をまぜた問いです。1回目で正解 "+ok+" / 答えた "+done,"Mixed questions. Right the first time: "+ok+" / answered "+done)+'</span></div>'+
+  gChoice(q,g.id+"s"+f.q,f.sp[f.q],"gsort")+gNav(f.q,n,"gq",LJ("くらべるへ","Compare")+" ▶","gnext");
 }
 function gComp(g){
  var f=S.gf,c=g.comps[f.ct],q=c.qs[f.ci],key=f.ct+"-"+f.ci,lastT=f.ct===g.comps.length-1;
- return '<div class="gfct">'+g.comps.map(function(x,i){return '<button class="b'+(i===f.ct?" on":"")+'" data-a="gct" data-v="'+i+'">'+(i+1)+' '+h(x.title)+'</button>';}).join("")+'</div>'+
-  '<div class="card"><b style="font-size:1.15rem">'+h(c.title)+'</b><div>'+h(c.lead)+'</div></div>'+
-  '<div class="gfpairs">'+c.pairs.map(function(p){return '<div class="card" style="border-color:'+p[1]+'"><b style="color:'+p[1]+'">'+h(p[0])+'</b>'+gSay(p[2],p[3])+'<div>'+h(p[4])+'</div></div>';}).join("")+'</div>'+
-  '<div class="card"><b>違いのポイント</b><ul class="gful">'+c.points.map(function(t){return '<li>'+h(t)+'</li>';}).join("")+'</ul></div>'+
-  '<div class="card"><span class="lab go">たしかめよう</span></div>'+
-  gChoice(q,g.id+"c"+key,f.cp[key],"gcomp")+gNav(f.ci,c.qs.length,"gci",lastT?"まとめテストへ ▶":"次のくらべる ▶",lastT?"gnext":"gct",lastT?null:f.ct+1);
+ return '<div class="gfct">'+g.comps.map(function(x,i){return '<button class="b'+(i===f.ct?" on":"")+'" data-a="gct" data-v="'+i+'">'+(i+1)+' '+(S.ui==="en"&&x.en?h(x.en):fu(x.title))+'</button>';}).join("")+'</div>'+
+  '<div class="card"><b style="font-size:1.15rem">'+(S.ui==="en"&&c.en?h(c.en):fu(c.title))+'</b><div>'+fu(c.lead)+'</div></div>'+
+  '<div class="gfpairs">'+c.pairs.map(function(p){return '<div class="card" style="border-color:'+p[1]+'"><b style="color:'+p[1]+'">'+fu(p[0])+'</b>'+gSay(p[2],p[3])+'<div>'+fu(p[4])+'</div></div>';}).join("")+'</div>'+
+  '<div class="card"><b>'+LJ("違いのポイント","Key differences")+'</b><ul class="gful">'+c.points.map(function(t){return '<li>'+fu(t)+'</li>';}).join("")+'</ul></div>'+
+  '<div class="card"><span class="lab go">'+LJ("たしかめよう","Let's check")+'</span></div>'+
+  gChoice(q,g.id+"c"+key,f.cp[key],"gcomp")+gNav(f.ci,c.qs.length,"gci",lastT?LJ("まとめテストへ","Final check")+" ▶":LJ("次のくらべる","Next comparison")+" ▶",lastT?"gnext":"gct",lastT?null:f.ct+1);
 }
 function gTags(g){return g.parts.map(function(p){return p.key;}).concat(["くらべる"]);}
 function gTest(g){
@@ -2598,26 +2629,26 @@ function gTest(g){
  if(f.ti>=n){
   var rows=gTags(g).map(function(t,ti){var qs=g.test.filter(function(q){return q[5]===t;});if(!qs.length)return "";
    var good=qs.filter(function(q){return f.ta[g.test.indexOf(q)]===q[3];}).length,si=t==="くらべる"?st.length-2:ti+1;
-   return '<div class="row"><span class="lab '+(good===qs.length?"you":"rev")+'">'+h(t==="くらべる"?"くらべる":st[si].name)+'</span><b>'+good+' / '+qs.length+'</b><div class="sp"></div>'+
-    (good<qs.length?'<button class="b sm" data-a="gstep" data-v="'+si+'">'+st[si].no+' '+h(st[si].name)+' をもう一度</button>':'<span class="praise">◎</span>')+'</div>';}).join("");
-  return '<div class="card clear"><b>まとめテスト：'+n+'問中 '+ok+'問 正解</b>'+(best!=null?'<div class="dim">これまでの一番：'+best+' / '+n+'</div>':"")+(GAS?'<div class="dim">記録に残しました。</div>':"")+'</div>'+
-   '<div class="card"><b>使い方ごとの結果</b>'+rows+'</div>'+
-   '<div class="card">'+g.test.map(function(q,i){var a=f.ta[i],good=a===q[3];return '<div class="row"><span class="lab '+(good?"you":"rev")+'">'+(good?"◎":"×")+'</span><span class="en">'+h(q[0])+'</span><span class="dim">答え：</span><span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+h(q[2][q[3]])+'</span></div>'+(good?"":'<div class="dim" style="margin-left:2.2rem">'+h(q[4])+'</div>');}).join("")+'</div>'+
-   '<div class="row"><button class="b go" data-a="gtretry">もう一度テストする</button></div>';}
+   return '<div class="row"><span class="lab '+(good===qs.length?"you":"rev")+'">'+gNm(st[si])+'</span><b>'+good+' / '+qs.length+'</b><div class="sp"></div>'+
+    (good<qs.length?'<button class="b sm" data-a="gstep" data-v="'+si+'">'+st[si].no+' '+(S.ui==="en"?"Try "+gNm(st[si])+" again":gNm(st[si])+fu(" をもう一度"))+'</button>':'<span class="praise">◎</span>')+'</div>';}).join("");
+  return '<div class="card clear"><b>'+LJ("まとめテスト："+n+"問中 "+ok+"問 正解","Final check: "+ok+" / "+n+" correct")+'</b>'+(best!=null?'<div class="dim">'+LJ("これまでの一番：","Your best: ")+best+' / '+n+'</div>':"")+(GAS?'<div class="dim">'+LJ("記録に残しました。","Saved to your record.")+'</div>':"")+'</div>'+
+   '<div class="card"><b>'+LJ("使い方ごとの結果","Results by use")+'</b>'+rows+'</div>'+
+   '<div class="card">'+g.test.map(function(q,i){var a=f.ta[i],good=a===q[3];return '<div class="row"><span class="lab '+(good?"you":"rev")+'">'+(good?"◎":"×")+'</span><span class="en">'+fu(q[0])+'</span><span class="dim">'+LJ("答え：","Answer: ")+'</span><span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+fu(q[2][q[3]])+'</span></div>'+(good?"":'<div class="dim" style="margin-left:2.2rem">'+fu(q[4])+'</div>');}).join("")+'</div>'+
+   '<div class="row"><button class="b go" data-a="gtretry">'+LJ("もう一度テストする","Try the check again")+'</button></div>';}
  var q=g.test[f.ti],a=f.ta[f.ti];
- return '<div class="card"><span class="lab go">問い '+(f.ti+1)+' / '+n+'</span>　<span class="dim">答えると、すぐに正しいか分かります。</span></div>'+gChoice(q,g.id+"t"+f.ti,a,"gtans",true,true)+
-  (a!=null&&a!==q[3]?'<div class="dim">正しい答え：<span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+h(q[2][q[3]])+'</span>　'+h(q[4])+'</div>':"")+
-  '<div class="row"><div class="sp"></div>'+(a!=null?'<button class="b go next" data-a="gtnext">'+(f.ti<n-1?"次の問い ▶":"結果を見る ▶")+'</button>':"")+'</div>';
+ return '<div class="card"><span class="lab go">'+LJ("問い","Question")+' '+(f.ti+1)+' / '+n+'</span>　<span class="dim">'+LJ("答えると、すぐに正しいか分かります。","You will see right away if you are correct.")+'</span></div>'+gChoice(q,g.id+"t"+f.ti,a,"gtans",true,true)+
+  (a!=null&&a!==q[3]?'<div class="dim">'+LJ("正しい答え：","Correct answer: ")+'<span class="'+(/[A-Za-z]/.test(q[2][q[3]])?"en":"")+'">'+fu(q[2][q[3]])+'</span>　'+fu(q[4])+'</div>':"")+
+  '<div class="row"><div class="sp"></div>'+(a!=null?'<button class="b go next" data-a="gtnext">'+(f.ti<n-1?LJ("次の問い","Next question")+" ▶":LJ("結果を見る","See results")+" ▶")+'</button>':"")+'</div>';
 }
 function vGram(){
  if(!S.gf||S.gf.pt==null)gfFresh(0);
  var f=S.gf,g=gG(),st=gSteps(g);if(f.step>=st.length)f.step=0;
  var s=st[f.step];
- var back=S.gfBack?'<div class="row"><button class="b go" data-a="gback">◀ テーマ「'+h(S.gfBack.name)+'」にもどる</button></div>':"";
- var items=back+'<div class="row">'+GRAM.map(function(x,i){return '<button class="b'+(i===f.g?" on":"")+'" data-a="gitem" data-v="'+i+'"><b>'+h(x.title)+'</b>　<span class="dim">'+h(x.sub)+'</span></button>';}).join("")+'</div>';
- var steps='<div class="gfsteps" style="--n:'+st.length+'">'+st.map(function(x,i){return '<button class="b'+(i===f.step?" on":"")+'" data-a="gstep" data-v="'+i+'"'+(x.color?' style="border-left:5px solid '+x.color+'"':"")+'><b>'+x.no+' '+h(x.name)+'</b><span class="dim">'+h(x.sub)+'</span></button>';}).join("")+'</div>';
+ var back=S.gfBack?'<div class="row"><button class="b go" data-a="gback">◀ '+(S.ui==="en"?"Back to the theme":fu("テーマ「"+S.gfBack.name+"」にもどる"))+'</button></div>':"";
+ var items=back+'<div class="row">'+GRAM.map(function(x,i){return '<button class="b'+(i===f.g?" on":"")+'" data-a="gitem" data-v="'+i+'"><b>'+(S.ui==="en"&&x.en?h(x.en):fu(x.title))+'</b>　<span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
+ var steps='<div class="gfsteps" style="--n:'+st.length+'">'+st.map(function(x,i){return '<button class="b'+(i===f.step?" on":"")+'" data-a="gstep" data-v="'+i+'"'+(x.color?' style="border-left:5px solid '+x.color+'"':"")+'><b>'+x.no+' '+gNm(x)+'</b><span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
  var body=s.k==="rule"?gRule(g):s.k==="part"?gPart(g,g.parts[s.p]):s.k==="sort"?gSort(g):s.k==="comp"?gComp(g):gTest(g);
- return bar("文法フォーカス",g.title+"（"+g.sub+"）")+'<div class="main"><div class="route gfwrap">'+items+steps+'<div class="gfbody">'+body+'</div></div></div>';
+ return bar(S.ui==="en"?"Grammar focus":"文法フォーカス",S.ui==="en"&&g.en?g.en:g.title+"（"+g.sub+"）")+'<div class="main"><div class="route gfwrap">'+items+steps+'<div class="gfbody">'+body+'</div></div></div>';
 }
 function gPlay(i){var p=gP();if(S.view!=="gram"||!p||S.gf.pt!==1)return;
  if(i>=p.base.length){S.gf.cur=-1;render();return;}
@@ -2692,7 +2723,7 @@ function vHome(){
  return bar("Sunlit Path",VERSION+(GAS?"":" public"))+'<div class="main">'+(GAS?"":'<div class="route" style="max-width:56rem;margin:0 auto .7rem">'+lvsetCard()+'</div>')+'<div class="home">'+
   '<button class="hb go" data-a="go" data-v="themes"><b>'+L("h_theme")+'</b><span class="lab go">'+L("nexthere")+'</span>話したいことを選ぶ（'+THEMES.length+'テーマ）</button>'+
   '<button class="hb" data-a="go" data-v="funcs"><b>'+L("h_expr")+'</b>言葉の働きと文法からさがす</button>'+
-  '<button class="hb" data-a="go" data-v="gram"><b>文法フォーカス</b>1つの文法を集中して練習する（現在完了・現在完了進行形・助動詞）</button>'+
+  '<button class="hb" data-a="go" data-v="gram"><b>'+LJ("文法フォーカス","Grammar focus")+'</b>'+fu("1つの文法を集中して練習する（現在完了・現在完了進行形・助動詞）")+'</button>'+
   '<button class="hb" data-a="go" data-v="notes"><b>'+L("h_notes")+'</b>気に入った表現・書いた文</button>'+
   '<button class="hb" data-a="go" data-v="dict"><b>'+L("h_dict")+'</b>'+(isB1()?cefrLab()+cefrRows().length.toLocaleString()+'語':'CEFR（A1〜A2）2,557語')+(S.dict?'・はば単 2,500語':"")+'</button>'+
   '<button class="hb" data-a="go" data-v="mine"><b>'+L("h_mine")+'</b>学んだ日・点検のチャート・できるようになったこと</button>'+
@@ -2761,7 +2792,7 @@ function vMake(st){
   (st.x?'<div><div class="dim">'+L("choosewords")+'</div><div class="tiles">'+st.x.map(function(o,i){
    return '<button class="tile'+(s.x===i?" on":"")+'" data-a="pick" data-v="'+i+'"><span class="en">'+h(o[0])+'</span><span class="ja">'+h(o[1])+'</span></button>';}).join("")+'</div></div>':"")+
   '<div class="dim">'+L("yoursent")+'（押すと聞けます）</div>'+(sent?'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(sent)+'">'+h(sent)+'</button>':'<div class="sent dim">上から選ぶと、ここに文ができます。</div>')+
-  (sent?'<div class="card">'+methodRow(["abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem">'+chkBtn()+'<span class="dim" style="font-size:.85rem">書いた文・言った文を、4つの見方で点検します</span></div>'+chkCard(S.inp.chk):'<div class="dim" style="font-size:.85rem">見ながら打つ・声で言う・手で書くと、文が身につきます。</div>')+
+  (sent?'<div class="card">'+methodRow(["tile","abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem">'+chkBtn()+'<span class="dim" style="font-size:.85rem">書いた文・言った文を、4つの見方で点検します</span></div>'+chkCard(S.inp.chk):'<div class="dim" style="font-size:.85rem">見ながら打つ・声で言う・手で書くと、文が身につきます。</div>')+
    '<div class="row" style="margin-top:.4rem">'+noteBtn()+'<span class="dim" style="font-size:.85rem">気に入った文を自分のノートに残せます</span></div></div>':"")+
   gramLinks(st)+themeTl(st)+'<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="0">'+L("back")+'</button><div class="sp"></div><button class="b go'+(sent?" next":"")+'" data-a="stage" data-v="2"'+(sent?"":" disabled")+'>'+L("next")+'</button></div>';
 }
@@ -2776,7 +2807,7 @@ function vConv(st){
  if(!c)turn='<button class="b go" data-a="conv">▶ '+L("start")+'</button>';
  else if(c.i>=lines.length)turn='<div class="praise en">'+h(c.praise)+'</div><div>最後までできました。役を入れ替えて、もう一度やってみよう。</div>';
  else if(lines[c.i][0]==="Y")turn='<div class="card"><div class="row"><span class="lab you">'+L("yourturn")+'</span>声に出して言おう。<button class="b go" data-a="said">'+L("said")+'</button></div>'+
-   methodRow(["abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row"><button class="b go" data-a="said" data-v="use">'+L("use")+'</button>'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+
+   methodRow(["tile","abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row"><button class="b go" data-a="said" data-v="use">'+L("use")+'</button>'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+
    '<div class="row" style="margin-top:.4rem">'+noteBtn()+'</div></div>';
  else turn='<div class="dim">Kai が話しています…</div>';
  return '<div class="row"><button class="b'+(!S.swap?" on":"")+'" data-a="swap" data-v="0">'+L("role_a")+'</button><button class="b'+(S.swap?" on":"")+'" data-a="swap" data-v="1">'+L("role_q")+'</button></div>'+body+turn+
@@ -2794,7 +2825,7 @@ function tierPick(st){
 }
 function vAnswer(st){
  return progressLine(st)+'<div class="dim">練習する言い方を選ぶ（いくつでも試せます）</div>'+tierPick(st)+
-  methodRow(S.lvSel===3?["abc","voice","hand","photo"]:["keep","abc","voice","hand","photo"],false)+inputBody()+
+  methodRow(S.lvSel===3?["abc","voice","hand","photo"]:["keep","tile","abc","voice","hand","photo"],false)+inputBody()+
   (S.inp.method!=="keep"?'<div class="row" style="margin-top:.4rem">'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+'<div class="sp"></div>'+
   '<div class="row"><button class="b" data-a="stage" data-v="2">'+L("back")+'</button>'+noteBtn()+'<div class="sp"></div><button class="b go next" data-a="save">'+L("save")+'</button></div>';
 }
@@ -3166,6 +3197,7 @@ function doSave(){
  var st=cur(),a=S.inp,text=inpText(),img="";
  if(a.method==="hand"){img=hwImage();if(!img){toast("まだ書いていません");return;}if(a.read===undefined)text="";}
  if(a.method==="photo"){img=a.img;if(!img){toast("まだ写真がありません");return;}}
+ if(a.method==="tile"&&!text){toast("まだ並べ終わっていません");return;}
  if((a.method==="abc"||a.method==="voice"||a.method==="keep")&&!text){toast("まだ文がありません");return;}
  if(/[\w.+-]+@[\w-]+\.\w+|\d[\d\- ]{8,}\d/.test(text)){toast("この文は使えません。先生に聞いてください");return;}
  if(a.method==="voice"&&text){text=autoEnd(text);a.text=text;}
@@ -3246,6 +3278,7 @@ var ACT={
   if(a.method===d.v&&a.ctx!=="ans"){a.method="";resetHW();return;}
   a.method=d.v;delete a.read;a.kbOpen=false;a.img="";resetHW();
   if(d.v==="keep")a.text=builtLv(cur(),S.lvSel);
+  else if(d.v==="tile"){a.text="";S.tl=null;}
   else if(d.v==="hand"||d.v==="photo")a.text="";
   else if(a.ctx!=="ans")a.text="";},
  lvsel:function(d){S.lvSel=+d.v;S.inp=ansInp(S.lvSel);resetHW();var t=builtLv(cur(),S.lvSel);if(t)speak(t,null,"Y");},
@@ -3335,7 +3368,7 @@ if(GAS){
   run("getDict",null,function(t){try{S.dict=JSON.parse(t);render();}catch(e){}});
  });
 }
-window.__WP={tlMake:tlMake,tlKey:tlKey,tlNow:function(){return [TL_ITEMS,TL_EXTRA];},S:S,render:render,READ:READ,GRAM:GRAM};
+window.__WP={fu:fu,tlMake:tlMake,tlKey:tlKey,tlNow:function(){return [TL_ITEMS,TL_EXTRA];},S:S,render:render,READ:READ,GRAM:GRAM};
 })();
 </script>
 </body>
