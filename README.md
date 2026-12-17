@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.36 public
+- Version: v0.37 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -14,6 +14,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.32: The grammar focus and "Build it" now follow the display switch (kanji / furigana / English labels). Word tiles are also an answer method when you write sentences in a theme (Express, Talk and My sentence stages).
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
+- v0.37: In the grammar focus, the list of grammar topics folds away after you choose one. Open it again with the "Grammar list" button in the top bar.
 - v0.36: Grammar focus now has "to-infinitives" (to do, in order to, glad to, something to, how to) and "the passive voice" (is / was + past participle, by, can be + past participle, be known for), each with 5 uses, comparisons, a 15-question test, and extra question sets. A new "text weight" setting (regular / bold). Shorter pauses between alternatives read aloud.
 - v0.35: In the grammar focus "Check", you can shuffle the questions and add more sets (questions, answers, negatives, polite requests). Longer pauses between alternatives read aloud (Yes, I have. / No, I haven't.). Text colors were darkened where contrast was low on light color themes.
 - "My theme": students build their own word book and route. Saved only on the device.

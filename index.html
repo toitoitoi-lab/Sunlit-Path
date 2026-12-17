@@ -165,6 +165,12 @@ ul.good{margin:.4rem 0 0;padding-left:1.4rem}ul.good li{margin:.25rem 0;font-siz
 .typed,.sent,.say .en{overflow-wrap:anywhere}
 .b{line-height:1.3}
 ruby rt{font-size:.5em;font-weight:400;letter-spacing:0}
+/* v0.37 文法項目：開くときは上から下りてくる。選ぶと上のボタンへ収納される */
+.gflist{transform-origin:top;animation:gflIn .22s ease-out}
+@keyframes gflIn{from{opacity:0;transform:scaleY(.6) translateY(-12px)}to{opacity:1;transform:none}}
+.gflb.pop{animation:gflPop .45s ease-out}
+@keyframes gflPop{0%{transform:scale(.8);box-shadow:0 0 0 0 var(--go)}50%{transform:scale(1.08);box-shadow:0 0 0 6px transparent}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.gflist,.gflb.pop{animation:none}}
 /* v0.36 文字の太さ「太い」：ふつうの文字も太字にする */
 html.w1 body,html.w1 .bar .ttl small,html.w1 ruby rt,html.w1 input,html.w1 textarea,html.w1 select{font-weight:700}
 html.uien .next::before{content:"Next ▼"}
@@ -207,7 +213,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.36";
+var VERSION="v0.37";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1380,7 +1386,7 @@ var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Theme
  h_rec:["My records","{自分|じぶん}の{記録|きろく}"],h_teacher:["Teacher page","{先生|せんせい}のページ"],nexthere:["Next","{次|つぎ}はここ"],goal:["Goal","ゴール"],new:["New","{新|あたら}しい{表現|ひょうげん}"],rev:["Review","{復習|ふくしゅう}"],
  ways:["Ways","{言|い}い{方|かた}"],ways3:["3 ways to say it","3つの{言|い}い{方|かた}"],pat:["Pattern","{型|かた}"],model:["Model conversation","お{手本|てほん}の{会話|かいわ}"],modelsh:["Model","お{手本|てほん}"],you:["You","あなた"],
  lookup:["Look up words","この{手順|てじゅん}の{言葉|ことば}を{辞書|じしょ}で{見|み}る"],try:["Try writing","{書|か}いてみる"],answer:["Answer with","{答|こた}え{方|かた}"],chooseway:["Choose a way to say it","{言|い}い{方|かた}を{選|えら}ぶ"],
- choosewords:["Choose words","{言葉|ことば}を{選|えら}ぶ"],yoursent:["Your sentence","あなたの{文|ぶん}"],cleared:["Cleared","クリア"],did:["Done","できた"],done5:["Done","{完了|かんりょう}"],goexpr:["Choose in 2 Express","「2 {表現|ひょうげん}する」で{選|えら}ぶ"],exs:["Examples","{例文|れいぶん}"],lvf:["Level","レベル"],all:["All","すべて"],narrow:["Filter","{絞|しぼ}り{込|こ}み"],lookupw:["Look up words","{言葉|ことば}を{辞書|じしょ}で{見|み}る"],kana:["Kana","カナ"],wt:["Weight","{太|ふと}さ"],w0:["Regular","{標準|ひょうじゅん}"],w1:["Bold","{太|ふと}い"]};
+ choosewords:["Choose words","{言葉|ことば}を{選|えら}ぶ"],yoursent:["Your sentence","あなたの{文|ぶん}"],cleared:["Cleared","クリア"],did:["Done","できた"],done5:["Done","{完了|かんりょう}"],goexpr:["Choose in 2 Express","「2 {表現|ひょうげん}する」で{選|えら}ぶ"],exs:["Examples","{例文|れいぶん}"],lvf:["Level","レベル"],all:["All","すべて"],narrow:["Filter","{絞|しぼ}り{込|こ}み"],lookupw:["Look up words","{言葉|ことば}を{辞書|じしょ}で{見|み}る"],kana:["Kana","カナ"],gflist:["Grammar list","{文法|ぶんぽう}{項目|こうもく}"],wt:["Weight","{太|ふと}さ"],w0:["Regular","{標準|ひょうじゅん}"],w1:["Bold","{太|ふと}い"]};
 function L(k){var e=UIL[k];if(!e)return k;if(S.ui==="en")return e[0];return e[1].replace(/\{([^|}]+)\|([^}]+)\}/g,S.ui==="ruby"?"<ruby>$1<rt>$2</rt></ruby>":"$1");}
 /* ---------- 画面の部品 ---------- */
 /* v0.33：上の設定（文字・速さ・色・表示・カナ）と手順の帯を畳める。スマホの横向きなど、画面の高さが低いときは最初から畳む */
@@ -1398,6 +1404,7 @@ function bar(title,sub){
   '<span class="row"><span class="dim">'+L("text")+'</span>'+sc+'</span><span class="row"><span class="dim">'+L("wt")+'</span>'+wb+'</span><span class="row"><span class="dim">'+L("speed")+'</span>'+rt+'</span>'+
   '<button class="b sm serb" data-a="series" aria-label="色のシリーズの切りかえ（見やすい／パステル）">'+L("ser_"+seriesOf(S.theme))+'</button>'+
   '<button class="b sm thb" data-a="color" aria-label="色の切りかえ（押すたびに変わります）" title="色"><span class="sw" aria-hidden="true"></span>'+L("th_"+S.theme)+'</button>'+um+kn)+
+  (S.view==="gram"?'<button class="b sm gflb'+(S.gfList?" on":"")+(S.gfPop?" pop":"")+'" data-a="gflist" aria-expanded="'+(S.gfList?"true":"false")+'" aria-label="文法項目を開く・閉じる">📘 '+L("gflist")+(S.gfList?" ▴":" ▾")+'</button>':"")+
   '<button class="b sm bmin'+(barMin()?"":" on")+'" data-a="barmin" aria-expanded="'+(barMin()?"false":"true")+'" aria-label="設定を開く・閉じる">⚙ '+L("setmin")+(barMin()?" ▾":" ▴")+'</button></div>';
 }
 function levelCard(){
@@ -3377,12 +3384,13 @@ function vGram(){
  var f=S.gf,g=gG(),st=gSteps(g);if(f.step>=st.length)f.step=0;
  var s=st[f.step];
  var back=S.gfBack?'<div class="row"><button class="b go" data-a="gback">◀ '+(S.ui==="en"?"Back to the theme":fu("テーマ「"+S.gfBack.name+"」にもどる"))+'</button></div>':"";
- var items=back+'<div class="row">'+GRAM.map(function(x,i){return '<button class="b'+(i===f.g?" on":"")+'" data-a="gitem" data-v="'+i+'"><b>'+(S.ui==="en"&&x.en?h(x.en):fu(x.title))+'</b>　<span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
+ var items=back+(S.gfList?'<div class="row gflist">'+GRAM.map(function(x,i){return '<button class="b'+(i===f.g?" on":"")+'" data-a="gitem" data-v="'+i+'"><b>'+(S.ui==="en"&&x.en?h(x.en):fu(x.title))+'</b>　<span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>':"");
  var steps='<div class="gfsteps" style="--n:'+st.length+'">'+st.map(function(x,i){return '<button class="b'+(i===f.step?" on":"")+'" data-a="gstep" data-v="'+i+'"'+(x.color?' style="border-left:5px solid '+x.color+'"':"")+'><b>'+x.no+' '+gNm(x)+'</b><span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
  if(barMin()){/* v0.33：畳んでいるときは、文法の選択を隠し、手順を1行に */
-  items=back;steps='<div class="prog min"><button class="pdot sm" data-a="gstep" data-v="'+Math.max(0,f.step-1)+'"'+(f.step>0?"":" disabled")+' aria-label="前の手順">◀</button><span class="pnum"><b>'+(S.ui==="en"&&g.en?h(g.en):fu(g.title))+'</b>　'+s.no+' '+gNm(s)+'　<span class="dim">'+(f.step+1)+' / '+st.length+'</span></span><button class="pdot sm" data-a="gstep" data-v="'+Math.min(st.length-1,f.step+1)+'"'+(f.step<st.length-1?"":" disabled")+' aria-label="次の手順">▶</button></div>';}
+  steps='<div class="prog min"><button class="pdot sm" data-a="gstep" data-v="'+Math.max(0,f.step-1)+'"'+(f.step>0?"":" disabled")+' aria-label="前の手順">◀</button><span class="pnum"><b>'+(S.ui==="en"&&g.en?h(g.en):fu(g.title))+'</b>　'+s.no+' '+gNm(s)+'　<span class="dim">'+(f.step+1)+' / '+st.length+'</span></span><button class="pdot sm" data-a="gstep" data-v="'+Math.min(st.length-1,f.step+1)+'"'+(f.step<st.length-1?"":" disabled")+' aria-label="次の手順">▶</button></div>';}
  var body=s.k==="rule"?gRule(g):s.k==="part"?gPart(g,g.parts[s.p]):s.k==="sort"?gSort(g):s.k==="comp"?gComp(g):gTest(g);
- return bar(S.ui==="en"?"Grammar focus":"文法フォーカス",S.ui==="en"&&g.en?g.en:g.title+"（"+g.sub+"）")+'<div class="main"><div class="route gfwrap">'+items+steps+'<div class="gfbody">'+body+'</div></div></div>';
+ var bb=bar(S.ui==="en"?"Grammar focus":"文法フォーカス",S.ui==="en"&&g.en?g.en:g.title+"（"+g.sub+"）");S.gfPop=false;
+ return bb+'<div class="main"><div class="route gfwrap">'+items+steps+'<div class="gfbody">'+body+'</div></div></div>';
 }
 function gPlay(i){var p=gP();if(S.view!=="gram"||!p||S.gf.pt!==1)return;
  if(i>=p.base.length){S.gf.cur=-1;render();return;}
@@ -3400,8 +3408,9 @@ function gInp(){
 }
 function gGo(step){recStop();var f=S.gf;f.step=step;gPartReset(f);f.q=f.q||0;gInp();}
 var GACT={
- gitem:function(d){recStop();gfFresh(+d.v);S.inp=null;},
- ggo:function(d){recStop();var Tm=T();S.gfBack={view:S.view,th:S.th,step:S.step,stage:S.stage,name:Tm?Tm.ja:""};var i=0;GRAM.forEach(function(g,k){if(g.id===d.v)i=k;});gfFresh(i);S.inp=null;S.view="gram";},
+ gitem:function(d){recStop();gfFresh(+d.v);S.inp=null;S.gfList=false;S.gfPop=true;},
+ gflist:function(){S.gfList=!S.gfList;},
+ ggo:function(d){recStop();var Tm=T();S.gfBack={view:S.view,th:S.th,step:S.step,stage:S.stage,name:Tm?Tm.ja:""};var i=0;GRAM.forEach(function(g,k){if(g.id===d.v)i=k;});gfFresh(i);S.inp=null;S.view="gram";S.gfList=false;},
  gback:function(){var b=S.gfBack;if(!b){S.view="home";return;}recStop();S.gfBack=null;S.view=b.view;S.th=b.th;S.step=b.step;setStage(b.stage);},
  gstep:function(d){gGo(+d.v);},
  gnext:function(){gGo(Math.min(gSteps(gG()).length-1,S.gf.step+1));},
@@ -3977,7 +3986,7 @@ var ACT={
  tripmap:function(){S.tripMap=!S.tripMap;},
  tripreg:function(d){S.tripReg=d.v;},
  home:function(){S.view="home";S.hw.full=false;S.mk=null;},
- go:function(d){S.view=d.v;S.hw.full=false;if(d.v==="teacher"&&!S.tlist)ACT.treload();
+ go:function(d){if(d.v==="gram"&&S.view!=="gram")S.gfList=true;S.view=d.v;S.hw.full=false;if(d.v==="teacher"&&!S.tlist)ACT.treload();
   if(d.v==="notes"&&GAS){S.notesLoaded=false;run("getNotes",null,function(r){S.notesLoaded=true;if(r){S.notes=r.notes||[];if(r.url)S.noteUrl=r.url;}render();});}},
  theme:function(d){S.th=+d.v;S.view="route";},
  level:function(d){S.level=+d.v;store();},
