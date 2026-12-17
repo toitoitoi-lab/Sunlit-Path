@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.4rem .6rem;background:var(--panel);border-bottom:2px solid var(--line)}
 .bar .ttl{font-weight:700;margin-right:auto;min-width:0}
+.bar .bmin{margin-left:auto}.prog.min{flex-wrap:nowrap;gap:.5rem;padding:.25rem .5rem;margin:.1rem 0 .3rem}.prog.min .pnum,.prog.min .pst{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.prog.min .pnum{flex:1}
 .bar .ttl small{color:var(--dim);font-weight:400;display:block;font-size:.75rem;line-height:1.2}
 .bar .ttl{line-height:1.25}
 .cnt{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.25rem;margin:.4rem 0}.cnt .b{min-width:0;padding:0;font-weight:700}
@@ -203,7 +204,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.32";
+var VERSION="v0.33";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1058,7 +1059,7 @@ var S={gf:null,gflog:{},rlog:{},rd:null,lvset:"a2",nsent:4,srange:4,spick:[0,1,2
  hw:{strokes:[],full:false,thick:true},conv:null,swap:false,
  trip:0,tripMap:false,rv:{},dict:null,dl:"a",dq:"",dqOn:false,dsel:null,tlist:null,imgs:{},saved:null,words:null};
 var KEY="sunlit_path_05";
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","rate","sel","level","ui","dsrc","prac","lastChk","ev","theme","kbl","lastTh","lvset","nsent","extra","my","kana","kbv","srange","spick","rlog","gflog","trip"].forEach(function(k){if(o[k]!==undefined)S[k]=o[k];});
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","rate","sel","level","ui","dsrc","prac","lastChk","ev","theme","kbl","lastTh","lvset","nsent","extra","my","kana","kbv","srange","spick","rlog","gflog","trip","barMin"].forEach(function(k){if(o[k]!==undefined)S[k]=o[k];});
  /* v0.19：前の版の「文の数」を「どこまで学ぶ・話す文を選ぶ」に引きつぐ */
  if(o.srange===undefined&&o.nsent){S.srange=Math.max(1,Math.min(10,+o.nsent||4));S.spick=[];for(var q=0;q<S.srange;q++)S.spick.push(q);}
  if(!Array.isArray(S.spick))S.spick=[0,1,2,3];
@@ -1328,7 +1329,7 @@ var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Theme
  note:["Save to notes","ノートに{残|のこ}す"],more:["Try another way","ほかの{言|い}い{方|かた}も{試|ため}す"],redo:["Try again","{同|おな}じ{言|い}い{方|かた}をもう{一度|いちど}"],toroute:["Back to route","{道|みち}へ{戻|もど}る"],
  submit:["Done (submit)","できた（{提出|ていしゅつ}）"],resubmit:["Submit again","もう{一度|いちど}{提出|ていしゅつ}する"],thick:["Thick pen","{太|ふと}いペン"],read:["Read text","{文字|もじ}を{読|よ}み{取|と}る"],
  showkb:["Show keyboard","ABCキーボードを{出|だ}す"],caps:["Caps","{大文字|おおもじ}"],space:["Space","スペース"],photobtn:["Take / choose a photo","{写真|しゃしん}を{撮|と}る・{選|えら}ぶ"],
- m_keep:["Chosen sentence","{選|えら}んだ{文|ぶん}"],m_tile:["Word tiles","{並|なら}べる"],m_abc:["ABC keyboard","ABCキーボード"],m_voice:["Voice","{声|こえ}で"],m_hand:["Handwriting","{手書|てが}き"],m_photo:["Photo","{写真|しゃしん}"],
+ setmin:["Settings","{設定|せってい}"],m_keep:["Chosen sentence","{選|えら}んだ{文|ぶん}"],m_tile:["Word tiles","{並|なら}べる"],m_abc:["ABC keyboard","ABCキーボード"],m_voice:["Voice","{声|こえ}で"],m_hand:["Handwriting","{手書|てが}き"],m_photo:["Photo","{写真|しゃしん}"],
  t0:["Way 1","{言|い}い{方|かた}1"],t1:["Way 2","{言|い}い{方|かた}2"],t2:["Way 3","{言|い}い{方|かた}3"],t3:["My own","{自分|じぶん}の{言葉|ことば}"],
  ts0:["",""],ts1:["",""],ts2:["",""],check:["Check","{点検|てんけん}する"],h_mine:["My learning","{学|まな}びの{記録|きろく}"],color:["Color","{色|いろ}"],kblabel:["Layout","{並|なら}び"],ser_mieru:["Clear","{見|み}やすい"],ser_pastel:["Pastel","パステル"],th_ichigo:["Strawberry", "いちごミルク"],th_lavender:["Lavender", "ラベンダー"],th_mint:["Mint", "ミント"],th_lemon:["Lemon", "レモン"],th_sora:["Sky", "そらいろ"],th_peach:["Peach", "ピーチ"],kbl_abc:["ABC order","ABC{順|じゅん}"],kbl_qw:["Keyboard","キーボード{順|じゅん}"],th_night:["Night", "{夜|よる}"],th_neon:["Neon", "ネオン"],th_ocean:["Ocean", "{海|うみ}"],th_sakura:["Sakura", "{桜|さくら}"],th_mori:["Forest", "{森|もり}"],checkres:["Check","{点検|てんけん}"],ts3:["Original","オリジナル"],
  lv0:["Easy","やさしい"],lv1:["Standard","{標準|ひょうじゅん}"],lv2:["Challenge","{実践|じっせん}"],level:["Level","{取|と}り{組|く}み{方|かた}"],
@@ -1339,6 +1340,8 @@ var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Theme
  choosewords:["Choose words","{言葉|ことば}を{選|えら}ぶ"],yoursent:["Your sentence","あなたの{文|ぶん}"],cleared:["Cleared","クリア"],did:["Done","できた"],done5:["Done","{完了|かんりょう}"],goexpr:["Choose in 2 Express","「2 {表現|ひょうげん}する」で{選|えら}ぶ"],exs:["Examples","{例文|れいぶん}"],lvf:["Level","レベル"],all:["All","すべて"],narrow:["Filter","{絞|しぼ}り{込|こ}み"],lookupw:["Look up words","{言葉|ことば}を{辞書|じしょ}で{見|み}る"],kana:["Kana","カナ"]};
 function L(k){var e=UIL[k];if(!e)return k;if(S.ui==="en")return e[0];return e[1].replace(/\{([^|}]+)\|([^}]+)\}/g,S.ui==="ruby"?"<ruby>$1<rt>$2</rt></ruby>":"$1");}
 /* ---------- 画面の部品 ---------- */
+/* v0.33：上の設定（文字・速さ・色・表示・カナ）と手順の帯を畳める。スマホの横向きなど、画面の高さが低いときは最初から畳む */
+function barMin(){return S.barMin==null?(window.innerHeight||800)<560:!!S.barMin;}
 function bar(title,sub){
  var sc=[L("sS"),L("sM"),L("sL")].map(function(t,i){return '<button class="b sm'+(S.scale===i?" on":"")+'" data-a="scale" data-v="'+i+'">'+t+'</button>';}).join("");
  var um='<button class="b sm uib" data-a="uimode" aria-label="表示の切りかえ">'+({ja:"表示：漢字",ruby:"<ruby>表示<rt>ひょうじ</rt></ruby>：ふりがな",en:"Labels: English"})[S.ui]+' ⇄</button>';
@@ -1347,10 +1350,11 @@ function bar(title,sub){
  var kn='<button class="b sm'+(S.kana?" on":"")+'" data-a="kana" aria-pressed="'+(S.kana?"true":"false")+'" aria-label="英語の上にカナの読みを出す">'+L("kana")+'</button>';
  return '<div class="bar">'+(S.view!=="home"?'<button class="b" data-a="home">⌂ '+L("home")+'</button>':"")+back+
   '<div class="ttl">'+title+(sub?'<small>'+sub+'</small>':"")+'</div>'+
-  (S.nick?'<span class="dim">'+h(S.cls)+" "+h(S.nick)+'</span>':"")+
+  (barMin()?"":(S.nick?'<span class="dim">'+h(S.cls)+" "+h(S.nick)+'</span>':"")+
   '<span class="row"><span class="dim">'+L("text")+'</span>'+sc+'</span><span class="row"><span class="dim">'+L("speed")+'</span>'+rt+'</span>'+
   '<button class="b sm serb" data-a="series" aria-label="色のシリーズの切りかえ（見やすい／パステル）">'+L("ser_"+seriesOf(S.theme))+'</button>'+
-  '<button class="b sm thb" data-a="color" aria-label="色の切りかえ（押すたびに変わります）" title="色"><span class="sw" aria-hidden="true"></span>'+L("th_"+S.theme)+'</button>'+um+kn+'</div>';
+  '<button class="b sm thb" data-a="color" aria-label="色の切りかえ（押すたびに変わります）" title="色"><span class="sw" aria-hidden="true"></span>'+L("th_"+S.theme)+'</button>'+um+kn)+
+  '<button class="b sm bmin'+(barMin()?"":" on")+'" data-a="barmin" aria-expanded="'+(barMin()?"false":"true")+'" aria-label="設定を開く・閉じる">⚙ '+L("setmin")+(barMin()?" ▾":" ▴")+'</button></div>';
 }
 function levelCard(){
  var none=S.level==null;
@@ -2647,6 +2651,8 @@ function vGram(){
  var back=S.gfBack?'<div class="row"><button class="b go" data-a="gback">◀ '+(S.ui==="en"?"Back to the theme":fu("テーマ「"+S.gfBack.name+"」にもどる"))+'</button></div>':"";
  var items=back+'<div class="row">'+GRAM.map(function(x,i){return '<button class="b'+(i===f.g?" on":"")+'" data-a="gitem" data-v="'+i+'"><b>'+(S.ui==="en"&&x.en?h(x.en):fu(x.title))+'</b>　<span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
  var steps='<div class="gfsteps" style="--n:'+st.length+'">'+st.map(function(x,i){return '<button class="b'+(i===f.step?" on":"")+'" data-a="gstep" data-v="'+i+'"'+(x.color?' style="border-left:5px solid '+x.color+'"':"")+'><b>'+x.no+' '+gNm(x)+'</b><span class="dim">'+(S.ui==="en"&&x.suben?h(x.suben):fu(x.sub))+'</span></button>';}).join("")+'</div>';
+ if(barMin()){/* v0.33：畳んでいるときは、文法の選択を隠し、手順を1行に */
+  items=back;steps='<div class="prog min"><button class="pdot sm" data-a="gstep" data-v="'+Math.max(0,f.step-1)+'"'+(f.step>0?"":" disabled")+' aria-label="前の手順">◀</button><span class="pnum"><b>'+(S.ui==="en"&&g.en?h(g.en):fu(g.title))+'</b>　'+s.no+' '+gNm(s)+'　<span class="dim">'+(f.step+1)+' / '+st.length+'</span></span><button class="pdot sm" data-a="gstep" data-v="'+Math.min(st.length-1,f.step+1)+'"'+(f.step<st.length-1?"":" disabled")+' aria-label="次の手順">▶</button></div>';}
  var body=s.k==="rule"?gRule(g):s.k==="part"?gPart(g,g.parts[s.p]):s.k==="sort"?gSort(g):s.k==="comp"?gComp(g):gTest(g);
  return bar(S.ui==="en"?"Grammar focus":"文法フォーカス",S.ui==="en"&&g.en?g.en:g.title+"（"+g.sub+"）")+'<div class="main"><div class="route gfwrap">'+items+steps+'<div class="gfbody">'+body+'</div></div></div>';
 }
@@ -2766,6 +2772,7 @@ function progStrip(Tm){
  var dots=names.map(function(nm,k){var d=k<n?cleared(Tm.steps[k]):k===n?!!S.answers[endId(Tm)]:!!(S.rlog&&S.rlog[Tm.id]);
   return '<button class="pdot'+(k===i?" on":"")+(d?" done":"")+'" data-a="open" data-v="'+k+'" title="'+h(nm)+'" aria-label="手順'+(k+1)+' '+h(nm)+'">'+(d&&k!==i?"✓":(k+1))+'</button>';}).join("");
  var stg=i<n?'<span class="pst">段階 <b>'+(S.stage+1)+' / '+STAGES.length+'</b>　'+h(STAGES[S.stage])+'</span>':"";
+ if(barMin())return '<div class="prog min"><button class="pdot sm" data-a="open" data-v="'+Math.max(0,i-1)+'"'+(i>0?"":" disabled")+' aria-label="前の手順">◀</button><span class="pnum">手順 <b>'+(i+1)+' / '+tot+'</b>　'+h(names[i]||"")+'</span>'+stg+'<button class="pdot sm" data-a="open" data-v="'+Math.min(tot-1,i+1)+'"'+(i<tot-1?"":" disabled")+' aria-label="次の手順">▶</button></div>';
  return '<div class="prog"><span class="pnum">手順 <b>'+(i+1)+' / '+tot+'</b>　'+h(names[i]||"")+'</span><span class="pdots">'+dots+'</span>'+stg+'</div>';
 }
 function withProg(html,Tm){var k=html.indexOf('<div class="split">');return k<0?html:html.slice(0,k)+progStrip(Tm)+html.slice(k);}
@@ -3244,6 +3251,7 @@ var ACT={
  scale:function(d){S.scale=+d.v;store();},
  lvset:function(d){if(GAS)return;var ok=LVSETS.some(function(l){return l[0]===d.v&&l[3];});if(!ok)return;S.lvset=d.v;S.th=0;setThemes();store();},
  kana:function(){S.kana=!S.kana;store();},
+ barmin:function(){S.barMin=!barMin();store();},
  srange:function(d){S.srange=Math.max(1,Math.min(10,+d.v||4));S.spick=sPick();if(S.xk!=null&&sPick().indexOf(S.xk+4)<0){S.xk=null;S.inp=null;}store();},
  spick:function(d){var i=+d.v;if(i===0){toast("1つ目は話の中心（主張）なので、いつも入ります。英語ではまず自分の考えを言います");return false;}
   if(i>=sRange()){toast("①で "+(i+1)+" まで広げると選べます");return false;}
