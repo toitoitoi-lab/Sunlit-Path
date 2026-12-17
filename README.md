@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.33 public
+- Version: v0.34 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -13,6 +13,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.31: Grammar focus adds modal verbs (can / Could you・May I / should / must・have to / will・be going to) with five comparisons (can vs be able to, Can you vs May I, should vs have to vs must, must not vs don't have to, will vs be going to). Theme steps link to the matching grammar focus and back.
 - v0.32: The grammar focus and "Build it" now follow the display switch (kanji / furigana / English labels). Word tiles are also an answer method when you write sentences in a theme (Express, Talk and My sentence stages).
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
+- v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - "My theme": students build their own word book and route. Saved only on the device.
 
 Note: The levels (A1–C2) are practice stages based on word lists such as CEFR-J. This app is not test preparation for Eiken or CEFR exams and does not certify a level.
