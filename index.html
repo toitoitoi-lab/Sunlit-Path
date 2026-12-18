@@ -189,6 +189,10 @@ html.lv2:not(.jaon) .pane .say .ja,html.lv2:not(.jaon) .pane .tile .ja{display:n
 .dans{display:flex;gap:.5rem;align-items:flex-start;margin:-.2rem 0 .5rem 1.2rem}
 .dans .say{flex:1}
 .dans .lf{display:block;font-size:.85em}
+/* v0.39.1 速さのスライダー */
+.rater{display:inline-flex;align-items:center;gap:.3rem}
+.rater input{width:7rem;accent-color:var(--go)}
+.rater span{font-variant-numeric:tabular-nums;min-width:3.2em;color:var(--dim)}
 /* v0.36 文字の太さ「太い」：ふつうの文字も太字にする */
 html.w1 body,html.w1 .bar .ttl small,html.w1 ruby rt,html.w1 input,html.w1 textarea,html.w1 select{font-weight:700}
 html.uien .next::before{content:"Next ▼"}
@@ -231,7 +235,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.39";
+var VERSION="v0.39.1";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1428,7 +1432,7 @@ function nextTheme(){for(var i=0;i<THEMES.length;i++){if(doneCount(THEMES[i])<5)
 
 /* ---------- 操作語の表示（English／漢字／漢字＋読み） ---------- */
 var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Themes","テーマ"],text:["Text","{文字|もじ}"],speed:["Speed","{速|はや}さ"],labels:["Labels","{表示|ひょうじ}"],
- sS:["S","{小|しょう}"],sM:["M","{中|ちゅう}"],sL:["L","{大|だい}"],slow:["Slow","ゆっくり"],normal:["Normal","{普通|ふつう}"],fast:["Fast","{速|はや}い"],
+ sS:["S","{小|しょう}"],sM:["M","{中|ちゅう}"],sL:["L","{大|だい}"],vslow:["Very slow","とてもゆっくり"],slow:["Slow","ゆっくり"],normal:["Normal","{普通|ふつう}"],fast:["Fast","{速|はや}い"],
  st0:["Listen","{聞|き}く"],st1:["Express","{表現|ひょうげん}する"],st2:["Talk","やり{取|と}り"],st3:["My sentence","{自分|じぶん}の{文|ぶん}"],
  next:["Next","{次|つぎ}へ"],back:["Back","{戻|もど}る"],save:["Save","{保存|ほぞん}する"],close:["Close","{閉|と}じる"],clear:["Clear","{消|け}す"],clearall:["Clear all","{全部|ぜんぶ}{消|け}す"],
  del:["Delete","1{字|じ}{消|け}す"],undo:["Undo","1つ{戻|もど}す"],expand:["Expand","{広|ひろ}げる"],shrink:["Shrink","{戻|もど}す"],done:["Done","{書|か}けた"],reload:["Reload","{読|よ}み{直|なお}す"],ok:["OK","{決定|けってい}"],
@@ -1454,7 +1458,9 @@ function bar(title,sub){
  var sc=[L("sS"),L("sM"),L("sL")].map(function(t,i){return '<button class="b sm'+(S.scale===i?" on":"")+'" data-a="scale" data-v="'+i+'">'+t+'</button>';}).join("");
  var wb=[L("w0"),L("w1")].map(function(t,i){return '<button class="b sm'+((S.wt||0)===i?" on":"")+'" data-a="wt" data-v="'+i+'">'+t+'</button>';}).join("");
  var um='<button class="b sm uib" data-a="uimode" aria-label="表示の切りかえ">'+({ja:"表示：漢字",ruby:"<ruby>表示<rt>ひょうじ</rt></ruby>：ふりがな",en:"Labels: English"})[S.ui]+' ⇄</button>';
- var rt=[[0.7,L("slow")],[0.85,L("normal")],[1,L("fast")]].map(function(x){return '<button class="b sm'+(S.rate===x[0]?" on":"")+'" data-a="rate" data-v="'+x[0]+'">'+x[1]+'</button>';}).join("");
+ var rt=[[0.5,L("vslow")],[0.7,L("slow")],[0.85,L("normal")],[1,L("fast")]].map(function(x){return '<button class="b sm'+(S.rate===x[0]?" on":"")+'" data-a="rate" data-v="'+x[0]+'">'+x[1]+'</button>';}).join("")+
+  /* v0.39.1：速さを細かく（0.3〜1.3倍）。スライダーを動かして、指をはなすと試しに読む */
+  '<label class="rater"><input type="range" id="rateR" min="0.3" max="1.3" step="0.05" value="'+(S.rate||0.85)+'" aria-label="読み上げの速さ（倍率）"><span id="rateV">×'+(+(S.rate||0.85)).toFixed(2)+'</span></label>';
  var back=S.view==="step"?'<button class="b" data-a="go" data-v="route">← '+L("route")+'</button>':(S.view==="route"||S.view==="mymake"?'<button class="b" data-a="go" data-v="themes">← '+L("themes")+'</button>':"");
  var kn='<button class="b sm'+(S.kana?" on":"")+'" data-a="kana" aria-pressed="'+(S.kana?"true":"false")+'" aria-label="英語の上にカナの読みを出す">'+L("kana")+'</button>';
  return '<div class="bar">'+(S.view!=="home"?'<button class="b" data-a="home">⌂ '+L("home")+'</button>':"")+back+
@@ -3740,6 +3746,8 @@ function vRegister(){
   '<div style="margin-top:.6rem"><input type="text" id="rn" maxlength="12" placeholder="ニックネーム" value="'+h(R.nick||"")+'"></div>'+
   '<div class="row" style="margin-top:.8rem"><div class="sp"></div><button class="b go" data-a="reg"'+(ok?"":" disabled")+'>'+L("ok")+'</button></div></div></div></div>';
 }
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="rateR"){var v=document.getElementById("rateV");if(v)v.textContent="×"+(+e.target.value).toFixed(2);}});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="rateR"){S.rate=Math.round(+e.target.value*100)/100;store();render();speak("Hello. This is the speed.");}});
 function render(){
  applyTheme();var kb0=document.documentElement.classList.contains("kbd");document.documentElement.className="s"+S.scale+" ui"+S.ui+(S.wt?" w1":"")+" lv"+lvl()+(isA1()?" a1":"")+(S.jaOn?" jaon":"")+(kb0?" kbd":"");
  var v;
