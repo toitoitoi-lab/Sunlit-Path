@@ -227,7 +227,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.38";
+var VERSION="v0.38.1";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1357,7 +1357,9 @@ function tripCard(st){
 }
 
 function cur(){return T().steps[S.step];}
-function sel(st){return S.sel[st.id]||{lv:0,x:null};}
+function sel(st){var s=S.sel[st.id]||{lv:0,x:null};var n=tiersShown();return s.lv<n?s:{lv:0,x:s.x};}
+/* v0.38.1：画面に出している言い方の数（A1・やさしいは1つ）。出していない言い方で読み上げない */
+function tiersShown(){return isA1()||(easy()&&!S.moreT)?1:3;}
 function builtLv(st,lv){var s=sel(st);if(lv>2)return "";if(st.x&&s.x==null)return "";return fill(st.lv[lv][0],st.x?st.x[s.x]:null);}
 function built(st){return builtLv(st,sel(st).lv);}
 function sample(st){var s=sel(st),i=(st.dirs&&s.x!=null&&st.x&&st.x[s.x])?s.x:0;return fill(st.lv[0][0],st.x?st.x[i]:null);}
@@ -1407,7 +1409,7 @@ function sceneCard(st){
  return '<div class="card scene" role="group" aria-label="場面カード"><div class="scpic" aria-hidden="true">'+(THEME_EMO[Tm.id]||"💬")+'</div><div class="scflow">'+
   '<div class="scl"><span class="lab kai">Kai</span><span class="en">'+h(st.q[0])+'</span><span class="ja">'+fu(st.q[1])+'</span></div>'+
   '<div class="scarrow" aria-hidden="true">↓</div>'+
-  '<div class="scl"><span class="lab you">'+L("you")+'</span><span class="en">'+slotHtml(st.lv[0][0])+'</span>'+(isA1()&&st.x?'<span class="dim">'+fu("1語でもいいよ")+'</span>':"")+'</div>'+
+  '<div class="scl"><span class="lab you">'+L("you")+'</span><span class="en">'+slotHtml(st.lv[sel(st).lv][0])+'</span>'+(isA1()&&st.x?'<span class="dim">'+fu("1語でもいいよ")+'</span>':"")+'</div>'+
   (ch&&!(isA1()&&S.stage===2)?'<div class="scws">'+ch+'</div>':"")+'</div>'+
   (!easy()?'<button class="b sm scx" data-a="scopen" aria-label="場面カードを閉じる">✕</button>':"")+'</div>';
 }
@@ -2032,7 +2034,7 @@ function tlUse(items,ctx,extra,single){TL_ITEMS=items;TL_EXTRA=extra||null;TL_SI
 function themeTlItems(st){
  var s=sel(st),xi=s.x!=null?s.x:0,xo=st.x?st.x[xi]:null,out=[],seen={};
  var add=function(en,ja){if(!en||seen[en])return;seen[en]=1;out.push([en,ja]);};
- st.lv.forEach(function(l){add(fill(l[0],xo),xo?l[1].replace(/～/g,xo[1]):l[1]);});
+ st.lv.slice(0,tiersShown()).forEach(function(l){add(fill(l[0],xo),xo?l[1].replace(/～/g,xo[1]):l[1]);});
  add(st.q[0],st.q[1]);add(st.ka[0],st.ka[1]);var r=kr(st);if(r)add(r[0],r[1]);
  return out;
 }
@@ -3992,7 +3994,7 @@ function setStage(n){
  var st=cur();S.stage=n;S.conv=null;S.saved=null;resetHW();
  if(n===1)S.inp=freshInp("make");
  if(n===2)S.inp=freshInp("conv");
- if(n===3){var s=sel(st),t=S.tries[st.id]||{};S.lvSel=t[s.lv]===undefined?s.lv:Math.max(0,nextUntried(st,s.lv));if(nextUntried(st,s.lv)<0)S.lvSel=s.lv;S.inp=ansInp(S.lvSel);}
+ if(n===3){var s=sel(st),t=S.tries[st.id]||{};S.lvSel=t[s.lv]===undefined?s.lv:Math.max(0,nextUntried(st,s.lv));if(nextUntried(st,s.lv)<0)S.lvSel=s.lv;if(tiersShown()===1)S.lvSel=0;S.inp=ansInp(S.lvSel);}
 }
 function convNext(){
  var lines=convLines(cur()),c=S.conv;if(!c)return;
@@ -4085,7 +4087,7 @@ var ACT={
  pick:function(d){var st=cur(),s=sel(st);S.sel[st.id]={lv:s.lv,x:+d.v};store();speak(built(st),null,"Y");},
  a1say:function(d){var st=cur(),c=S.conv;if(!c)return false;S.sel[st.id]={lv:0,x:+d.v};store();var t=builtLv(st,0);c.mine[c.i]=t;S.a1re="";speak(t,null,"Y");c.i++;S.inp=freshInp("conv");resetHW();setTimeout(convNext,1400);render();return false;},
  scopen:function(){S.scOpen=!S.scOpen;},
- moret:function(){S.moreT=!S.moreT;},
+ moret:function(){S.moreT=!S.moreT;if(S.stage===3&&tiersShown()===1){S.lvSel=0;S.inp=ansInp(0);}},
  jaon:function(){S.jaOn=!S.jaOn;},
  swap:function(d){S.swap=d.v==="1";S.conv=null;S.inp=freshInp("conv");resetHW();},
  conv:function(){S.a1re="";S.conv={i:0,mine:{},img:{},praise:PRAISE[Math.floor(Math.random()*PRAISE.length)]};S.inp=freshInp("conv");convNext();return false;},
