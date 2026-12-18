@@ -171,6 +171,20 @@ ruby rt{font-size:.5em;font-weight:400;letter-spacing:0}
 .gflb.pop{animation:gflPop .45s ease-out}
 @keyframes gflPop{0%{transform:scale(.8);box-shadow:0 0 0 0 var(--go)}50%{transform:scale(1.08);box-shadow:0 0 0 6px transparent}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.gflist,.gflb.pop{animation:none}}
+/* v0.38 場面の絵カード・取り組み方 */
+.scene{display:flex;gap:.8rem;align-items:flex-start;position:relative;border-color:var(--go)}
+.scpic{font-size:3.2rem;line-height:1}
+.scflow{flex:1;display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.scl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline}
+.scl .ja{color:var(--dim);font-size:.9em}
+.scarrow{font-size:1.2rem;color:var(--go);padding-left:.6rem}
+.scws{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.scw{display:flex;flex-direction:column;align-items:center;min-width:5.2rem;padding:.35rem .5rem;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--tx);font:inherit;cursor:pointer}
+.scw.on{border-color:var(--go);box-shadow:0 0 0 2px var(--go) inset}
+.scw .sce{font-size:2rem;line-height:1.1}
+.scw .ja{font-size:.75em;color:var(--dim)}
+.scx{position:absolute;top:.4rem;right:.4rem}
+html.lv2:not(.jaon) .pane .say .ja,html.lv2:not(.jaon) .pane .tile .ja{display:none}
 /* v0.36 文字の太さ「太い」：ふつうの文字も太字にする */
 html.w1 body,html.w1 .bar .ttl small,html.w1 ruby rt,html.w1 input,html.w1 textarea,html.w1 select{font-weight:700}
 html.uien .next::before{content:"Next ▼"}
@@ -213,7 +227,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.37";
+var VERSION="v0.38";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -1059,7 +1073,7 @@ var KANA="a:ア|mrt:エムアールティー|here's:ヒアズ|neapolitan:ナポ�
 var PRAISE=["Great!","Nice work!","Well done!","Good job!","Awesome!","You did it!"];
 var STAGES=["聞く","表現する","やり取り","自分の文"];
 var METHODS={keep:"選んだ文",tile:"並べて",abc:"ABCキーボード",voice:"声で",hand:"手書き",photo:"写真"};
-var LEVELS=[["やさしい","言い方 1つでクリア（言い方1だけでもOK）",1],["標準","言い方 2つでクリア",2],["実践","言い方 3つでクリア",3]];
+var LEVELS=[["やさしい","絵カードを見て、選ぶ・並べるで答える。言い方1つでできた",1],["標準","絵カードは押すと出る。言い方2つでできた",2],["実践","日本語訳は押すと出る。自分の言葉で。言い方3つでできた",3]];
 var TIER4=TIERS.concat([["自分の言葉","オリジナル"]]);
 
 /* ---------- 状態 ---------- */
@@ -1074,7 +1088,7 @@ function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");["scale","
  if(!Array.isArray(S.spick))S.spick=[0,1,2,3];
  /* v0.18：キーボードは最初「キーボード順（QWERTY）」。前の版で ABC順 のまま覚えていたものも一度だけ切りかえる */
  if(S.kbv!==2){S.kbl="qwerty";S.kbv=2;}
- if(GAS)S.lvset="a2";if(!Array.isArray(S.my))S.my=[];
+ if(!Array.isArray(S.my))S.my=[];
  if(!GAS){if(o.answers)S.answers=o.answers;if(o.tries)S.tries=o.tries;if(o.notes)S.notes=o.notes;}}catch(e){}}
 function store(){try{var a={};Object.keys(S.answers).forEach(function(k){var x=S.answers[k];a[k]={text:x.text,method:x.method,ok:x.ok};});
  var o={scale:S.scale,rate:S.rate,sel:S.sel,level:S.level,ui:S.ui,dsrc:S.dsrc,answers:a,tries:S.tries,prac:S.prac,lastChk:S.lastChk,ev:S.ev,theme:S.theme,kbl:S.kbl,lastTh:S.lastTh,lvset:S.lvset,nsent:S.nsent,srange:S.srange,spick:S.spick,rlog:S.rlog,gflog:S.gflog,extra:S.extra,my:S.my,kana:S.kana,kbv:S.kbv,trip:S.trip,barMin:S.barMin,wt:S.wt};
@@ -1349,6 +1363,7 @@ function built(st){return builtLv(st,sel(st).lv);}
 function sample(st){var s=sel(st),i=(st.dirs&&s.x!=null&&st.x&&st.x[s.x])?s.x:0;return fill(st.lv[0][0],st.x?st.x[i]:null);}
 function formOk(st,text){
  var t=norm(text).toLowerCase().replace(/[.!?,]/g," ").replace(/\s+/g," ");
+ if(isA1()&&st.x&&st.x.some(function(o){return (" "+t+" ").indexOf(" "+o[0].toLowerCase()+" ")>=0;}))return true;
  return st.lv.some(function(l){var parts=l[0].split(/\{[xyXY]\}/).map(function(p){return p.replace(/[.!?,]/g," ").replace(/\s+/g," ").trim().toLowerCase();});
   var key=parts.sort(function(a,b){return b.length-a.length;})[0];return key.length>2&&t.indexOf(key)>=0;});
 }
@@ -1357,7 +1372,45 @@ function tierNew(st,l){return !st.isNew&&PP.test(l[0])?'<span class="lab new">�
 function fname(st){return FUNCS[st.f]+(st.sub?"（"+st.sub+"）":"");}
 function label(st){return h(st.title)+'<span class="dim">（'+h(st.gram)+'）</span>';}
 function tag(st){return st.isNew?'<span class="lab new">'+L("new")+'</span>':'<span class="lab rev">'+L("rev")+'</span>';}
-function need(){return LEVELS[S.level==null?0:S.level][2];}
+function need(){return isA1()?1:LEVELS[S.level==null?0:S.level][2];}
+/* v0.38：取り組み方＝支えの量。0 やさしい（絵カード・短い説明・言い方1つを中心）／1 標準／2 実践（日本語訳は押すと出る・並べるなし） */
+function lvl(){return S.level==null?0:S.level;}
+function easy(){return lvl()===0||isA1();}
+function pro(){return lvl()===2&&!isA1();}
+function EZ(a,b){return easy()?b:a;}
+function mlist(a){return pro()?a.filter(function(k){return k!=="tile"&&k!=="keep";}):isA1()?a.filter(function(k){return k!=="abc"&&k!=="hand";}):a;}
+/* 絵（絵文字）。テーマの絵と、選ぶ言葉の絵。絵がない言葉は文字だけ */
+var THEME_EMO={t1:"🙋",t2:"🍜",t3:"📅",t4:"✈️",t5:"🏘️",t6:"🎵",t7:"🏫",t8:"🌟",t9:"🛍️",t10:"🤝",t11:"🤒",t12:"💬",t13:"🌏",b1:"🎨",b2:"🎓",b3:"🧳",b4:"🥗",b5:"📱",b6:"🌱",c1:"💼",c2:"📣",c3:"♿",c4:"⚡",c5:"🤖",c6:"🎎"};
+var EMO={"sleep a lot":"😴","go to the library":"📚","watch a new anime":"📺","clean my room":"🧹","meet my friends":"🧑‍🤝‍🧑","try a new recipe":"📝","play a game online":"🕹️","watch the same movie":"🎬","talk online":"💻","cook the same dish":"🍳",
+ "the park":"🌳","the castle":"🏯","the station area":"🚉","the shopping street":"🏪","the river":"🏞️","the summer festival":"🎆",
+ "vocaloid songs":"🎶","for a year":"1️⃣","for three years":"3️⃣","for a long time":"⏳","since last year":"📆","since i was a child":"🧒","since elementary school":"🎒","am tired":"😩","am sad":"😢",study:"✏️","am on the bus":"🚌","wake up":"⏰","want to relax":"🛋️",
+ "practicing typing":"⌨️","studying english":"🔤","reading books":"📚","learning programming":"👩‍💻","preparing for the school festival":"🎪","speak english more":"🗣️","read ten books":"📚","make more friends":"🤝","get a good score":"💯","type faster":"⌨️","try new things":"✨",
+ "work with computers":"💻","help people":"🤝","make games":"🎮","work with animals":"🐾","live by myself":"🏠","travel around the world":"🌍","draw illustrations":"🖌️","helping people":"🤝","using computers":"💻","making things":"🔧",traveling:"🧳",drawing:"🖍️",studying:"✏️",practicing:"🏋️","learning english":"🔤","reading many books":"📚","saving money":"🐷","looking for information":"🔎","keep trying":"🔁","study harder":"📖","ask my teachers":"🙋","try many things":"✨","never give up":"💪","practice more":"🏃",
+ lighter:"🪶",brighter:"💡","reach it":"🙌","see it well":"👀","open it":"📦","carry it":"🏋️","find the elevator":"🛗","read small letters":"🔍","wear my favorite clothes":"👗",
+ "the station":"🚉","the museum":"🏛️","the beach":"🏖️","the market":"🛒","the stadium":"🏟️","the old town":"🏘️",tacos:"🌮",pho:"🍲",paella:"🥘",bulgogi:"🥩","dim sum":"🥟","pad thai":"🍝","fish and chips":"🐟",gelato:"🍨",croissants:"🥐","see a soccer game":"⚽","visit a famous museum":"🏛️","walk around the old town":"🚶","take pictures of the sea":"🌊","see the night view":"🌃","go to a night market":"🏮","ride a double-decker bus":"🚌","watch a musical":"🎭","some chocolate":"🍫","some cookies":"🍪","a mug":"☕","a key chain":"🔑","some tea":"🍵","a postcard":"💌","a tote bag":"👜","some candy":"🍬","a magnet":"🧲",
+ music:"🎵",anime:"📺",games:"🎮",sports:"⚽",cooking:"🍳",animals:"🐶","draw pictures":"🖍️",sing:"🎤",cook:"🍳","play video games":"🎮","use a computer":"💻","remember names":"🧠","listen to music":"🎧","watch videos":"📱","read manga":"📖","play games":"🎮","talk with my friends":"🗣️","study english":"🔤","travel abroad":"✈️","make new friends":"🤝","go to a concert":"🎤","learn to cook":"🍳","speak english well":"🗣️","try a new game":"🎮",
+ ramen:"🍜","curry and rice":"🍛",sushi:"🍣",pizza:"🍕","fried chicken":"🍗","ice cream":"🍦","every week":"📅","once a month":"🗓️","on weekends":"🏖️","twice a week":"✌️","on my birthday":"🎂",delicious:"😋",sweet:"🍬",spicy:"🌶️","hot and tasty":"♨️","easy to eat":"🥄",cheap:"💴","in japan":"🗾","at my favorite shop":"🏪","with your family":"👨‍👩‍👧","on a cold day":"❄️","this weekend":"📅",
+ "watched movies":"🎬","played games":"🎮","went shopping":"🛍️","stayed home":"🏠","visited my grandparents":"👴","cooked dinner":"🍲",fun:"😄",exciting:"🤩",relaxing:"😌",interesting:"🤔",tiring:"😩",boring:"😐",
+ hokkaido:"❄️",okinawa:"🏝️",kyoto:"⛩️",tokyo:"🗼",hawaii:"🌺",australia:"🦘",korea:"🇰🇷",italy:"🇮🇹","eat local food":"🍽️","see beautiful nature":"🏞️","take a lot of pictures":"📷","go shopping":"🛍️","meet new people":"🤝","visit famous places":"🏛️","my family":"👨‍👩‍👧","my friends":"🧑‍🤝‍🧑","my mother":"👩","my father":"👨","my sister":"👧","my brother":"👦",
+ "a big park":"🌳","a famous castle":"🏯","a nice library":"📚","a shopping mall":"🏬","an old temple":"⛩️","a beautiful river":"🏞️",food:"🍱",festivals:"🎆",history:"📜",nature:"🌲","hot springs":"♨️",castle:"🏯",quiet:"🤫",safe:"🛡️",beautiful:"✨",friendly:"😊",convenient:"🏪",
+ "j-pop":"🎤","k-pop":"💃","anime songs":"📺","rock music":"🎸","game music":"🎮",happy:"😊",relaxed:"😌",excited:"🤩",strong:"💪",calm:"🍃",positive:"🌈",
+ english:"🔤",math:"➗",art:"🎨",science:"🔬","computer class":"💻",useful:"🛠️",easy:"👌",
+ "a t-shirt":"👕","a cap":"🧢","a bag":"👜","a present for my friend":"🎁","some postcards":"💌","a phone case":"📱",bigger:"⬆️",smaller:"⬇️",cheaper:"💴",
+ "open the door":"🚪","carry this bag":"👜","push the button":"🔘","read this":"📄","take a picture":"📷","speak more slowly":"🐢",tired:"😩",sleepy:"😪",sick:"🤒",cold:"🥶",hungry:"🍙",nervous:"😰","a headache":"🤕","a stomachache":"🤢","a fever":"🌡️","a cold":"🤧","a sore throat":"😷","a toothache":"🦷","take a rest":"🛌","drink some water":"🚰","go to the nurse's office":"🏥","sit down":"🪑","go to the restroom":"🚻","open the window":"🪟",
+ spring:"🌸",summer:"🌻",fall:"🍁",winter:"⛄","enjoy festivals":"🎆","eat delicious food":"😋","see beautiful flowers":"🌷","play in the snow":"⛄","have a long vacation":"🏖️","went to a festival":"🎆","ate a lot of ice cream":"🍦","saw cherry blossoms":"🌸","made a snowman":"⛄","went on a trip":"🧳","watched fireworks":"🎆"};
+function emo(w){return EMO[String(w||"").toLowerCase()]||"";}
+/* 場面の絵カード（v0.38）：場面の絵と、Kai がたずねる → あなたが答える の流れを一目で。やさしい・A1 はいつも、標準は押すと出る、実践は出さない */
+function sceneCard(st){
+ var Tm=T();if(!Tm||!st||pro())return "";
+ if(!easy()&&!S.scOpen)return '<div class="row"><button class="b sm" data-a="scopen">🖼 '+LJ("場面カード","Scene card")+'</button></div>';
+ var ch=(st.x||[]).map(function(o,i){var e=emo(o[0]);return '<button class="scw'+(sel(st).x===i?" on":"")+'" data-a="pick" data-v="'+i+'">'+(e?'<span class="sce" aria-hidden="true">'+e+'</span>':"")+'<span class="en">'+h(o[0])+'</span>'+(isA1()||easy()?'<span class="ja">'+fu(o[1])+'</span>':"")+'</button>';}).join("");
+ return '<div class="card scene" role="group" aria-label="場面カード"><div class="scpic" aria-hidden="true">'+(THEME_EMO[Tm.id]||"💬")+'</div><div class="scflow">'+
+  '<div class="scl"><span class="lab kai">Kai</span><span class="en">'+h(st.q[0])+'</span><span class="ja">'+fu(st.q[1])+'</span></div>'+
+  '<div class="scarrow" aria-hidden="true">↓</div>'+
+  '<div class="scl"><span class="lab you">'+L("you")+'</span><span class="en">'+slotHtml(st.lv[0][0])+'</span>'+(isA1()&&st.x?'<span class="dim">'+fu("1語でもいいよ")+'</span>':"")+'</div>'+
+  (ch&&!(isA1()&&S.stage===2)?'<div class="scws">'+ch+'</div>':"")+'</div>'+
+  (!easy()?'<button class="b sm scx" data-a="scopen" aria-label="場面カードを閉じる">✕</button>':"")+'</div>';
+}
 function tried(st){return Object.keys(S.tries[st.id]||{}).length;}
 function cleared(st){return tried(st)>=need();}
 function nextUntried(st,from){var t=S.tries[st.id]||{},b=from>2?0:from+1,o=[b%3,(b+1)%3,(b+2)%3,3];for(var k=0;k<4;k++){if(o[k]!==from&&t[o[k]]===undefined)return o[k];}return -1;}
@@ -1390,7 +1443,7 @@ var UIL={home:["Home","ホーム"],route:["Route","{道|みち}"],themes:["Theme
 function L(k){var e=UIL[k];if(!e)return k;if(S.ui==="en")return e[0];return e[1].replace(/\{([^|}]+)\|([^}]+)\}/g,S.ui==="ruby"?"<ruby>$1<rt>$2</rt></ruby>":"$1");}
 /* ---------- 画面の部品 ---------- */
 /* v0.33：上の設定（文字・速さ・色・表示・カナ）と手順の帯を畳める。スマホの横向きなど、画面の高さが低いときは最初から畳む */
-function barMin(){return S.barMin==null?(window.innerHeight||800)<560:!!S.barMin;}
+function barMin(){return S.barMin==null?((window.innerHeight||800)<560||(S.level===0&&S.view==="step")):!!S.barMin;}
 function bar(title,sub){
  var sc=[L("sS"),L("sM"),L("sL")].map(function(t,i){return '<button class="b sm'+(S.scale===i?" on":"")+'" data-a="scale" data-v="'+i+'">'+t+'</button>';}).join("");
  var wb=[L("w0"),L("w1")].map(function(t,i){return '<button class="b sm'+((S.wt||0)===i?" on":"")+'" data-a="wt" data-v="'+i+'">'+t+'</button>';}).join("");
@@ -1421,8 +1474,8 @@ function leftPane(st){
  var m=modelLines(st);
  return '<div class="pane"><div class="card">'+tag(st)+'<b>'+label(st)+'</b><div class="dim">'+fname(st)+'</div></div>'+
   '<div class="card"><div class="row"><span class="lab go">'+L("pat")+'</span>'+L("ways3")+'<span class="dim" style="font-size:.8rem">（押すと聞けます。<span class="slot">～</span> の所は少し間をあけます）</span></div>'+
-  st.lv.map(function(l,i){return tierLine(st,l,i);}).join("")+
-  '<button class="b" data-a="tiers">▶ '+L("playall3")+'</button></div>'+
+  (easy()&&!S.moreT?tierLine(st,st.lv[0],0)+(isA1()?"":'<button class="b sm" data-a="moret">'+fu("ほかの言い方（2つ）を見る")+' ▾</button>'):st.lv.map(function(l,i){return tierLine(st,l,i);}).join("")+(easy()&&!isA1()?'<button class="b sm" data-a="moret">'+fu("ほかの言い方を閉じる")+' ▴</button>':"")+
+  '<button class="b" data-a="tiers">▶ '+L("playall3")+'</button>')+(pro()?'<button class="b sm'+(S.jaOn?" on":"")+'" data-a="jaon" aria-pressed="'+(S.jaOn?"true":"false")+'">'+fu("日本語訳")+(S.jaOn?"を隠す":"を見る")+'</button>':"")+'</div>'+
   '<div class="row"><span class="dim">'+L("model")+'（押すと聞けます）</span><button class="b sm" data-a="all" data-v="model">▶ '+L("playall")+'</button></div>'+m.map(function(x){return sayBtn(x[0],x[1],x[2]);}).join("")+
   ('<button class="b" data-a="words" data-t="'+h(m.map(function(x){return x[1];}).join(" ")+" "+st.lv.map(function(l){return blank(l[0]);}).join(" "))+'">'+L("lookup")+'</button>')+'</div>';
 }
@@ -1492,15 +1545,17 @@ function noteBtn(){return '<button class="b" data-a="note">★ '+L("note")+'</bu
 
 
 /* ---------- v0.18：レベル（中学校の復習／B1まで）・自分のテーマ・文の数・カナ読み ---------- */
-/* 学校版（private）は中学校の復習（A1〜A2）だけ。公開版はレベルを選べる。B2〜C2 は準備中。 */
-var LVSETS=[["a2","中学校の復習","A1〜A2",true],["b1","B1まで","高校の基本",true],["b2","B2まで","高校の発展",true],["c1","C1まで","準備中",false],["c2","C2まで","準備中",false]];
+/* v0.38 から学校版（private）でもレベルを選べる。C1・C2 は準備中。 */
+var LVSETS=[["a1","はじめの一歩","A1（1語・決まった形）",true],["a2","中学校の復習","A1〜A2",true],["b1","B1まで","高校の基本",true],["b2","B2まで","高校の発展",true],["c1","C1まで","準備中",false],["c2","C2まで","準備中",false]];
 var DISCLAIMER="このアプリのレベル（A1〜C2）は、CEFR-J などの言葉の一覧を目安にした練習用の段階です。英検・CEFR などの試験対策や、レベルの認定にはなりません。";
-function lvRank(){return GAS?0:({a2:0,b1:1,b2:2})[S.lvset]||0;}
+function lvRank(){return ({a1:0,a2:0,b1:1,b2:2})[S.lvset]||0;}
+/* v0.38：A1（はじめの一歩）。テーマは中学校の復習と同じ。答えは言い方1（決まった形）か1語。絵で選ぶ。日本語で言ってもよい */
+function isA1(){return S.lvset==="a1";}
 function isB1(){return lvRank()>=1;} /* B1 以上 */
 function isB2(){return lvRank()>=2;}
 function lvKey(){return ["a2","b1","b2"][lvRank()];}
 function cefrRows(){return isB2()?CEFR.concat(CEFR_B1,CEFR_B2):isB1()?CEFR.concat(CEFR_B1):CEFR;}
-function lvName(){return ["中学校の復習","B1まで","B2まで"][lvRank()];}
+function lvName(){return isA1()?"はじめの一歩（A1）":["中学校の復習","B1まで","B2まで"][lvRank()];}
 function setThemes(){
  var nt=isB2()?THEMES_B2.concat(myThemes()):isB1()?THEMES_B1.concat(myThemes()):THEMES_A2;
  if(nt!==THEMES){THEMES=nt;}
@@ -1508,7 +1563,6 @@ function setThemes(){
  if(S.th>=THEMES.length)S.th=0;
 }
 function lvsetCard(){
- if(GAS)return "";
  return '<div class="card"><b>レベル</b>　<span class="dim">いつでも変えられます</span><div class="row" style="margin-top:.4rem">'+
   LVSETS.map(function(l){var on=S.lvset===l[0];return '<button class="b lvb'+(on?" on":"")+'" data-a="lvset" data-v="'+l[0]+'"'+(l[3]?"":" disabled")+'><b>'+h(l[1])+'</b><br><span class="dim" style="font-size:.8rem">'+h(l[2])+'</span></button>';}).join("")+
   '</div><div class="dim" style="font-size:.8rem;margin-top:.3rem">'+h(DISCLAIMER)+'</div></div>';
@@ -3485,7 +3539,7 @@ function vThemes(){
   return '<button class="hb'+(i===n?" go":"")+'" data-a="theme" data-v="'+i+'"><b>'+(Tm.my?"★ ":(i+1)+"　")+h(Tm.ja)+'</b><span class="en dim">'+h(Tm.my?(Tm.en||"自分のテーマ"):Tm.en)+'</span><br>'+
    (Tm.my?'<span class="lab new">自分のテーマ</span>':"")+(i===n?'<span class="lab go">'+L("nexthere")+'</span>':"")+'<span class="lab '+(d===5?"you":"rev")+'">'+(d===5?"✓ "+L("done5"):d+" / 5")+'</span></button>';}).join("");
  if(isB1())list+='<button class="hb" data-a="mynew"><b>＋ 自分のテーマを作る</b>好きなことを、自分の単語帳で話す（この端末に保存）</button>';
- return bar(L("h_theme"),GAS?"":lvName())+'<div class="main"><div class="route" style="max-width:56rem">'+lvsetCard()+levelCard()+'</div><div class="home" style="margin-top:.7rem">'+list+'</div></div>';
+ return bar(L("h_theme"),lvName())+'<div class="main"><div class="route" style="max-width:56rem">'+lvsetCard()+levelCard()+'</div><div class="home" style="margin-top:.7rem">'+list+'</div></div>';
 }
 function vRoute(){
  var Tm=T(),n=nextIn(Tm);
@@ -3527,22 +3581,25 @@ function vStep(){
  else if(S.stage===1)r=vMake(st);
  else if(S.stage===2)r=vConv(st);
  else r=S.saved?vSaved(st):vAnswer(st);
- return bar((S.step+1)+" "+st.title,Tm.ja)+progStrip(Tm)+'<div class="split">'+leftPane(st)+'<div class="pane">'+stageBar()+(Tm.trip&&S.step===0?tripCard(st):"")+r+'</div></div>';
+ return bar((S.step+1)+" "+st.title,Tm.ja)+progStrip(Tm)+'<div class="split">'+leftPane(st)+'<div class="pane">'+stageBar()+(Tm.trip&&S.step===0?tripCard(st):"")+sceneCard(st)+r+'</div></div>';
 }
 function vListen(){
- return '<div class="big">お手本を聞こう</div><div>左の「3つの言い方」と「お手本の会話」を、1つずつ押して聞けます。</div>'+
+ return '<div class="big">'+fu("お手本を聞こう")+'</div><div>'+fu(EZ("左の「3つの言い方」と「お手本の会話」を、1つずつ押して聞けます。","押すと、聞けるよ。"))+'</div>'+
   '<div class="row"><button class="b" data-a="tiers">▶ '+L("playways")+'</button><button class="b" data-a="all" data-v="model">▶ '+L("playconv")+'</button></div><div class="sp"></div>'+
   '<div class="row"><div class="sp"></div><button class="b go next" data-a="stage" data-v="1">'+L("next")+'</button></div>';
 }
 function vMake(st){
  var s=sel(st),sent=built(st);
- return '<div><div class="dim">'+L("chooseway")+'</div><div class="tiles">'+st.lv.map(function(l,i){
-   return '<button class="tile'+(s.lv===i?" on":"")+'" data-a="lv" data-v="'+i+'"><span class="en">'+slotHtml(l[0])+'</span><span class="ja"><b>'+L("t"+i)+'</b>'+(L("ts"+i)?'（'+L("ts"+i)+'）':'　')+h(l[1])+'</span>'+tierNew(st,l)+'</button>';}).join("")+'</div></div>'+
-  (st.x?'<div><div class="dim">'+L("choosewords")+'</div><div class="tiles">'+st.x.map(function(o,i){
+ var lvs=easy()&&!S.moreT?[st.lv[0]]:st.lv;
+ return (isA1()?"":'<div><div class="dim">'+(easy()?fu("言い方"):L("chooseway"))+'</div><div class="tiles">'+lvs.map(function(l,i){
+   return '<button class="tile'+(s.lv===i?" on":"")+'" data-a="lv" data-v="'+i+'"><span class="en">'+slotHtml(l[0])+'</span><span class="ja"><b>'+L("t"+i)+'</b>'+(L("ts"+i)?'（'+L("ts"+i)+'）':'　')+h(l[1])+'</span>'+tierNew(st,l)+'</button>';}).join("")+'</div></div>')+
+  (st.x&&!easy()?'<div><div class="dim">'+L("choosewords")+'</div><div class="tiles">'+st.x.map(function(o,i){
    return '<button class="tile'+(s.x===i?" on":"")+'" data-a="pick" data-v="'+i+'"><span class="en">'+h(o[0])+'</span><span class="ja">'+h(o[1])+'</span></button>';}).join("")+'</div></div>':"")+
+  (st.x&&easy()?'<div class="dim">'+fu(s.x==null?"上の絵カードから、言葉を1つ選ぼう。":"ほかの言葉にするときは、上の絵カードを押そう。")+'</div>':"")+
   (st.x&&s.x!=null&&st.x[s.x]&&st.x[s.x][3]?'<div class="hl">'+h(st.x[s.x][3])+'</div>':"")+
-  '<div class="dim">'+L("yoursent")+'（押すと聞けます）</div>'+(sent?'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(sent)+'">'+h(sent)+'</button>':'<div class="sent dim">上から選ぶと、ここに文ができます。</div>')+
-  (sent?'<div class="card">'+methodRow(["tile","abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem">'+chkBtn()+'<span class="dim" style="font-size:.85rem">書いた文・言った文を、4つの見方で点検します</span></div>'+chkCard(S.inp.chk):'<div class="dim" style="font-size:.85rem">見ながら打つ・声で言う・手で書くと、文が身につきます。</div>')+
+  '<div class="dim">'+L("yoursent")+'（押すと聞けます）</div>'+(sent?'<button class="sent en big" data-a="say" data-w="Y" data-t="'+h(sent)+'">'+h(sent)+'</button>':'<div class="sent dim">'+fu("上から選ぶと、ここに文ができます。")+'</div>')+
+  (isA1()&&st.x&&s.x!=null?'<div class="row"><span class="dim">'+fu("1語で言ってもいいよ")+'</span><button class="b sm en" data-a="say" data-w="Y" data-t="'+h(cap(st.x[s.x][0])+"!")+'">'+(emo(st.x[s.x][0])?emo(st.x[s.x][0])+" ":"")+h(cap(st.x[s.x][0])+"!")+'</button></div>':"")+
+  (sent?'<div class="card">'+methodRow(mlist(["tile","abc","voice","hand"]),true)+(S.inp.method?inputBody()+'<div class="row" style="margin-top:.4rem">'+chkBtn()+'<span class="dim" style="font-size:.85rem">書いた文・言った文を、4つの見方で点検します</span></div>'+chkCard(S.inp.chk):'<div class="dim" style="font-size:.85rem">見ながら打つ・声で言う・手で書くと、文が身につきます。</div>')+
    '<div class="row" style="margin-top:.4rem">'+noteBtn()+'<span class="dim" style="font-size:.85rem">気に入った文を自分のノートに残せます</span></div></div>':"")+
   gramLinks(st)+themeTl(st)+'<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="0">'+L("back")+'</button><div class="sp"></div><button class="b go'+(sent?" next":"")+'" data-a="stage" data-v="2"'+(sent?"":" disabled")+'>'+L("next")+'</button></div>';
 }
@@ -3556,11 +3613,12 @@ function vConv(st){
  var turn="";
  if(!c)turn='<button class="b go" data-a="conv">▶ '+L("start")+'</button>';
  else if(c.i>=lines.length)turn='<div class="praise en">'+h(c.praise)+'</div><div>最後までできました。役を入れ替えて、もう一度やってみよう。</div>';
- else if(lines[c.i][0]==="Y")turn='<div class="card"><div class="row"><span class="lab you">'+L("yourturn")+'</span>声に出して言おう。<button class="b go" data-a="said">'+L("said")+'</button></div>'+
-   methodRow(["tile","abc","voice","hand"],true)+(S.inp.method?inputBody()+'<div class="row"><button class="b go" data-a="said" data-v="use">'+L("use")+'</button>'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+
+ else if(lines[c.i][0]==="Y")turn='<div class="card"><div class="row"><span class="lab you">'+L("yourturn")+'</span>'+fu(EZ("声に出して言おう。","言ってみよう。"))+'<button class="b go" data-a="said">'+L("said")+'</button></div>'+
+   (isA1()&&!S.swap&&st.x?'<div class="dim">'+fu("絵を押すと、英語で言ってくれるよ。日本語で言ってもいいよ。")+'</div><div class="scws">'+st.x.map(function(o,i){var e=emo(o[0]);return '<button class="scw" data-a="a1say" data-v="'+i+'">'+(e?'<span class="sce" aria-hidden="true">'+e+'</span>':"")+'<span class="en">'+h(o[0])+'</span><span class="ja">'+fu(o[1])+'</span></button>';}).join("")+'</div>':"")+
+   methodRow(mlist(["tile","abc","voice","hand"]),true)+(S.inp.method?inputBody()+'<div class="row"><button class="b go" data-a="said" data-v="use">'+L("use")+'</button>'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+
    '<div class="row" style="margin-top:.4rem">'+noteBtn()+'</div></div>';
  else turn='<div class="dim">Kai が話しています…</div>';
- return '<div class="row"><button class="b'+(!S.swap?" on":"")+'" data-a="swap" data-v="0">'+L("role_a")+'</button><button class="b'+(S.swap?" on":"")+'" data-a="swap" data-v="1">'+L("role_q")+'</button></div>'+body+turn+
+ return '<div class="row"><button class="b'+(!S.swap?" on":"")+'" data-a="swap" data-v="0">'+L("role_a")+'</button><button class="b'+(S.swap?" on":"")+'" data-a="swap" data-v="1">'+L("role_q")+'</button></div>'+body+(S.a1re?'<div class="hl">'+h(S.a1re)+'</div>':"")+turn+
   '<div class="sp"></div><div class="row"><button class="b" data-a="stage" data-v="1">'+L("back")+'</button><div class="sp"></div><button class="b go'+(c&&c.i>=lines.length?" next":"")+'" data-a="stage" data-v="3">'+L("next")+'</button></div>';
 }
 function progressLine(st){
@@ -3570,12 +3628,12 @@ function progressLine(st){
 function tierPick(st){
  var t=S.tries[st.id]||{};
  var nox=st.x&&sel(st).x==null;
- return (nox?'<div class="card pick">まだ言葉を選んでいません。<button class="b go" data-a="stage" data-v="1">'+L("goexpr")+'</button></div>':"")+'<div class="tiles">'+TIER4.map(function(x,i){var txt=i<3?(builtLv(st,i)||blank(st.lv[i][0])):"自分で考えた文";
+ return (nox?'<div class="card pick">まだ言葉を選んでいません。<button class="b go" data-a="stage" data-v="1">'+L("goexpr")+'</button></div>':"")+'<div class="tiles">'+TIER4.map(function(x,i){if((isA1()&&i>0)||(easy()&&!S.moreT&&i>0&&i<3))return "";var txt=i<3?(builtLv(st,i)||blank(st.lv[i][0])):"自分で考えた文";
   return '<button class="tile'+(S.lvSel===i?" on":"")+'" data-a="lvsel" data-v="'+i+'"><span class="ja"><b>'+L("t"+i)+'</b>'+(L("ts"+i)?'（'+L("ts"+i)+'）':'')+(t[i]!==undefined?' <span class="lab you">✓ '+L("did")+'</span>':"")+'</span><span class="en">'+h(txt)+'</span></button>';}).join("")+'</div>';
 }
 function vAnswer(st){
  return progressLine(st)+'<div class="dim">練習する言い方を選ぶ（いくつでも試せます）</div>'+tierPick(st)+
-  methodRow(S.lvSel===3?["abc","voice","hand","photo"]:["keep","tile","abc","voice","hand","photo"],false)+inputBody()+
+  methodRow(mlist(S.lvSel===3?["abc","voice","hand","photo"]:["keep","tile","abc","voice","hand","photo"]),false)+inputBody()+
   (S.inp.method!=="keep"?'<div class="row" style="margin-top:.4rem">'+chkBtn()+'</div>'+chkCard(S.inp.chk):"")+'<div class="sp"></div>'+
   '<div class="row"><button class="b" data-a="stage" data-v="2">'+L("back")+'</button>'+noteBtn()+'<div class="sp"></div><button class="b go next" data-a="save">'+L("save")+'</button></div>';
 }
@@ -3670,7 +3728,7 @@ function vRegister(){
   '<div class="row" style="margin-top:.8rem"><div class="sp"></div><button class="b go" data-a="reg"'+(ok?"":" disabled")+'>'+L("ok")+'</button></div></div></div></div>';
 }
 function render(){
- applyTheme();var kb0=document.documentElement.classList.contains("kbd");document.documentElement.className="s"+S.scale+" ui"+S.ui+(S.wt?" w1":"")+(kb0?" kbd":"");
+ applyTheme();var kb0=document.documentElement.classList.contains("kbd");document.documentElement.className="s"+S.scale+" ui"+S.ui+(S.wt?" w1":"")+" lv"+lvl()+(isA1()?" a1":"")+(S.jaOn?" jaon":"")+(kb0?" kbd":"");
  var v;
  if(!S.ready)v=bar("Sunlit Path","")+'<div class="main dim">読み込み中…</div>';
  else if(GAS&&!S.nick)v=vRegister();
@@ -3942,6 +4000,11 @@ function convNext(){
  if(c.i>=lines.length){if(!c.logged){c.logged=true;logEv("conv",null);}return;}
  if(lines[c.i][0]==="K"){var tok=c;speak(lines[c.i][1],function(){if(S.conv!==tok)return;c.i++;setTimeout(convNext,300);},"K");}
 }
+/* A1：日本語で言った・書いたときは、選ぶ言葉の日本語と合わせて、英語の文に言い直す（Kai が言い直して返す） */
+function a1Recast(st,t){if(!/[ぁ-んァ-ヶ一-龥]/.test(t)||!st.x)return t;
+ var k=-1;st.x.forEach(function(o,i){if(k<0&&o[1]&&(t.indexOf(o[1])>=0||o[1].indexOf(t.replace(/[。、！!？?\s]/g,""))>=0))k=i;});
+ if(k<0){S.a1re="Kai：英語で言うときは、上の絵を押してみよう。";return "";}
+ S.sel[st.id]={lv:0,x:k};var en=builtLv(st,0);S.a1re="Kai：「"+t+"」は英語で "+en+" だね。";return en;}
 function inpText(){var a=S.inp,ta=$("ta");if(ta&&a)a.text=ta.value;return a?norm(a.text):"";}
 function doSave(){
  var st=cur(),a=S.inp,text=inpText(),img="";
@@ -3993,7 +4056,7 @@ var ACT={
  uimode:function(){S.ui={ja:"ruby",ruby:"en",en:"ja"}[S.ui]||"ja";store();},
  scale:function(d){S.scale=+d.v;store();},
  wt:function(d){S.wt=+d.v;store();},
- lvset:function(d){if(GAS)return;var ok=LVSETS.some(function(l){return l[0]===d.v&&l[3];});if(!ok)return;S.lvset=d.v;S.th=0;setThemes();store();},
+ lvset:function(d){var ok=LVSETS.some(function(l){return l[0]===d.v&&l[3];});if(!ok)return;S.lvset=d.v;S.th=0;setThemes();store();},
  kana:function(){S.kana=!S.kana;store();},
  barmin:function(){S.barMin=!barMin();store();},
  srange:function(d){S.srange=Math.max(1,Math.min(10,+d.v||4));S.spick=sPick();if(S.xk!=null&&sPick().indexOf(S.xk+4)<0){S.xk=null;S.inp=null;}store();},
@@ -4020,10 +4083,14 @@ var ACT={
  stage:function(d){setStage(+d.v);},
  lv:function(d){var st=cur(),s=sel(st);S.sel[st.id]={lv:+d.v,x:s.x};store();speak(built(st)||blank(st.lv[+d.v][0]),null,"Y");},
  pick:function(d){var st=cur(),s=sel(st);S.sel[st.id]={lv:s.lv,x:+d.v};store();speak(built(st),null,"Y");},
+ a1say:function(d){var st=cur(),c=S.conv;if(!c)return false;S.sel[st.id]={lv:0,x:+d.v};store();var t=builtLv(st,0);c.mine[c.i]=t;S.a1re="";speak(t,null,"Y");c.i++;S.inp=freshInp("conv");resetHW();setTimeout(convNext,1400);render();return false;},
+ scopen:function(){S.scOpen=!S.scOpen;},
+ moret:function(){S.moreT=!S.moreT;},
+ jaon:function(){S.jaOn=!S.jaOn;},
  swap:function(d){S.swap=d.v==="1";S.conv=null;S.inp=freshInp("conv");resetHW();},
- conv:function(){S.conv={i:0,mine:{},img:{},praise:PRAISE[Math.floor(Math.random()*PRAISE.length)]};S.inp=freshInp("conv");convNext();return false;},
- said:function(d){var c=S.conv;if(!c)return false;
-  if(d.v==="use"){var t=inpText();if(t&&S.inp.method==="voice")t=autoEnd(t);var im=S.inp.method==="hand"&&!t?hwImage():"";if(!t&&!im){toast("まだ入れていません");return false;}c.mine[c.i]=t||"（手書き）";if(im)c.img[c.i]=im;if(t)speak(t,null,"Y");}
+ conv:function(){S.a1re="";S.conv={i:0,mine:{},img:{},praise:PRAISE[Math.floor(Math.random()*PRAISE.length)]};S.inp=freshInp("conv");convNext();return false;},
+ said:function(d){var c=S.conv;if(!c)return false;S.a1re="";
+  if(d.v==="use"){var t=inpText();if(t&&isA1())t=a1Recast(cur(),t);if(t&&S.inp.method==="voice")t=autoEnd(t);var im=S.inp.method==="hand"&&!t?hwImage():"";if(!t&&!im){toast("まだ入れていません");return false;}c.mine[c.i]=t||"（手書き）";if(im)c.img[c.i]=im;if(t)speak(t,null,"Y");}
   c.i++;S.inp=freshInp("conv");resetHW();
   setTimeout(convNext,d.v==="use"?1200:0);if(d.v==="use")render();return false;},
  imethod:function(d){var a=S.inp;a.chk=null;
