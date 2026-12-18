@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.38.1 public
+- Version: v0.39 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -14,6 +14,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.32: The grammar focus and "Build it" now follow the display switch (kanji / furigana / English labels). Word tiles are also an answer method when you write sentences in a theme (Express, Talk and My sentence stages).
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
+- v0.39: In the dictionary, every question example (298 in A1–A2) now shows how to answer it, with the full form of short forms (I'm → I am).
 - v0.38.1: Fixed: in "First steps" and "Easy", the app sometimes read aloud a hidden way of saying (I'm into music.) while showing "I like music." Now it always reads the sentence on the screen.
 - v0.38: New level "First steps (A1)": answer with one word or one set phrase, choose from pictures, and a Japanese answer is turned into English. The "way of working" now changes the amount of support: Easy shows a scene card (picture + who asks what) and short instructions; Standard opens the card with a button; Practice hides Japanese translations until tapped. Levels can be chosen in the school version too.
 - v0.37: In the grammar focus, the list of grammar topics folds away after you choose one. Open it again with the "Grammar list" button in the top bar.
