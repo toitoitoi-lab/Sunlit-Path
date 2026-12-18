@@ -235,7 +235,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.40.1";
+var VERSION="v0.40.2";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -2024,7 +2024,8 @@ function tlView(items,ctx,extra,single){
 var TL_ITEMS=null;/* いま画面に出ている items（ボタンの動きで使う） */
 var TACT={
  tlopen:function(){S.tlOpen=!S.tlOpen;},
- tlmode:function(d){var t=S.tl;t.m=d.v;t.ans=[];t.res=null;t.hint=false;if(d.v==="listen"&&TL_ITEMS)speak(TL_ITEMS[t.i][0],null,"Y");},
+ /* v0.40.2：「聞いて並べる」をもう一度押して聞き直しても、並べた単語は消さない（同じ文の間は残す） */
+ tlmode:function(d){var t=S.tl;if(t.m!==d.v)t.hint=false;t.m=d.v;if(d.v==="listen"&&TL_ITEMS)speak(TL_ITEMS[t.i][0],null,"Y");},
  tladd:function(d){var t=S.tl;if(t.res!==null)return false;var k=+d.v;if(t.ans.indexOf(k)<0)t.ans.push(k);},
  tlrm:function(d){var t=S.tl;if(t.res===true)return false;t.ans.splice(+d.v,1);t.res=null;},
  tlclr:function(){var t=S.tl;t.ans=[];t.res=null;},
