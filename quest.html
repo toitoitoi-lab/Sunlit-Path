@@ -82,6 +82,9 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 .hw{display:flex;flex-direction:column;gap:.4rem}
 .hwc{height:36vh;min-height:11rem;display:grid;place-items:center;background:#0a1020;border-radius:.6rem;overflow:hidden}
 .hw.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:var(--bg);padding:.5rem}.hw.full .hwc{flex:1;height:auto}
+.keyq{position:sticky;top:0;z-index:5;background:var(--key);margin:-.3rem -.3rem .2rem;padding:.3rem;border-radius:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
+.keyq .kqt{flex:1 1 12rem;min-width:0}.keyq .kqe{flex:1 1 100%;font-size:1.15rem}
+.keyq.inhw{position:static;margin:0;padding:.25rem .5rem;border:2px solid var(--acc)}.keyq.inhw .b{font-size:14px;padding:4px 9px;min-height:36px;white-space:nowrap}
 .hwc canvas{background:#fff;border-radius:.4rem;touch-action:none;display:block}
 .photo{max-width:100%;max-height:12rem;border-radius:.6rem;border:2px solid var(--line);display:block;margin:.4rem 0}
 .toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#221a00;font-weight:700;border-radius:999px;padding:.5rem 1.1rem;z-index:9;max-width:92vw;text-align:center}
@@ -101,7 +104,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 <script>
 /* Sunlit Quest v0.2 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.2.3";
+var VERSION="v0.2.4";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -464,7 +467,11 @@ function kb(){var cp=T.caps,qw=S.set.kbl==="qwerty";
  ["'",".",",","?","!"].forEach(function(c){ks.push('<button data-a="key" data-v="'+c+'">'+c+'</button>');});
  ks.push(capsB(2)+'<button class="w2" data-a="key" data-v=" ">'+J("スペース")+'</button><button class="w2" data-a="bs">← '+J("1{字|じ}{消|け}す")+'</button><button class="w3" data-a="clr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>');
  return sw+'<div class="kb">'+ks.join("")+'</div>';}
-function hwBox(){return '<div class="hw'+(T.full?" full":"")+'"><div class="row"><button class="b go" data-a="hwfull">'+(T.full?"⤡ "+J("{戻|もど}す"):"⤢ "+J("{広|ひろ}げる"))+'</button><button class="b'+(T.thick?" on":"")+'" data-a="hwthick" aria-pressed="'+!!T.thick+'">'+J("{太|ふと}いペン")+'</button><button class="b" data-a="hwundo">'+J("1つ{戻|もど}す")+'</button><button class="b" data-a="hwclr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>'+
+/* v0.2.4：「英語で言おう」の問い（入力する言葉）。どの入れ方でも、広げた手書きでも、いつも見える */
+function keyQ(k,full){return '<div class="keyq'+(full?" inhw":"")+'"><div class="kqt"><span class="lab">'+J("{英語|えいご}で{言|い}おう")+'</span> <span>'+J(fill(k.ja))+'</span></div>'+
+  (full?'<button class="b" data-a="model" aria-label="お手本を聞く">🔊 '+J("お{手本|てほん}")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button>':"")+
+  (T.peek?'<div class="en kqe">'+EN(k.en)+'</div>':"")+'</div>';}
+function hwBox(k){return '<div class="hw'+(T.full?" full":"")+'">'+(T.full&&k?keyQ(k,true):"")+'<div class="row"><button class="b go" data-a="hwfull">'+(T.full?"⤡ "+J("{戻|もど}す"):"⤢ "+J("{広|ひろ}げる"))+'</button><button class="b'+(T.thick?" on":"")+'" data-a="hwthick" aria-pressed="'+!!T.thick+'">'+J("{太|ふと}いペン")+'</button><button class="b" data-a="hwundo">'+J("1つ{戻|もど}す")+'</button><button class="b" data-a="hwclr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>'+
   (canOcr()?'<button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button>':(T.full?'<button class="b go" data-a="hwfull">'+J("{書|か}けた")+'</button>':""))+
   '</div><div class="hwc" id="hwc"><canvas id="hc" aria-label="手書きのスペース"></canvas></div></div>';}
 function readBox(){return '<div class="dim sm">'+(canOcr()?J("{読|よ}み{取|と}った{文|ぶん}です。ちがう{所|ところ}は、{下|した}のキーボードで{直|なお}せます。"):J("{書|か}いた{文|ぶん}を、{下|した}のキーボードで{入|い}れます（この{画面|がめん}には{読|よ}み{取|と}りがありません）。"))+'</div>'+typedBox()+okRow()+kb();}
@@ -476,14 +483,14 @@ function keyHtml(sc){var k=sc.key,how=S.how;
   '<div class="row">'+(SR?'<button class="b" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button>':"")+'<button class="b" data-a="playmine">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="typeok">OK</button></div>';
  if(how==="type")body='<div class="row" style="flex-wrap:nowrap"><input type="text" id="ti" value="'+h(T.txt||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="English" aria-label="英語を入力"><button class="b go" data-a="typeok">OK</button></div>';
  if(how==="abc")body=typedBox()+okRow()+kb();
- if(how==="hand")body=hwBox()+((T.read||!canOcr())?readBox():"");
+ if(how==="hand")body=hwBox(k)+((T.read||!canOcr())?readBox():"");
  if(how==="photo")body='<div class="sm">'+J("{紙|かみ}に{書|か}いて、{写真|しゃしん}を{撮|と}ります。")+'</div><label class="b go" style="display:inline-flex;align-items:center">📷 '+J("{写真|しゃしん}を{撮|と}る・{選|えら}ぶ")+'<input id="ph" type="file" accept="image/*" capture="environment" style="display:none"></label>'+
   (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<div class="row"><button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button></div>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
  if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
   '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
- return '<div class="keybox'+(T.full?"":" pop")+'"><span class="lab">'+J("{英語|えいご}で{言|い}おう")+'</span> <span>'+J(fill(k.ja))+'</span>'+gramRow(k)+
+ return '<div class="keybox'+(T.full?"":" pop")+'">'+keyQ(k,false)+gramRow(k)+
   '<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>'+
-  (T.peek?'<div class="en" style="margin-bottom:.4rem">'+EN(k.en)+'</div>':"")+tabs+'<div style="margin-top:.5rem">'+body+'</div>'+
+  tabs+'<div style="margin-top:.5rem">'+body+'</div>'+
   (T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"")+'</div>';}
 /* 手書き（Sunlit Path と同じ：横の線の入った白い紙。線の太さ・1つ戻す・広げる） */
 var LW=1400,LH=700;
