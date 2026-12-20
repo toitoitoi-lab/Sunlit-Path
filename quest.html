@@ -87,6 +87,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 .keyq .kqt{flex:1 1 12rem;min-width:0}.keyq .kqa{flex:1 1 100%;min-width:0;line-height:1.35;border-bottom:1px dashed var(--line);padding-bottom:.2rem}.kqa .kqs{font-size:14px;padding:2px 8px;min-height:32px;min-width:36px;margin-right:.3rem;vertical-align:middle}.kqa .who{font-size:.85rem;margin-right:.2rem}.kqa .kqen{font-size:1.05rem}.kqa .kqj,.kqa .kqn{font-size:.85rem;color:var(--dim)}.kqa .kqj{display:inline-block}.keyq .kqe{flex:1 1 100%;font-size:1.15rem}
 @media (max-height:480px){.keyq{gap:.15rem .6rem;padding:.2rem .3rem}.keyq .kqa{flex:1 1 44%;border-bottom:0;padding-bottom:0}.keyq .kqt{flex:1 1 30%}.keyq .kqe{flex:0 1 auto;font-size:1.05rem}.keyq.inhw .b{min-height:32px}}
 .keyq.inhw{position:static;margin:0;padding:.25rem .5rem;border:2px solid var(--acc)}.keyq.inhw .b{font-size:14px;padding:4px 9px;min-height:36px;white-space:nowrap}
+.hwstep{font-size:.85rem;color:var(--dim)}.hwgo{font-size:1.05rem}.hw:not(.full) .hwgo{width:100%;min-height:3rem}@media (max-width:480px){.hw>.row{flex-wrap:nowrap;gap:.25rem}.hw>.row .b{font-size:13px;padding:4px 6px;min-height:38px;white-space:nowrap;flex:1 1 auto}.hw.full>.row{flex-wrap:wrap}.hw.full>.row .b{flex:0 1 auto}}
 .hwc canvas{background:#fff;border-radius:.4rem;touch-action:none;display:block}
 .photo{max-width:100%;max-height:12rem;border-radius:.6rem;border:2px solid var(--line);display:block;margin:.4rem 0}
 .toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#221a00;font-weight:700;border-radius:999px;padding:.5rem 1.1rem;z-index:9;max-width:92vw;text-align:center}
@@ -106,7 +107,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 <script>
 /* Sunlit Quest v0.2 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.2.5";
+var VERSION="v0.2.6";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -478,9 +479,12 @@ function askHtml(){var l=askLine();if(!l)return "";
 function keyQ(k,full){return '<div class="keyq'+(full?" inhw":"")+'">'+askHtml()+'<div class="kqt"><span class="lab">'+J("{英語|えいご}で{言|い}おう")+'</span> <span>'+J(fill(k.ja))+'</span></div>'+
   (full?'<button class="b" data-a="model" aria-label="お手本を聞く">🔊 '+J("お{手本|てほん}")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button>':"")+
   (T.peek?'<div class="en kqe">'+EN(k.en)+'</div>':"")+'</div>';}
-function hwBox(k){return '<div class="hw'+(T.full?" full":"")+'">'+(T.full&&k?keyQ(k,true):"")+'<div class="row"><button class="b go" data-a="hwfull">'+(T.full?"⤡ "+J("{戻|もど}す"):"⤢ "+J("{広|ひろ}げる"))+'</button><button class="b'+(T.thick?" on":"")+'" data-a="hwthick" aria-pressed="'+!!T.thick+'">'+J("{太|ふと}いペン")+'</button><button class="b" data-a="hwundo">'+J("1つ{戻|もど}す")+'</button><button class="b" data-a="hwclr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>'+
-  (canOcr()?'<button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button>':(T.full?'<button class="b go" data-a="hwfull">'+J("{書|か}けた")+'</button>':""))+
-  '</div><div class="hwc" id="hwc"><canvas id="hc" aria-label="手書きのスペース"></canvas></div></div>';}
+function hwBox(k){var oc=canOcr(),full=T.full;
+ var go=oc?'<button class="b go hwgo" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):"✔ "+J("{書|か}けた")+" ▶ "+J("{文字|もじ}にする"))+'</button>':(full?'<button class="b go hwgo" data-a="hwfull">✔ '+J("{書|か}けた")+'</button>':"");
+ return '<div class="hw'+(full?" full":"")+'">'+(full&&k?keyQ(k,true):"")+
+  (full?"":'<div class="hwstep">'+(oc?J("① {書|か}く　② 「{書|か}けた」を{押|お}す　③ {文|ぶん}を{確|たし}かめて OK"):J("① {書|か}く　② {下|した}のキーボードで{同|おな}じ{文|ぶん}を{入|い}れる　③ OK"))+'</div>')+
+  '<div class="row"><button class="b" data-a="hwfull">'+(full?"⤡ "+J("{戻|もど}す"):"⤢ "+J("{広|ひろ}げる"))+'</button><button class="b'+(T.thick?" on":"")+'" data-a="hwthick" aria-pressed="'+!!T.thick+'">'+J("{太|ふと}いペン")+'</button><button class="b" data-a="hwundo">'+J("1つ{戻|もど}す")+'</button><button class="b" data-a="hwclr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>'+(full?'<span style="flex:1"></span>'+go:"")+
+  '</div><div class="hwc" id="hwc"><canvas id="hc" aria-label="手書きのスペース"></canvas></div>'+(full?"":go)+'</div>';}
 function readBox(){return '<div class="dim sm">'+(canOcr()?J("{読|よ}み{取|と}った{文|ぶん}です。ちがう{所|ところ}は、{下|した}のキーボードで{直|なお}せます。"):J("{書|か}いた{文|ぶん}を、{下|した}のキーボードで{入|い}れます（この{画面|がめん}には{読|よ}み{取|と}りがありません）。"))+'</div>'+typedBox()+okRow()+kb();}
 function keyHtml(sc){var k=sc.key,how=S.how;
  var list=[["tile","🧩 "+J("{並|なら}べる")],["voice","🎤 "+J("{声|こえ}で")],["type","⌨ タイピング"],["abc","🔤 "+J("{画面|がめん}のキー")],["hand","✍ "+J("{手書|てが}き")],["photo","📷 "+J("{写真|しゃしん}")]];
@@ -491,8 +495,8 @@ function keyHtml(sc){var k=sc.key,how=S.how;
  if(how==="type")body='<div class="row" style="flex-wrap:nowrap"><input type="text" id="ti" value="'+h(T.txt||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="English" aria-label="英語を入力"><button class="b go" data-a="typeok">OK</button></div>';
  if(how==="abc")body=typedBox()+okRow()+kb();
  if(how==="hand")body=hwBox(k)+((T.read||!canOcr())?readBox():"");
- if(how==="photo")body='<div class="sm">'+J("{紙|かみ}に{書|か}いて、{写真|しゃしん}を{撮|と}ります。")+'</div><label class="b go" style="display:inline-flex;align-items:center">📷 '+J("{写真|しゃしん}を{撮|と}る・{選|えら}ぶ")+'<input id="ph" type="file" accept="image/*" capture="environment" style="display:none"></label>'+
-  (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<div class="row"><button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button></div>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
+ if(how==="photo")body='<div class="sm">'+(canOcr()?J("① {紙|かみ}に{大|おお}きく{書|か}く　② {写真|しゃしん}を{撮|と}る　③ 「{文字|もじ}にする」を{押|お}す　④ {文|ぶん}を{確|たし}かめて OK"):J("① {紙|かみ}に{書|か}く　② {写真|しゃしん}を{撮|と}る　③ {下|した}のキーボードで{同|おな}じ{文|ぶん}を{入|い}れる"))+'</div><label class="b go" style="display:inline-flex;align-items:center">📷 '+J("{写真|しゃしん}を{撮|と}る・{選|えら}ぶ")+'<input id="ph" type="file" accept="image/*" capture="environment" style="display:none"></label>'+
+  (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<button class="b go hwgo" style="width:100%;min-height:3rem" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):"▶ "+J("{写真|しゃしん}の{字|じ}を{文字|もじ}にする"))+'</button>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
  if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
   '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
  return '<div class="keybox'+(T.full?"":" pop")+'">'+keyQ(k,false)+gramRow(k)+
@@ -516,11 +520,60 @@ function mountHW(){var box=$("#hwc"),cv=$("#hc");if(!box||!cv)return;var bw=Math
  cv.onpointerdown=function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}cu={w:T.thick?16:8,p:[pos(e)]};T.strokes.push(cu);drawStrokes(ctx,kk,bw/k,bh/k);};
  cv.onpointermove=function(e){if(!cu)return;e.preventDefault();var p=pos(e),q=cu.p[cu.p.length-1];cu.p.push(p);ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineWidth=cu.w*kk;ctx.beginPath();ctx.moveTo(q[0]*kk,q[1]*kk);ctx.lineTo(p[0]*kk,p[1]*kk);ctx.stroke();};
  cv.onpointerup=cv.onpointercancel=function(){cu=null;};}
-function hwImage(){if(!T.strokes.length)return "";var c=document.createElement("canvas");var ex=hwExt();c.width=ex[0];c.height=ex[1];drawStrokes(c.getContext("2d"),1,ex[0],ex[1]);return c.toDataURL("image/png");}
-function onPhoto(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);T.img=c.toDataURL("image/jpeg",0.82);T.read=false;T.msg="";render();};im.src=rd.result;};rd.readAsDataURL(f);}
+
+/* ---- v0.47.2：読み取りに送る絵（手書き） ----
+   画面の紙（横の線つき・広い余白）をそのまま送ると、読みちがいが多い。
+   字のまわりだけを切り出し、横の線をなくし、線を太くなめらかにして、字の高さをそろえて送る。 */
+function inkImage(strokes){
+ if(!strokes||!strokes.length)return "";
+ var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,hs=[];
+ strokes.forEach(function(st){var a=1e9,b=-1e9;st.p.forEach(function(p){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1];if(p[1]<a)a=p[1];if(p[1]>b)b=p[1];});if(b-a>6)hs.push(b-a);});
+ hs.sort(function(a,b){return a-b;});
+ var hm=hs.length?hs[Math.floor(hs.length/2)]:(y1-y0);hm=Math.max(hm,24);
+ var s=Math.max(0.25,Math.min(2.5,72/hm)),pad=48;
+ var w=(x1-x0)*s,h=(y1-y0)*s,mx=Math.max(w,h);if(mx>2100){s*=2100/mx;w=(x1-x0)*s;h=(y1-y0)*s;}
+ var W=Math.max(420,Math.ceil(w+pad*2)),H=Math.max(180,Math.ceil(h+pad*2)),ox=(W-w)/2-x0*s,oy=(H-h)/2-y0*s;
+ var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#000";g.fillStyle="#000";g.lineCap="round";g.lineJoin="round";
+ strokes.forEach(function(st){var p=st.p,lw=Math.max(st.w*s,6.5);g.lineWidth=lw;
+  if(p.length===1){g.beginPath();g.arc(p[0][0]*s+ox,p[0][1]*s+oy,lw/2,0,6.3);g.fill();return;}
+  g.beginPath();g.moveTo(p[0][0]*s+ox,p[0][1]*s+oy);
+  for(var i=1;i<p.length-1;i++){var mxp=(p[i][0]+p[i+1][0])/2,myp=(p[i][1]+p[i+1][1])/2;g.quadraticCurveTo(p[i][0]*s+ox,p[i][1]*s+oy,mxp*s+ox,myp*s+oy);}
+  var q=p[p.length-1];g.lineTo(q[0]*s+ox,q[1]*s+oy);g.stroke();});
+ return c.toDataURL("image/png");}
+/* ---- 読み取りに送る絵（写真）：白黒にして、影や紙の色のむらをならす ---- */
+function photoForOcr(im){
+ try{var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),W=Math.max(1,Math.round(im.width*k)),H=Math.max(1,Math.round(im.height*k));
+  var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");g.drawImage(im,0,0,W,H);
+  var sw=Math.max(8,Math.round(W/24)),sh=Math.max(8,Math.round(H/24)),sm=document.createElement("canvas");sm.width=sw;sm.height=sh;
+  var sg=sm.getContext("2d");sg.imageSmoothingEnabled=true;sg.drawImage(c,0,0,sw,sh);
+  var bgc=document.createElement("canvas");bgc.width=W;bgc.height=H;var bg=bgc.getContext("2d");bg.imageSmoothingEnabled=true;bg.drawImage(sm,0,0,W,H);
+  var d=g.getImageData(0,0,W,H),b=bg.getImageData(0,0,W,H),a=d.data,bb=b.data;
+  for(var i=0;i<a.length;i+=4){var v=a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11,u=bb[i]*0.3+bb[i+1]*0.59+bb[i+2]*0.11;
+   var r=u>8?v/u:1;/* 紙の明るさを 1 として、字の暗さだけを残す */
+   var o=r>=0.94?255:(r<=0.55?0:Math.round((r-0.55)/0.39*255));a[i]=a[i+1]=a[i+2]=o;a[i+3]=255;}
+  g.putImageData(d,0,0);return c.toDataURL("image/jpeg",0.88);}catch(e){return "";}}
+/* ---- 読み取った文の、よくある読みちがいを直す ----
+   直すのは、形が似ていて機械がまちがえやすい字だけ（I・l・1・|、0・O、5・S、rn・m、vv・w）。つづりのまちがいは直さない。
+   want（お手本の文）があるときは、その語と「似た字のちがいだけ」の語を、お手本の語にそろえる。 */
+function ocrKey(w){return String(w).toLowerCase().replace(/[i1|!]/g,"l").replace(/0/g,"o").replace(/5/g,"s").replace(/rn/g,"m").replace(/vv/g,"w").replace(/[^a-z']/g,"");}
+function fixOcr(t,want){
+ t=String(t||"").replace(/[\u2018\u2019\u00b4`]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u3002\uff0e]/g,".").replace(/[\uff0c\u3001]/g,",").replace(/\uff1f/g,"?").replace(/\uff01/g,"!")
+  .replace(/[^A-Za-z0-9 .,?!'|\-\n]/g," ").replace(/\s+/g," ").replace(/\s+([.,?!])/g,"$1").replace(/\s*'\s*/g,"'").trim();
+ if(!t)return "";
+ var ws={};String(want||"").split(/\s+/).forEach(function(x){var b=x.replace(/[.,?!]/g,"");if(b)ws[ocrKey(b)]=b;});
+ t=t.split(" ").map(function(tok,i){var m=/^([^A-Za-z0-9|]*)(.*?)([.,?!]*)$/.exec(tok),core=m[2];if(!core)return tok;
+  var hit=ws[ocrKey(core)];
+  if(hit&&hit.toLowerCase()!==core.toLowerCase())core=hit;
+  else if(/^[l1|]$/.test(core))core="I";
+  else if(/^[l1|]'(m|ll|ve|d)$/i.test(core))core="I"+core.slice(1);
+  return m[1]+core+m[3];}).join(" ");
+ return t.replace(/\|/g,"I").replace(/'(?![A-Za-z])/g,"").replace(/(^|[^A-Za-z])'/g,"$1").replace(/\s+/g," ").trim();}
+function hwImage(){return inkImage(T.strokes);}
+function onPhoto(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);T.img=c.toDataURL("image/jpeg",0.82);T.imgOcr=photoForOcr(im);T.read=false;T.msg="";render();};im.src=rd.result;};rd.readAsDataURL(f);}
 /* 読み取り：学校版（Sunlit Path の中）だけ。Sunlit Path と同じサーバーの readImage を使う（画像は保存しない） */
 function ocr(img){T.busy=true;T.msg="";render();
- var done=function(t){T.busy=false;T.read=true;T.full=false;T.ocr=!!t;T.txt=String(t||"").replace(/\s+/g," ").trim();if(!T.txt){T.good=false;T.msg="{読|よ}み{取|と}れませんでした。{下|した}のキーボードで{入|い}れられます。";}render();};
+ var done=function(t){T.busy=false;T.read=true;T.full=false;T.ocr=!!t;var k0=cur()&&cur().key;T.txt=fixOcr(t,k0?k0.en:"");if(!T.txt){T.good=false;T.msg="{読|よ}み{取|と}れませんでした。{大|おお}きく、はっきり{書|か}くと{読|よ}みやすくなります。{下|した}のキーボードでも{入|い}れられます。";}render();try{var e=$(".typed");if(e)e.scrollIntoView({block:"center"});}catch(x){}};
  try{parent.google.script.run.withSuccessHandler(function(r){done(r&&r.text);}).withFailureHandler(function(){done("");}).readImage({img:img});}catch(e){done("");}}
 function vScene(){var sc=cur(),right="";
  if(S.phase==="pre"||S.phase==="post"){var arr=sc[S.phase],l=arr[S.li];right=lineHtml(l)+'<div class="row" style="justify-content:flex-end"><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div>';}
@@ -600,7 +653,7 @@ var ACT={
  caps:function(){T.caps=!T.caps;render();},bs:function(){T.txt=String(T.txt||"").slice(0,-1);render();},clr:function(){T.txt="";render();},
  kbl:function(d){S.set.kbl=d.v;store();render();},
  hwfull:function(){T.full=!T.full;render();},hwthick:function(){T.thick=!T.thick;render();},hwundo:function(){T.strokes.pop();render();},hwclr:function(){T.strokes=[];render();},
- read:function(){var img=S.how==="hand"?hwImage():T.img;if(!img){T.good=false;T.msg="まだ{書|か}いていません。";render();return;}ocr(img);},
+ read:function(){var img=S.how==="hand"?hwImage():(T.imgOcr||T.img);if(!img){T.good=false;T.msg="まだ{書|か}いていません。";render();return;}ocr(img);},
  put:function(d){T.put.push(+d.v);T.msg="";render();},unput:function(d){T.put=T.put.filter(function(i){return i!==+d.v;});render();},tileclr:function(){T.put=[];T.msg="";render();},
  tileok:function(){judge(T.put.map(function(i){return T.pool[i];}).join(" "),"tile");},
  mic:function(){if(!SR)return;if(T.rec&&REC){try{REC.stop();}catch(e){}return;}
@@ -645,7 +698,7 @@ load();S.scr="title";
 if(!String(S.name||"").trim()){var n0=spNick();if(n0){S.name=n0;store();}}
 applyLook();
 try{if(EMB){var ob=parent.document.getElementById("questOv"),os=ob&&ob.querySelector("span");if(os)os.textContent="Sunlit Quest "+VERSION;}}catch(e){}
-window.__SQ={get S(){return S;},T:T,EP1:EP1,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
+window.__SQ={inkImage:inkImage,fixOcr:fixOcr,photoForOcr:photoForOcr,get S(){return S;},T:T,EP1:EP1,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
 render();
 </script>
 </body>
