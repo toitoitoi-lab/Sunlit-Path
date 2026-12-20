@@ -82,7 +82,8 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 .hw{display:flex;flex-direction:column;gap:.4rem}
 .hwc{height:36vh;min-height:11rem;display:grid;place-items:center;background:#0a1020;border-radius:.6rem;overflow:hidden}
 .hw.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:var(--bg);padding:.5rem}.hw.full .hwc{flex:1;height:auto;min-height:0}
-@media (max-width:480px){.howtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}.howtabs .b{font-size:14px;padding:4px 2px;min-height:40px;white-space:nowrap;text-align:center}}
+.howcur{display:none}
+@media (max-width:480px){.howcur{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin-top:.3rem}.howtabs{display:none;grid-template-columns:repeat(3,1fr);gap:.3rem;margin-top:.3rem}.howtabs.open{display:grid}.keybox.osk textarea{min-height:3.4rem}.howtabs .b{font-size:14px;padding:4px 2px;min-height:40px;white-space:nowrap;text-align:center}}
 .keyq{position:sticky;top:0;z-index:5;background:var(--key);margin:-.3rem -.3rem .2rem;padding:.3rem;border-radius:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
 .keyq .kqt{flex:1 1 12rem;min-width:0}.keyq .kqa{flex:1 1 100%;min-width:0;line-height:1.35;border-bottom:1px dashed var(--line);padding-bottom:.2rem}.kqa .kqs{font-size:14px;padding:2px 8px;min-height:32px;min-width:36px;margin-right:.3rem;vertical-align:middle}.kqa .who{font-size:.85rem;margin-right:.2rem}.kqa .kqen{font-size:1.05rem}.kqa .kqj,.kqa .kqn{font-size:.85rem;color:var(--dim)}.kqa .kqj{display:inline-block}.keyq .kqe{flex:1 1 100%;font-size:1.15rem}
 @media (max-height:480px){.keyq{gap:.15rem .6rem;padding:.2rem .3rem}.keyq .kqa{flex:1 1 44%;border-bottom:0;padding-bottom:0}.keyq .kqt{flex:1 1 30%}.keyq .kqe{flex:0 1 auto;font-size:1.05rem}.keyq.inhw .b{min-height:32px}}
@@ -108,7 +109,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 <script>
 /* Sunlit Quest v0.2 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.2.7";
+var VERSION="v0.2.8";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -284,7 +285,18 @@ function hill(x,cx,base,w,c){var i,hh=Math.round(w/4);for(i=0;i<hh;i++)R(x,cx-Ma
 function tree(x,a,b,dark){R(x,a+3,b+12,3,10,"#6a4a2a");R(x,a,b+2,9,10,dark?"#2f5a3a":"#3f9a55");R(x,a+2,b,5,3,dark?"#2f5a3a":"#3f9a55");}
 function house(x,a,b,c,big){var w=big?52:36,hh=big?36:26;R(x,a,b+10,w,hh,c);var i;for(i=0;i<10;i++)R(x,a-2+i*((w+4)/20),b+10-i-1,(w+4)-i*((w+4)/10),1,"#b23b3b");R(x,a+6,b+18,8,8,"#bfe6ff");R(x,a+w-16,b+hh-6,9,16,"#8a6a3f");}
 function paint(cv,bg,who){var x=cv.getContext("2d");x.imageSmoothingEnabled=false;x.setTransform(cv.width/160,0,0,cv.width/160,0,0);x.clearRect(0,0,160,90);(BG[bg]||BG.road)(x);
+ /* v0.2.8：自分のキャラクターも場面に立つ（最初に作った服・かばん・補聴器などが見える）。相手と重ならない側に立つ */
+ var me=mePos(who);if(me)drawAv(x,S.av,me[0],me[1],2,false);
  (who||[]).forEach(function(w){if(w[0]==="dog"){drawDog(x,w[1],w[2]);return;}var n=NPC[w[0]];if(n)drawAv(x,n.av,w[1],w[2],w[3]||2,false);});}
+function mePos(who){if(!S.av)return null;var xs=(who||[]).filter(function(w){return w[0]!=="dog";}).map(function(w){return w[1];});if(!xs.length)return [56,24];
+ /* 1人の絵は横48。体があるのは、その中の 8〜40 のあたり */
+ var mn=Math.min.apply(null,xs),mx=Math.max.apply(null,xs);
+ if(xs.length===1&&mn>=86)return [28,24];/* 相手が右 → 自分は左 */
+ if(xs.length===1&&mx<=56)return [108,24];/* 相手が左 → 自分は右 */
+ if(xs.length>1&&(mx+8)-(mn+40)>=40)return [Math.round((mn+mx)/2),24];/* 2人の間が空いている → 間に立つ */
+ if(mn-36>=-6)return [Math.min(28,mn-36),24];/* 左が空いている */
+ if(mx+36<=120)return [Math.max(108,mx+36),24];/* 右が空いている */
+ return [Math.round((mn+mx)/2),24];}
 
 /* ---------- 第1話の台本 ---------- */
 /* key.ok は入力した文（小文字・記号なし）に当てる形。tiles は並べる言葉、ex は余分な言葉 */
@@ -492,7 +504,10 @@ function hwBox(k){var oc=canOcr(),full=T.full;
 function readBox(){return '<div class="dim sm">'+(canOcr()?J("{読|よ}み{取|と}った{文|ぶん}です。ちがう{所|ところ}は、{下|した}のキーボードで{直|なお}せます。"):J("{書|か}いた{文|ぶん}を、{下|した}のキーボードで{入|い}れます（この{画面|がめん}には{読|よ}み{取|と}りがありません）。"))+'</div>'+typedBox()+okRow()+kb();}
 function keyHtml(sc){var k=sc.key,how=S.how;
  var list=[["tile","🧩 "+J("{並|なら}べる")],["voice","🎤 "+J("{声|こえ}で")],["type","⌨ タイピング"],["abc","🔤 "+J("{画面|がめん}のキー")],["hand","✍ "+J("{手書|てが}き")],["photo","📷 "+J("{写真|しゃしん}")]];
- var tabs='<div class="row howtabs" role="tablist">'+list.map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
+ var curT=list.filter(function(t){return t[0]===how;})[0]||list[0];
+ /* v0.2.8：スマホでは、入力方法をえらんだ後はたたむ（「変える」で開く）。広い画面では、いつも並べる */
+ var tabs='<button class="b howcur" data-a="howopen" aria-expanded="'+!!T.howOpen+'"><span>'+J("{入力|にゅうりょく}")+'：<b>'+curT[1]+'</b></span><span>'+(T.howOpen?"▲ "+J("{閉|と}じる"):"▼ "+J("{変|か}える"))+'</span></button>'+
+  '<div class="row howtabs'+(T.howOpen?" open":"")+'" role="tablist">'+list.map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
  var body="";
  if(how==="voice")body='<div class="sm">'+J("{下|した}の{枠|わく}を{押|お}して、キーボードの <b>🎤 マイク</b> を{押|お}してから、{英語|えいご}で{話|はな}します。ちがう{所|ところ}は{直|なお}せます。").replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</div><textarea id="ti" lang="en" autocapitalize="sentences" autocomplete="off" spellcheck="false" aria-label="声で入れた英語">'+h(T.txt||"")+'</textarea>'+
   '<div class="row">'+(SR?'<button class="b" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button>':"")+'<button class="b" data-a="playmine">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="typeok">OK</button></div>';
@@ -503,10 +518,12 @@ function keyHtml(sc){var k=sc.key,how=S.how;
   (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<button class="b go hwgo" style="width:100%;min-height:3rem" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):"▶ "+J("{写真|しゃしん}の{字|じ}を{文字|もじ}にする"))+'</button>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
  if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
   '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
- return '<div class="keybox'+(T.full?"":" pop")+'">'+keyQ(k,false)+gramRow(k)+
-  '<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>'+
-  tabs+'<div style="margin-top:.5rem">'+body+'</div>'+
-  (T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"")+'</div>';}
+ var ctl='<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>';
+ var msg=(T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"");
+ /* 声・タイピング：スマホのキーボードが出ても問いが見えるよう、問いのすぐ下に入れる所を置く。ほかのボタンはその下 */
+ var osk=(how==="voice"||how==="type");
+ return '<div class="keybox'+(T.full?"":" pop")+(osk?" osk":"")+'">'+keyQ(k,false)+gramRow(k)+
+  (osk?'<div style="margin-top:.3rem">'+body+'</div>'+msg+ctl+tabs:ctl+tabs+'<div style="margin-top:.5rem">'+body+'</div>'+msg)+'</div>';}
 /* 手書き（Sunlit Path と同じ：横の線の入った白い紙。線の太さ・1つ戻す・広げる） */
 var LW=1400,LH=700;
 function drawStrokes(ctx,k,W,H){W=W||LW;H=H||LH;ctx.fillStyle="#fff";ctx.fillRect(0,0,W*k,H*k);ctx.strokeStyle="#cfd8e6";ctx.lineWidth=2*k;
@@ -649,7 +666,8 @@ var ACT={
  peekja:function(){S.set.ja=true;store();render();},
  model:function(){say(cur().key.en);},
  peek:function(){T.peek=!T.peek;render();},
- how:function(d){S.how=d.v;T.msg="";T.full=false;store();render();},
+ how:function(d){S.how=d.v;T.msg="";T.full=false;T.howOpen=false;store();render();},
+ howopen:function(){T.howOpen=!T.howOpen;render();},
  typeok:function(){var i=$("#ti");T.txt=i?i.value:"";judge(T.txt,S.how==="voice"?"voice":"type");},
  txtok:function(){T.full=false;judge(T.txt,(S.how==="hand"||S.how==="photo")?(T.ocr?"ocr":S.how):"abc");},
  playmine:function(){var i=$("#ti");if(i)T.txt=i.value;if(norm(T.txt))say(T.txt,"Y");},
@@ -697,6 +715,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="ph")onPhoto(e);});
 window.addEventListener("resize",function(){if($("#hwc"))mountHW();});
 window.addEventListener("orientationchange",function(){setTimeout(function(){if($("#hwc"))mountHW();},300);});
+document.addEventListener("focusin",function(e){if(e.target&&e.target.id==="ti"&&Math.min(innerWidth,innerHeight)<=480){[350,800].forEach(function(ms){setTimeout(function(){var q=$(".keybox");if(q&&document.activeElement&&document.activeElement.id==="ti"){try{q.scrollIntoView({block:"start"});}catch(x){}}},ms);});}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"){S.name=String(e.target.value).slice(0,12);store();var nn=$("#nmn");if(nn)nn.innerHTML=nameNote();var hn=document.querySelector(".hud .nm");if(hn)hn.textContent=nm();}if(e.target&&e.target.id==="ti")T.txt=e.target.value;});
 load();S.scr="title";
 if(!String(S.name||"").trim()){var n0=spNick();if(n0){S.name=n0;store();}}
