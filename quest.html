@@ -106,6 +106,15 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 }
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}}
 .epl{display:flex;flex-direction:column;gap:.3rem;margin:.4rem 0}.ep{display:flex;align-items:center;gap:.6rem;padding:.4rem .6rem;border:2px dashed rgba(255,255,255,.22);border-radius:.6rem;opacity:.6}.ep.on{border:2px solid var(--acc,#ffc94d);opacity:1}.epn{flex:none;min-width:3.6em;font-weight:700}.ept{flex:1;min-width:0;line-height:1.35}.eps2{flex:none;font-size:.85em}
+button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-align:left;min-height:44px;cursor:pointer}button.ep.on{border-color:#8ea2d8}button.ep.sel{border-color:var(--acc);background:var(--panel2);box-shadow:0 0 0 2px var(--acc) inset}button.ep:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.epsl{color:var(--acc);font-weight:700;font-size:.85em}.eplk{font-size:.85em}button.ep.lk{opacity:.8}
+/* v0.3：「まだ入れない」のお知らせ（ボタンとちがう見た目：暗い地、点線の緑の枠） */
+.gatebox{background:var(--key);color:var(--ink);border:2px dashed var(--acc2);border-radius:.7rem;padding:.55rem .8rem;margin:.5rem 0}.gatebox b{color:var(--acc2)}
+.place.gated{border-style:dashed;border-color:#8ea2d8}
+/* v0.3：先生用モード */
+.tchbar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;background:var(--acc2);color:#04241b;border-radius:.5rem;padding:.25rem .6rem;margin:.1rem 0 .3rem;font-size:.9rem}.tchbar .b{min-height:40px;padding:4px 12px;background:#04241b;color:#f3f6ff;border-color:#04241b;font-size:14px}
+.tchnav{margin:.4rem 0;gap:.35rem}.tchnav .b{font-size:14px;padding:4px 10px;min-height:40px}.tchtag{background:var(--acc2);color:#04241b;font-weight:700;border-radius:.3rem;padding:0 .45rem;font-size:.8rem}
+.tchc{font-size:.86rem;border-style:dashed}.tchc h2{font-size:.95rem}
 .pov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;background:rgba(4,8,20,.72);display:grid;place-items:center;padding:1rem}
 .povc{max-width:30rem;width:100%;margin:0}.povb{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}.povb .b{width:100%;min-height:3rem}
 .rchead{margin:.4rem 0}.rchead h1{margin:0}
@@ -123,9 +132,9 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 <body>
 <div id="app"></div>
 <script>
-/* Sunlit Quest v0.2 public — 英語で進む冒険（Sunlit Path の冒険編）
+/* Sunlit Quest v0.3 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.2.10";
+var VERSION="v0.3";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -133,9 +142,16 @@ var $=function(s){return document.querySelector(s);};
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
 /* ---------- 保存 ---------- */
-var DEF={scr:"title",at:"",name:"",av:null,call:0,sc:null,li:0,phase:"pre",done:{},clue:{},words:[],log:[],set:{rate:0.85,ja:true,furi:false,kana:false,kbl:"qwerty",kbv:2,fs:1,bold:false,lv:"a1"},how:"tile",ended:false};
+var DEF={scr:"title",at:"",name:"",av:null,call:0,sc:null,li:0,phase:"pre",done:{},clue:{},words:[],log:[],set:{rate:0.85,ja:true,furi:false,kana:false,kbl:"qwerty",kbv:2,fs:1,bold:false,lv:"a1"},how:"tile",ended:false,ep:1,park:{},fin:{},tch:null};
+/* v0.3：話を2つ持つ。ep＝今の話。sc・li・phase・at・done・clue は「今の話」の分。ほかの話の分は park[話の番号] にしまう。
+   fin[話の番号]＝その話をクリアしたことがある。ended は、第1話をクリアしたかどうか（Sunlit Path のホームが読む。今までどおり）。
+   古い保存（ep・park・fin が無い）は、第1話の物として読む */
+function epFix(){S.ep=(+S.ep===2)?2:1;if(!S.fin||typeof S.fin!=="object")S.fin={};if(S.ended)S.fin[1]=true;if(!S.park||typeof S.park!=="object")S.park={};if(!S.done||typeof S.done!=="object")S.done={};if(!S.clue||typeof S.clue!=="object")S.clue={};if(S.ep===2&&!S.fin[1]&&!(S.tch&&S.tch.on))S.fin[1]=true;if(!S.tch||typeof S.tch!=="object"||!S.tch.on)S.tch=null;}
+/* v0.3 先生用モード：全部の話・場面を見て回れる。オンの間は、記録（log・使える言葉・クリアの印）を足さない。
+   オンにするときに、生徒の進み具合（どの話のどこか・行った場所・持ち物）を tch.keep にしまい、オフにすると元にもどす */
+function tchOn(){return !!(S.tch&&S.tch.on);}
 var S=JSON.parse(JSON.stringify(DEF));
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object"){for(var k in DEF)if(o[k]!==undefined)S[k]=o[k];if(!S.set)S.set=DEF.set;if(S.set.kbv!==2){S.set.kbl="qwerty";S.set.kbv=2;}/* v0.2.3：初めはキーボード順。前に ABC で保存された分も1回だけ直す */for(var d in DEF.set)if(S.set[d]===undefined)S.set[d]=DEF.set[d];}}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object"){for(var k in DEF)if(o[k]!==undefined)S[k]=o[k];if(!S.set)S.set=DEF.set;if(S.set.kbv!==2){S.set.kbl="qwerty";S.set.kbv=2;}/* v0.2.3：初めはキーボード順。前に ABC で保存された分も1回だけ直す */for(var d in DEF.set)if(S.set[d]===undefined)S.set[d]=DEF.set[d];epFix();}}catch(e){}}
 function applyLook(){var r=document.documentElement;r.style.setProperty("--fs",String(S.set.fs||1));r.classList.toggle("bold",!!S.set.bold);}
 function store(){if(/^(call|scene|map|end)$/.test(S.scr))S.at=S.scr;/* キャラクター作り・設定・タイトルは「続き」の場所にしない */try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -271,6 +287,8 @@ var NPC={
  baker:{name:"Baker",ja:"パン{屋|や}の{人|ひと}",v:"Y",av:{hair:4,hc:2,skin:2,shirt:8,bot:"pants",bc:1,move:"walk",bag:"none",bagc:0,acc:"none"}},
  gp:{name:"Grandpa",ja:"Kai のおじいさん",v:"K",av:{hair:5,hc:4,skin:1,shirt:5,bot:"pants",bc:9,move:"chair",bag:"chairbag",bagc:3,acc:"glass"}},
  girl:{name:"Emma",ja:"{湖|みずうみ}にいた{女|おんな}の{子|こ}",v:"Y",av:{hair:3,hc:5,skin:0,shirt:2,bot:"skirt",bc:4,move:"walk",bag:"pack",bagc:0,acc:"none"}},
+ hill:{name:"Ms. Hill",ja:"{野菜|やさい}の{店|みせ}の{人|ひと}",v:"Y",av:{hair:4,hc:0,skin:1,shirt:1,bot:"pants",bc:5,move:"walk",bag:"none",bagc:0,acc:"none"}},
+ reed:{name:"Mr. Reed",ja:"{魚|さかな}の{店|みせ}の{人|ひと}",v:"K",av:{hair:5,hc:1,skin:3,shirt:5,bot:"pants",bc:9,move:"walk",bag:"none",bagc:0,acc:"none"}},
  fam:{av:{hair:2,hc:0,skin:0,shirt:7,bot:"pants",bc:9,move:"walk",bag:"none",bagc:0,acc:"none"}}
 };
 
@@ -294,7 +312,53 @@ var BG={
   var i;for(i=0;i<4;i++)R(x,28+i*12,28,8,12,"#bfe6ff");R(x,84,34,22,26,"#5e3a1f");R(x,112,30,20,30,"#9aa3b8");R(x,121,30,1,30,"#3c4254");R(x,117,24,10,5,"#3f9fd8");/* エレベーター */
   R(x,20,60,64,3,"#8d94a8");R(x,20,63,74,3,"#7a8196");/* スロープ */ tree(x,6,34);tree(x,148,38);},
  lake:function(x){R(x,0,0,160,44,"#9bdcff");hill(x,40,44,70,"#6a8fb5");hill(x,120,44,80,"#5b7fa6");R(x,0,44,160,26,"#3f9fd8");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,10,1,"#bfe6ff");R(x,0,68,160,22,"#84c98f");tree(x,10,44);tree(x,144,46);R(x,60,70,34,3,"#8a6a3f");},
- sunset:function(x){R(x,0,0,160,16,"#ff9a5a");R(x,0,16,160,14,"#ffb86b");R(x,0,30,160,14,"#ffd98a");R(x,66,24,28,20,"#fff1b8");hill(x,30,44,70,"#7a5c8a");hill(x,128,44,80,"#6a4f7c");R(x,0,44,160,26,"#d9785a");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,12,1,"#ffd98a");R(x,70,46,20,2,"#fff1b8");R(x,0,68,160,22,"#4f7a5a");tree(x,10,44,1);tree(x,144,46,1);}
+ sunset:function(x){R(x,0,0,160,16,"#ff9a5a");R(x,0,16,160,14,"#ffb86b");R(x,0,30,160,14,"#ffd98a");R(x,66,24,28,20,"#fff1b8");hill(x,30,44,70,"#7a5c8a");hill(x,128,44,80,"#6a4f7c");R(x,0,44,160,26,"#d9785a");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,12,1,"#ffd98a");R(x,70,46,20,2,"#fff1b8");R(x,0,68,160,22,"#4f7a5a");tree(x,10,44,1);tree(x,144,46,1);} ,
+ /* ---- 第2話（v0.3）：市場の入口・市場の広場・野菜の店・魚の店・台所（朝／夕方） ---- */
+ market:function(x){R(x,0,0,160,52,"#9bdcff");hill(x,36,52,84,"#6fb583");hill(x,128,52,72,"#5fa873");R(x,0,52,160,38,"#dccba6");R(x,0,66,160,1,"#c2ae84");R(x,0,79,160,1,"#c2ae84");
+  var i,c=["#e0483c","#3f9fd8","#58b96b"];for(i=0;i<3;i++){var a=40+i*28;R(x,a,34,22,5,c[i]);R(x,a+4,34,4,5,"#f3f3f3");R(x,a+12,34,4,5,"#f3f3f3");R(x,a+1,39,1,13,"#7a4e2d");R(x,a+20,39,1,13,"#7a4e2d");R(x,a,45,22,7,"#a9834f");R(x,a+3,42,4,3,c[(i+1)%3]);R(x,a+9,42,4,3,"#f2d34a");R(x,a+15,42,4,3,c[(i+2)%3]);}
+  R(x,22,16,6,48,"#7a4e2d");R(x,132,16,6,48,"#7a4e2d");R(x,16,4,128,13,"#b23b3b");R(x,16,4,128,2,"#8e2c2c");R(x,44,7,72,7,"#f3f3f3");for(i=0;i<7;i++)R(x,49+i*9,9,6,3,"#3c4254");
+  for(i=0;i<12;i++)R(x,31+i*8.5,18+(i%2),4,4,["#f2d34a","#3f9fd8","#f3f3f3","#58b96b"][i%4]);
+  tree(x,2,38);tree(x,149,40);},
+ square:function(x){R(x,0,0,160,48,"#9bdcff");R(x,0,40,160,8,"#6fb583");R(x,0,48,160,42,"#dccba6");R(x,0,62,160,1,"#c2ae84");R(x,0,76,160,1,"#c2ae84");
+  var i,j,st=[[4,"#e0483c",["#e0483c","#f2d34a","#58b96b"]],[58,"#58b96b",["#f08a2c","#58b96b","#9a5fb0"]],[112,"#3f9fd8",["#f7fbff","#9fb4c4","#f7fbff"]]];
+  st.forEach(function(s){var a=s[0];R(x,a+1,20,2,30,"#7a4e2d");R(x,a+41,20,2,30,"#7a4e2d");R(x,a,12,44,8,s[1]);for(j=0;j<4;j++)R(x,a+5+j*11,12,5,8,"#f3f3f3");for(j=0;j<6;j++)R(x,a+j*8,20,4,2,s[1]);
+   R(x,a,36,44,14,"#a9834f");R(x,a,34,44,3,"#c9a06a");for(j=0;j<6;j++)R(x,a+3+j*7,29,5,5,s[2][j%3]);});},
+ veg:function(x){R(x,0,0,160,56,"#fbf3dc");var i;for(i=0;i<10;i++){R(x,i*16,0,8,11,"#3f9a55");R(x,i*16+8,0,8,11,"#f3f3f3");R(x,i*16+1,11,6,2,"#3f9a55");R(x,i*16+9,11,6,2,"#f3f3f3");}
+  R(x,0,56,160,34,"#dccba6");R(x,0,70,160,1,"#c2ae84");
+  /* 左：野菜の箱がならぶ棚（自分は、この前に立つ） */
+  R(x,2,40,88,3,"#7a4e2d");R(x,2,43,3,13,"#7a4e2d");R(x,87,43,3,13,"#7a4e2d");
+  var cr=[["#f08a2c","#f6a34d"],["#e0483c","#f06a5a"],["#4fae5a","#7fcf7a"],["#9a5fb0","#b98acb"]];
+  cr.forEach(function(c,k){var a=4+k*21;R(x,a,28,19,12,"#b98a52");R(x,a,28,19,2,"#8a6a3f");R(x,a,33,19,1,"#8a6a3f");for(i=0;i<4;i++){R(x,a+1+i*4.5,23+(i%2),4,5,c[0]);R(x,a+2+i*4.5,23+(i%2),2,2,c[1]);}});
+  [["#c9a06a","#e3c592"],["#e9d24a","#f6e88a"],["#d9a55a","#ecc78a"],["#7fcf7a","#b6e8a8"]].forEach(function(c,k){var a=4+k*21;R(x,a,46,19,10,"#b98a52");R(x,a,46,19,2,"#8a6a3f");for(i=0;i<4;i++){R(x,a+1+i*4.5,42+(i%2),4,4,c[0]);R(x,a+2+i*4.5,42+(i%2),2,2,c[1]);}});
+  R(x,30,14,34,7,"#2a3044");R(x,33,16,18,1,"#f3f3f3");R(x,33,18,12,1,"#f2d34a");R(x,54,16,7,3,"#f2d34a");},
+ fish:function(x){R(x,0,0,160,60,"#e4f3f1");var i;for(i=1;i<6;i++)R(x,0,i*10,160,1,"#c3dedb");for(i=0;i<10;i++)R(x,i*16+8,10,1,50,"#c3dedb");
+  R(x,0,0,160,10,"#2f6f9a");R(x,48,2,64,6,"#f3f3f3");for(i=0;i<6;i++)R(x,53+i*9,4,6,2,"#2f6f9a");
+  R(x,0,60,160,30,"#a9b8c4");R(x,0,60,160,2,"#8697a4");R(x,0,74,160,1,"#97a8b5");
+  R(x,106,13,44,12,"#2a3044");R(x,106,13,44,1,"#7a4e2d");R(x,110,16,30,1,"#f3f3f3");R(x,110,19,22,1,"#f2d34a");R(x,110,22,26,1,"#f3f3f3");
+  R(x,86,16,10,3,"#8697a4");R(x,90,19,2,10,"#8697a4");R(x,84,29,14,8,"#dfe7ee");R(x,86,31,10,4,"#3f9fd8");},
+ kitchen:function(x){kitchenBg(x,false);},
+ kitchen2:function(x){kitchenBg(x,true);}
+};
+function kitchenBg(x,eve){var i;R(x,0,0,160,58,eve?"#c4d9cf":"#d3ebe0");
+ /* 窓（朝は青い空と丘、夕方は夕焼け） */
+ R(x,12,8,46,30,"#7a4e2d");R(x,14,10,42,26,eve?"#ff9a5a":"#9bdcff");if(eve){R(x,14,22,42,8,"#ffb86b");R(x,14,30,42,6,"#7a5c8a");R(x,40,16,8,8,"#fff1b8");}else{R(x,14,28,42,8,"#6fb583");R(x,42,13,8,3,"#f3f3f3");R(x,20,16,10,3,"#f3f3f3");}
+ R(x,34,10,2,26,"#7a4e2d");R(x,14,22,42,2,"#7a4e2d");
+ /* たな と びん */
+ R(x,106,16,46,3,"#7a4e2d");R(x,110,7,7,9,"#e0483c");R(x,120,9,7,7,"#f2d34a");R(x,130,6,7,10,"#4fae5a");R(x,140,10,9,6,"#f3f3f3");R(x,110,7,7,2,"#f3f3f3");R(x,130,6,7,2,"#f3f3f3");
+ /* 調理台・こんろ・なべ */
+ R(x,0,44,160,16,"#a97c50");R(x,0,42,160,3,"#f1e8d4");for(i=0;i<8;i++)R(x,i*20+19,46,1,14,"#8a623c");for(i=0;i<8;i++)R(x,i*20+8,50,4,2,"#f1e8d4");
+ R(x,84,40,21,20,"#3c4254");R(x,84,40,21,3,"#1f2433");R(x,87,48,15,10,"#565d74");
+ R(x,88,31,13,9,"#b9bfd0");R(x,88,31,13,2,eve?"#d9953f":"#8d94a8");R(x,85,33,3,2,"#8d94a8");R(x,101,33,3,2,"#8d94a8");
+ if(eve){R(x,90,22,2,6,"#f3f3f3");R(x,94,19,2,8,"#f3f3f3");R(x,98,23,2,5,"#f3f3f3");}
+ /* 床 */
+ R(x,0,60,160,30,"#e2cfa8");for(i=0;i<10;i++){R(x,i*32,60,16,15,"#d2bc90");R(x,i*32+16,75,16,15,"#d2bc90");}R(x,0,60,160,1,"#8a623c");}
+/* 人の手前に描く物（店の台）。店の人が、台の向こうに立って見える */
+var FG={
+ veg:function(x){var i;R(x,92,54,68,26,"#a9834f");R(x,92,52,68,4,"#c9a06a");R(x,92,62,68,1,"#8a6a3f");R(x,92,71,68,1,"#8a6a3f");
+  for(i=0;i<3;i++){R(x,93+i*5,47+(i%2),4,5,"#d9a55a");R(x,94+i*5,47+(i%2),2,2,"#ecc78a");}for(i=0;i<3;i++){R(x,144+i*5,47,4,5,"#f08a2c");R(x,145+i*5,45,2,2,"#4fae5a");}},
+ fish:function(x){var i;R(x,2,56,96,24,"#5f7f95");R(x,2,56,96,2,"#44627a");R(x,2,68,96,1,"#44627a");R(x,2,48,96,9,"#f7fbff");R(x,2,48,96,1,"#cfe2ee");
+  [[6,"#9fb4c4"],[26,"#f0a0a0"],[80,"#9fb4c4"]].forEach(function(f){var a=f[0];R(x,a,50,12,4,f[1]);R(x,a+12,49,3,6,f[1]);R(x,a+2,51,1,1,"#1c1c28");R(x,a+3,53,7,1,"#f7fbff");});
+  for(i=0;i<3;i++)R(x,46+i*4,51,3,3,"#f6b8a8");}
 };
 function R(x,a,b,w,hh,c){x.fillStyle=c;x.fillRect(a,b,w,hh);}
 function hill(x,cx,base,w,c){var i,hh=Math.round(w/4);for(i=0;i<hh;i++)R(x,cx-Math.round(w/2*(hh-i)/hh),base-i-1,Math.round(w*(hh-i)/hh),1,c);}
@@ -303,7 +367,8 @@ function house(x,a,b,c,big){var w=big?52:36,hh=big?36:26;R(x,a,b+10,w,hh,c);var 
 function paint(cv,bg,who){var x=cv.getContext("2d");x.imageSmoothingEnabled=false;x.setTransform(cv.width/160,0,0,cv.width/160,0,0);x.clearRect(0,0,160,90);(BG[bg]||BG.road)(x);
  /* v0.2.8：自分のキャラクターも場面に立つ（最初に作った服・かばん・補聴器などが見える）。相手と重ならない側に立つ */
  var me=mePos(who);if(me)drawAv(x,S.av,me[0],me[1],2,false);
- (who||[]).forEach(function(w){if(w[0]==="dog"){drawDog(x,w[1],w[2]);return;}var n=NPC[w[0]];if(n)drawAv(x,n.av,w[1],w[2],w[3]||2,false);});}
+ (who||[]).forEach(function(w){if(w[0]==="dog"){drawDog(x,w[1],w[2]);return;}var n=NPC[w[0]];if(n)drawAv(x,n.av,w[1],w[2],w[3]||2,false);});
+ if(FG[bg])FG[bg](x);}
 function mePos(who){if(!S.av)return null;var xs=(who||[]).filter(function(w){return w[0]!=="dog";}).map(function(w){return w[1];});if(!xs.length)return [56,24];
  /* 1人の絵は横48。体があるのは、その中の 8〜40 のあたり */
  var mn=Math.min.apply(null,xs),mx=Math.max.apply(null,xs);
@@ -374,16 +439,98 @@ var EP1_A2={
 };
 var LEVELS=[["a1","やさしい{会話|かいわ}","{短|みじか}い{文|ぶん}で{答|こた}える。{自分|じぶん}のことを{言|い}う"],["a2","たずねる{会話|かいわ}","{相手|あいて}にたずねる。{前|まえ}にしたことを{言|い}う"],["b1","くわしい{会話|かいわ}","{準備中|じゅんびちゅう}"],["b2","{意見|いけん}を{言|い}う{会話|かいわ}","{準備中|じゅんびちゅう}"]];
 /* いまのレベルの場面。A2 のときは、せりふ・鍵・絵（who）を A2 のものに入れかえる */
-function scn(id){var b=EP1.scenes[id];if(!b)return null;var a=S.set.lv==="a2"?EP1_A2[id]:null;if(!a)return b;var o={},k;for(k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;}
+function scn(id){var E=epd(),b=E.d.scenes[id];if(!b)return null;var a=S.set.lv==="a2"?E.a2[id]:null;if(!a)return b;var o={},k;for(k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;}
 function cur(){return scn(S.sc);}
 var PLACES=[["s4","🥖","Bakery","パン{屋|や}"],["s5","📚","Library","{図書館|としょかん}"],["s6","🏞","The Lake","{湖|みずうみ}"]];
+/* ---------- 第2話の台本（v0.3） ----------
+   文法：ステップ2（過去形・can・現在進行形・助動詞 will / should / may / Can I ～?・過去進行形）
+   まだ使わない：to不定詞、接続詞 when / because / if、比較、受け身、現在完了、関係代名詞 */
+var EP2={no:2,title:"The Morning Market",ja:"{朝|あさ}の{市場|いちば}",scenes:{
+ s1:{tag:"8:00",place:"Kai's Kitchen",pj:"Kai の{家|いえ}の{台所|だいどころ}",bg:"kitchen",who:[["kai",96,24],["dog",140,76]],
+  pre:[["n","{次|つぎ}の{日|ひ}の{朝|あさ}。Kai の{家|いえ}の{台所|だいどころ}に{行|い}くと、Kai がいた。"],["kai","Good morning, {name}! Did you sleep well?","おはよう、{name}！ よく{眠|ねむ}れた？"]],
+  key:{g:["{過去形|かこけい}（sleep → slept）","past1"],en:"I slept well.",ja:"よく{眠|ねむ}れました。",must:/\bslept\b|\bdid\b/,ok:/^(yes )?(i did )?i slept (very |really |so )?well( thank you| thanks)?$|^(yes )?i did( thank you| thanks)?$/,tiles:["I","slept","well"],ex:["sleep"],end:"."},
+  post:[["kai","Good! Today is Sunday. I cook dinner on Sundays.","よかった！ {今日|きょう}は{日曜日|にちようび}。{日曜日|にちようび}は、ぼくが{夕食|ゆうしょく}を{作|つく}るんだ。"],["kai","I will make fish curry today.","{今日|きょう}は、{魚|さかな}のカレーを{作|つく}るよ。"],["kai","Oh no. I can't find my shopping list!","しまった。{買|か}い{物|もの}のメモが{見|み}つからない！"],["kai","Let's go to the market.","{市場|いちば}に{行|い}こう。"],["kai","The shopkeepers can help us.","{店|みせ}の{人|ひと}が{助|たす}けてくれるよ。"],["n","Kai は{毎週|まいしゅう}{日曜日|にちようび}に、{市場|いちば}で{買|か}い{物|もの}をする。{店|みせ}の{人|ひと}が、いつもの{材料|ざいりょう}を{覚|おぼ}えているかもしれない。"]],next:"s2"},
+ s2:{tag:"8:30",place:"Market Gate",pj:"{市場|いちば}の{入口|いりぐち}",bg:"market",who:[["kai",44,24],["nb",96,24]],
+  pre:[["n","{市場|いちば}の{入口|いりぐち}で、{近所|きんじょ}の Ms. Brown に{会|あ}った。"],["nb","Good morning, Kai! Hello, {name}.","おはよう、Kai。こんにちは、{name}。"],["nb","What are you doing today?","{今日|きょう}は{何|なに}をしているの？"]],
+  key:{g:["{現在進行形|げんざいしんこうけい}（I am ～ing）","prog"],en:"I'm helping Kai.",ja:"{私|わたし}は Kai を{手伝|てつだ}っています。",must:/ing\b/,ok:/^(i am|i'm) helping (kai|him)( today)?$|^(i am|i'm) shopping with (kai|him)( today)?$|^(we are|we're) shopping( for dinner)?( today)?$/,tiles:["I'm","helping","Kai"],ex:["help"],end:"."},
+  post:[["nb","That's nice! Kai is a good cook.","それはいいね！ Kai は{料理|りょうり}が{上手|じょうず}なのよ。"],["nb","I bought fish here yesterday. It was good.","きのう、ここで{魚|さかな}を{買|か}ったの。おいしかったよ。"],["nb","Have a nice day!","よい{一日|いちにち}を！"]],next:"s3"},
+ s3:{tag:"8:40",place:"Market Square",pj:"{市場|いちば}の{広場|ひろば}",bg:"square",who:[["kai",96,24]],
+  pre:[["kai","Wow, the market is busy today.","わあ、{今日|きょう}の{市場|いちば}はにぎやかだな。"],["kai","We need vegetables, fish and bread.","{野菜|やさい}と{魚|さかな}とパンがいるんだ。"],["kai","Can you help me?","{手伝|てつだ}ってくれる？"]],
+  key:{g:["can（～できる）","can"],en:"Yes, I can help you.",ja:"はい、{手伝|てつだ}えます。",must:/\bcan\b/,ok:/^((yes|sure|of course|ok|okay) )?i can help( you)?( kai)?$|^(yes|sure|of course) i can$/,tiles:["Yes","I","can","help","you"],ex:["am"],end:"."},
+  post:[["kai","Thank you! I'll buy the rice.","ありがとう！ ぼくは{米|こめ}を{買|か}うよ。"],["kai","I came here last Sunday. The shopkeepers know me.","{先週|せんしゅう}の{日曜日|にちようび}もここに{来|き}たんだ。{店|みせ}の{人|ひと}は、ぼくを{知|し}っているよ。"],["kai","You can ask them.","{店|みせ}の{人|ひと}に{聞|き}いてみて。"],["n","{店|みせ}の{人|ひと}を{呼|よ}ぶときは Excuse me.、ほしい{物|もの}をていねいに{頼|たの}むときは Can I have ～, please?、いらないときは No, thank you. と{言|い}う。"]],next:"map"},
+ s4:{tag:"9:00",place:"Vegetable Stall",pj:"{野菜|やさい}の{店|みせ}",bg:"veg",who:[["hill",100,14]],clue:"veg",
+  pre:[["n","{野菜|やさい}の{店|みせ}。「Excuse me.」と{声|こえ}をかけて、Kai の{友達|ともだち}だと{伝|つた}えた。"],["hill","Oh, Kai's friend! He bought three onions last Sunday.","あら、Kai のお{友達|ともだち}！ Kai は{先週|せんしゅう}の{日曜日|にちようび}、たまねぎを 3 つ{買|か}ったよ。"],["hill","What can I get you today?","{今日|きょう}は{何|なに}にしますか。"]],
+  key:{g:["{助動詞|じょどうし} Can I ～?（ていねいに{頼|たの}む）","modal"],en:"Can I have three onions, please?",ja:"たまねぎを 3 つください。",must:/\b(can|could|may)\b/,ok:/^(excuse me )?(please (can|could|may) i (have|get) three onions|(can|could|may) i (have|get) three onions( please)?)$/,tiles:["Can","I","have","three","onions","please"],ex:["do"],end:"?"},
+  post:[["hill","Sure! Here you are.","もちろん！ はい、どうぞ。"],["hill","He bought two carrots too. Here.","にんじんも 2 {本|ほん}{買|か}ったよ。はい。"],["hill","Say hello to Kai!","Kai によろしくね！"],["n","🥕 お{金|かね}を{払|はら}って、{野菜|やさい}を{受|う}け{取|と}った。"]],next:"map"},
+ s5:{tag:"9:15",place:"Fish Shop",pj:"{魚|さかな}の{店|みせ}",bg:"fish",who:[["reed",40,14]],clue:"fish",
+  pre:[["n","{魚|さかな}の{店|みせ}。「Excuse me.」と{声|こえ}をかけて、Kai の{友達|ともだち}だと{伝|つた}えた。"],["reed","Hello! Kai bought white fish last Sunday.","やあ！ Kai は{先週|せんしゅう}の{日曜日|にちようび}、{白身|しろみ}の{魚|さかな}を{買|か}ったよ。"],["reed","This fish is fresh today. Do you want it?","{今日|きょう}は、この{魚|さかな}が{新鮮|しんせん}だよ。これにする？"]],
+  key:{g:["{助動詞|じょどうし} will（I'll ～：その{場|ば}で{決|き}める）","modal"],en:"I'll take it.",ja:"それをください（それにします）。",must:/\b(will|i'll)\b/,ok:/^(yes )?(ok |okay )?(i will|i'll|ill) (take|have|buy) (it|this|that|this one|that one|this fish|that fish|the fish|the white fish)( please)?( thank you)?$/,tiles:["I'll","take","it"],ex:["took"],end:"."},
+  post:[["reed","Thank you! Here you are.","ありがとう！ はい、どうぞ。"],["reed","Fish curry? You will like it!","{魚|さかな}のカレー？ きっと{気|き}に{入|い}るよ！"],["n","🐟 お{金|かね}を{払|はら}って、{魚|さかな}を{受|う}け{取|と}った。"]],next:"map"},
+ s6:{tag:"9:30",place:"Bakery",pj:"パン{屋|や}",bg:"bakery",who:[["baker",100,14]],clue:"bread",
+  pre:[["baker","Hello again, {name}! Are you shopping for Kai?","また{会|あ}ったね、{name}！ Kai の{買|か}い{物|もの}をしているの？"],["baker","Kai always brings a list. Where is it?","Kai はいつもメモを{持|も}ってくるよ。メモはどこ？"]],
+  key:{g:["{過去形|かこけい}の{否定文|ひていぶん}（didn't）","past2"],en:"He didn't bring it today.",ja:"{今日|きょう}、Kai はそれを{持|も}ってきませんでした。",must:/\b(didn't|didnt|did not|lost)\b/,ok:/^(no )?(he|kai) (didn't|didnt|did not) (bring|have) (it|his list|the list|a list)( today)?$|^(no )?(he|kai) lost (it|his list|the list)$/,tiles:["He","didn't","bring","it","today"],ex:["brought"],end:"."},
+  post:[["baker","Oh! No problem. I remember.","あら！ {大丈夫|だいじょうぶ}。{私|わたし}が{覚|おぼ}えているよ。"],["baker","He bought four rolls last Sunday. Here you are.","{先週|せんしゅう}の{日曜日|にちようび}は、ロールパンを 4 つ{買|か}ったよ。はい、どうぞ。"],["baker","And this is for Milo.","それから、これは Milo に。"],["n","🍞 パンを{買|か}った。ケーキもすすめられたが、「No, thank you.」とていねいに{断|ことわ}った。"]],next:"map"},
+ s7:{tag:"17:30",place:"Kai's Kitchen",pj:"{夕方|ゆうがた}の{台所|だいどころ}",bg:"kitchen2",who:[["kai",44,24],["gp",100,22],["dog",88,76]],
+  pre:[["n","{夕方|ゆうがた}。Kai の{家|いえ}の{台所|だいどころ}。カレーのいいにおいがする。"],["kai","The curry is ready! Thank you for your help.","カレーができたよ！ {手伝|てつだ}ってくれてありがとう。"],["gp","It smells good! What were you doing this morning?","いいにおいだ！ {今朝|けさ}は{何|なに}をしていたんだい？"]],
+  key:{g:["{過去進行形|かこしんこうけい}（was ～ing）","pastprog"],en:"I was shopping with Kai.",ja:"{私|わたし}は Kai と{買|か}い{物|もの}をしていました。",must:/\b(was|were)\b.*ing\b/,ok:/^(i was|we were) shopping( with kai( at the market)?| at the market( with kai)?)?( this morning)?$|^i was helping kai( at the market)?( this morning)?$/,tiles:["I","was","shopping","with","Kai"],ex:["shop"],end:"."},
+  post:[["gp","Good job! Kai's curry is very good.","よくやったね！ Kai のカレーは、とてもおいしいんだ。"],["kai","Look! I found my list. Milo was sleeping on it!","{見|み}て！ メモを{見|み}つけたよ。Milo がその{上|うえ}で{寝|ね}ていたんだ！"],["n","みんなで{笑|わら}った。{魚|さかな}のカレーは、とてもおいしかった。"],["kai","It was a good day. Thank you, {name}!","いい{一日|いちにち}だったよ。ありがとう、{name}！"]],next:"end"}
+}};
+/* 第2話：A2 までの台本（同じ話・同じ場所。相手のせりふと鍵の英文が変わる） */
+var EP2_A2={
+ s1:{pre:[["n","{次|つぎ}の{日|ひ}の{朝|あさ}。Kai の{家|いえ}の{台所|だいどころ}。"],["kai","Good morning, {name}!","おはよう、{name}！"],["n","Kai が、{何|なに}かを{探|さが}している。{何|なに}をしているのか、{聞|き}いてみよう。"]],
+  key:{g:["{現在進行形|げんざいしんこうけい}の{疑問文|ぎもんぶん}（What are you ～ing?）","prog"],en:"What are you doing?",ja:"{何|なに}をしているのですか。",must:/\b(doing|looking)\b/,ok:/^(good morning )?(kai )?what are you (doing( now)?|looking for)( kai)?$/,tiles:["What","are","you","doing"],ex:["do"],end:"?"},
+  post:[["kai","I'm looking for my shopping list.","{買|か}い{物|もの}のメモを{探|さが}しているんだ。"],["kai","I wrote it last night. But I can't find it!","きのうの{夜|よる}に{書|か}いたんだ。でも、{見|み}つからない！"],["kai","Today is Sunday. I will make fish curry.","{今日|きょう}は{日曜日|にちようび}。{魚|さかな}のカレーを{作|つく}るよ。"],["kai","Let's go to the market.","{市場|いちば}に{行|い}こう。"],["kai","The shopkeepers can help us.","{店|みせ}の{人|ひと}が{助|たす}けてくれるよ。"],["n","Kai は{毎週|まいしゅう}{日曜日|にちようび}に、{家族|かぞく}の{夕食|ゆうしょく}を{作|つく}る。{店|みせ}の{人|ひと}が、いつもの{材料|ざいりょう}を{覚|おぼ}えているかもしれない。"]]},
+ s2:{pre:[["n","{市場|いちば}の{入口|いりぐち}で、{近所|きんじょ}の Ms. Brown に{会|あ}った。"],["nb","Good morning, Kai! Hello, {name}.","おはよう、Kai。こんにちは、{name}。"],["nb","What did you do yesterday?","きのうは{何|なに}をしたの？"]],
+  key:{g:["{過去形|かこけい}（go → went）","past1"],en:"We went to the lake.",ja:"{私|わたし}たちは{湖|みずうみ}に{行|い}きました。",must:/\bwent\b/,ok:/^(yesterday )?(we|i|kai and i) went to the lake( with kai)?( yesterday)?$/,tiles:["We","went","to","the","lake"],ex:["go"],end:"."},
+  post:[["nb","Oh, the lake! It is beautiful.","あら、{湖|みずうみ}！ きれいな{所|ところ}よね。"],["nb","I bought fish here yesterday. It was good.","きのう、ここで{魚|さかな}を{買|か}ったの。おいしかったよ。"],["nb","Have a nice day!","よい{一日|いちにち}を！"]]},
+ s3:{pre:[["kai","The market is busy today.","{今日|きょう}の{市場|いちば}はにぎやかだな。"],["kai","What was on my list? Onions? Fish? Hmm.","メモに{何|なに}を{書|か}いたかな。たまねぎ？ {魚|さかな}？ うーん。"],["n","Kai は{先週|せんしゅう}の{日曜日|にちようび}も、ここで{買|か}い{物|もの}をした。{店|みせ}の{人|ひと}に{聞|き}くとよさそうだ。そう{提案|ていあん}しよう。"]],
+  key:{g:["{助動詞|じょどうし} should（～したほうがいい）","modal"],en:"We should ask the shopkeepers.",ja:"{店|みせ}の{人|ひと}に{聞|き}いたほうがいいです。",must:/\bshould\b/,ok:/^(kai )?(we|you) should ask the (shopkeepers|shop people|shop owners|shop staff|people (at|in) the (shops|market))$/,tiles:["We","should","ask","the","shopkeepers"],ex:["to"],end:"."},
+  post:[["kai","Good idea! I came here last Sunday.","いい{考|かんが}え！ {先週|せんしゅう}の{日曜日|にちようび}もここに{来|き}たんだ。"],["kai","I'll buy the rice. Can you go to the shops?","ぼくは{米|こめ}を{買|か}うよ。{店|みせ}を{回|まわ}ってくれる？"],["n","{店|みせ}の{人|ひと}を{呼|よ}ぶときは Excuse me.、ほしい{物|もの}をていねいに{頼|たの}むときは Can I have ～, please? や May I have ～?、いらないときは No, thank you. と{言|い}う。"]]},
+ s4:{pre:[["n","{野菜|やさい}の{店|みせ}。「Excuse me.」と{声|こえ}をかけた。"],["hill","Good morning! Can I help you?","おはよう！ {何|なに}かお{探|さが}しですか。"],["n","Kai が{先週|せんしゅう}の{日曜日|にちようび}に{何|なに}を{買|か}ったか、{聞|き}いてみよう。"]],
+  key:{g:["{過去形|かこけい}の{疑問文|ぎもんぶん}（What did ～?）","past2"],en:"What did Kai buy last Sunday?",ja:"Kai は{先週|せんしゅう}の{日曜日|にちようび}に{何|なに}を{買|か}いましたか。",must:/\bdid\b.*\bbuy\b/,ok:/^(excuse me )?what did kai buy (here )?(last sunday|last week)( here)?$/,tiles:["What","did","Kai","buy","last","Sunday"],ex:["bought"],end:"?"},
+  post:[["hill","Kai? He bought three onions and two carrots.","Kai？ たまねぎを 3 つと、にんじんを 2 {本|ほん}{買|か}ったよ。"],["hill","He didn't buy potatoes.","じゃがいもは{買|か}わなかったよ。"],["hill","Here you are. Say hello to Kai!","はい、どうぞ。Kai によろしくね！"],["n","🥕 お{金|かね}を{払|はら}って、{野菜|やさい}を{受|う}け{取|と}った。"]]},
+ s5:{pre:[["n","{魚|さかな}の{店|みせ}。「Excuse me.」と{声|こえ}をかけた。"],["reed","Hello! Oh, I saw you at the lake yesterday.","やあ！ おや、きのう{湖|みずうみ}で{君|きみ}を{見|み}たよ。"],["reed","What were you doing there?","あそこで{何|なに}をしていたの？"]],
+  key:{g:["{過去進行形|かこしんこうけい}（was ～ing）","pastprog"],en:"I was looking for Milo.",ja:"{私|わたし}は Milo を{探|さが}していました。",must:/\b(was|were)\b.*ing\b/,ok:/^(i was|we were) looking for (milo|kai's dog|a dog|a (small |little )?brown dog)( there| at the lake)?( yesterday)?$/,tiles:["I","was","looking","for","Milo"],ex:["look"],end:"."},
+  post:[["reed","Ah, Kai's dog! He is a good dog.","ああ、Kai の{犬|いぬ}か！ いい{犬|いぬ}だよね。"],["reed","Kai bought white fish last Sunday. Here you are.","Kai は{先週|せんしゅう}の{日曜日|にちようび}、{白身|しろみ}の{魚|さかな}を{買|か}ったよ。はい、どうぞ。"],["reed","Fish curry? You will like it!","{魚|さかな}のカレー？ きっと{気|き}に{入|い}るよ！"],["n","🐟 お{金|かね}を{払|はら}って、{魚|さかな}を{受|う}け{取|と}った。"]]},
+ s6:{pre:[["baker","Hello again, {name}! Are you shopping for Kai?","また{会|あ}ったね、{name}！ Kai の{買|か}い{物|もの}をしているの？"],["baker","He bought four rolls last Sunday.","{先週|せんしゅう}の{日曜日|にちようび}は、ロールパンを 4 つ{買|か}ったよ。"],["n","{同|おな}じパンを 4 つ、ていねいに{頼|たの}もう。May I ～? は、Can I ～? よりていねいな{言|い}い{方|かた}。"]],
+  key:{g:["{助動詞|じょどうし} May I ～?（ていねいに{頼|たの}む）","modal"],en:"May I have four rolls, please?",ja:"ロールパンを 4 つください。",must:/\b(may|can|could)\b/,ok:/^(excuse me )?(please (may|can|could) i (have|get) four (bread )?rolls|(may|can|could) i (have|get) four (bread )?rolls( please)?)$/,tiles:["May","I","have","four","rolls","please"],ex:["am"],end:"?"},
+  post:[["baker","Of course! Here you are.","もちろん！ はい、どうぞ。"],["baker","And this is for Milo.","それから、これは Milo に。"],["n","🍞 パンを{買|か}った。ケーキもすすめられたが、「No, thank you.」とていねいに{断|ことわ}った。"]]},
+ s7:{pre:[["n","{夕方|ゆうがた}。Kai の{家|いえ}の{台所|だいどころ}。カレーのいいにおいがする。"],["kai","The curry is ready! Thank you for your help.","カレーができたよ！ {手伝|てつだ}ってくれてありがとう。"],["gp","It smells good! What did you buy today?","いいにおいだ！ {今日|きょう}は{何|なに}を{買|か}ったんだい？"]],
+  key:{g:["{過去形|かこけい}（buy → bought）","past1"],en:"We bought vegetables, fish and bread.",ja:"{私|わたし}たちは{野菜|やさい}と{魚|さかな}とパンを{買|か}いました。",must:/\bbought\b/,ok:/^(?!.*\b(vegetables|onions|carrots|fish|bread|rolls)\b.*\b\1\b)(today )?(we|i) bought (vegetables|onions|carrots|fish|bread|rolls) (and )?(vegetables|onions|carrots|fish|bread|rolls) and (vegetables|onions|carrots|fish|bread|rolls)( today| at the market)?$/,tiles:["We","bought","vegetables","fish","and","bread"],ex:["buy"],end:"."},
+  post:[["gp","Wonderful! Kai's fish curry is very good.","すばらしい！ Kai の{魚|さかな}のカレーは、とてもおいしいんだ。"],["kai","Look! I found my list. Milo was sleeping on it!","{見|み}て！ メモを{見|み}つけたよ。Milo がその{上|うえ}で{寝|ね}ていたんだ！"],["kai","I was looking for it all morning!","{朝|あさ}からずっと{探|さが}していたのに！"],["n","みんなで{笑|わら}った。{魚|さかな}のカレーは、とてもおいしかった。"],["kai","Let's go to the market again next Sunday!","{次|つぎ}の{日曜日|にちようび}も、いっしょに{市場|いちば}へ{行|い}こう！"]]}
+};
+/* 話ごとの地図・終わりの画面・タイトルの絵 */
+EP1.map={title:"{町|まち}の{地図|ちず}：どこへ{行|い}く？",label:"{手|て}がかり",items:[["bread","🍞","パン"],["lake","🗺","{湖|みずうみ}にいるらしい"]],places:PLACES,
+ /* gates：その場所に、まだ入れない理由。[足りない持ち物, 理由と次にすること] を上から順に見て、足りない物が全部ない行の文を出す */
+ gates:{s6:[[["bread","lake"],"{湖|みずうみ}へ{行|い}く{道|みち}は、まだ{分|わ}からない。{町|まち}の{人|ひと}に{聞|き}いてみよう。パン{屋|や}か{図書館|としょかん}へ。"],[["lake"],"{湖|みずうみ}へ{行|い}く{道|みち}は、まだ{分|わ}からない。{図書館|としょかん}で{聞|き}いてみよう。"],[["bread"],"Milo は{湖|みずうみ}にいるらしい。でも、{呼|よ}ぶための{好|す}きな{物|もの}がない。{先|さき}にパン{屋|や}へ{行|い}こう。"]]},
+ toasts:{s6:"{手|て}がかりがそろった！ {湖|みずうみ}へ{行|い}こう"},fin:"s7",finLabel:"{夕方|ゆうがた}の{湖|みずうみ}へ"};
+EP1.end={msg:"Milo が{見|み}つかった。あなたは{英語|えいご}で 7 つの{文|ぶん}を{言|い}えた。",next:["Episode 2 : The Morning Market","{次回|じかい}：{朝|あさ}の{市場|いちば}。Kai と{買|か}い{物|もの}に{行|い}くと、また{小|ちい}さな{事件|じけん}が……"]};
+EP1.cover=["sunset",[["kai",44,24],["dog",100,72]]];
+EP2.map={title:"{市場|いちば}の{地図|ちず}：どの{店|みせ}へ{行|い}く？",label:"{材料|ざいりょう}",items:[["veg","🥕","{野菜|やさい}"],["fish","🐟","{魚|さかな}"],["bread","🍞","パン"]],places:[["s4","🥕","Vegetable Stall","{野菜|やさい}の{店|みせ}"],["s5","🐟","Fish Shop","{魚|さかな}の{店|みせ}"],["s6","🥖","Bakery","パン{屋|や}"]],
+ gates:{s5:[[["veg"],"{魚|さかな}の{店|みせ}は、まだ{開|あ}いていない。{先|さき}に{野菜|やさい}の{店|みせ}へ{行|い}こう。"]],
+  s6:[[["veg"],"パンは、まだ{焼|や}けていない。{先|さき}に{野菜|やさい}の{店|みせ}へ{行|い}こう。"],[["fish"],"パンは、もうすぐ{焼|や}ける。{店|みせ}の{前|まえ}は{人|ひと}でいっぱいだ。{先|さき}に{魚|さかな}の{店|みせ}へ{行|い}こう。"]]},
+ toasts:{s5:"{魚|さかな}の{店|みせ}が{開|あ}いた！",s6:"パンが{焼|や}けた！ パン{屋|や}へ{行|い}こう"},fin:"s7",finLabel:"Kai の{家|いえ}の{台所|だいどころ}へ"};
+EP2.lockMsg="{第|だい}1{話|わ}をクリアすると、{市場|いちば}へ{行|い}けます。まず、{湖|みずうみ}の{町|まち}で Milo を{探|さが}そう。";
+EP2.end={msg:"{魚|さかな}のカレーができて、なくしたメモも{見|み}つかった。あなたは{英語|えいご}で 7 つの{文|ぶん}を{言|い}えた。",next:["Episode 3 : The Old Map","{次回|じかい}：{古|ふる}い{地図|ちず}（{準備中|じゅんびちゅう}）"]};
+EP2.cover=["market",[["kai",44,24]]];
+var EPD={1:{d:EP1,a2:EP1_A2},2:{d:EP2,a2:EP2_A2}};
+function epd(n){return EPD[n||S.ep]||EPD[1];}
+function epOpen(n){return !!EPD[n]&&(n===1||tchOn()||!!(S.fin&&S.fin[n-1]));}
+function gateMsg(id){if(tchOn())return null;var g=epd().d.map.gates[id],i;if(!g)return null;for(i=0;i<g.length;i++)if(g[i][0].every(function(k){return !S.clue[k];}))return g[i][1];return null;}
+function selEp(){var n=T.selEp||S.ep;return epOpen(n)?n:S.ep;}
+function epStarted(n){return n===S.ep?!!S.at:!!(S.park[n]&&S.park[n].at);}
+/* 話を切りかえる：今の話の進み具合（どの場面か・行った場所・持ち物）をしまって、えらんだ話の分を出す。使える言葉と Lv は、話をまたいで続く */
+function epSwitch(n){n=+n;if(n===S.ep||!EPD[n])return;S.park[S.ep]={at:S.at,sc:S.sc,li:S.li,phase:S.phase,done:S.done,clue:S.clue};
+ var p=S.park[n]||{};delete S.park[n];S.at=p.at||"";S.sc=p.sc||null;S.li=p.li||0;S.phase=p.phase||"pre";S.done=p.done||{};S.clue=p.clue||{};S.ep=n;T.pool=[];}
 var CALL=[
  ["もしもし、{着|つ}いた？",["{着|つ}いたよ！","うん、{今|いま}{着|つ}いたところ。"]],
  ["{長|なが}い{旅|たび}だったね。{英語|えいご}、{大丈夫|だいじょうぶ}そう？",["がんばってみる。","ちょっとドキドキしてる。"]],
  ["あなたなら{大丈夫|だいじょうぶ}。Kai くんによろしくね。",["{楽|たの}しんでくるよ。じゃあね！"]]];
 
 /* ---------- 英語の読みがな（カタカナ） ---------- */
-var QK={a:"ア",am:"アム",and:"アンド",are:"アー",at:"アット",bakery:"ベイカリー",beautiful:"ビューティフル",big:"ビッグ",bread:"ブレッド",brown:"ブラウン",bus:"バス",can:"キャン","do":"ドゥ",dog:"ドッグ",episode:"エピソード","for":"フォー",friend:"フレンド",friends:"フレンズ",from:"フロム",gate:"ゲイト",glad:"グラッド",go:"ゴー",good:"グッド",grandfather:"グランドファーザー",he:"ヒー",hello:"ハロー",here:"ヒア",hi:"ハイ",house:"ハウス",hungry:"ハングリー",i:"アイ","i'll":"アイル","i'm":"アイム","in":"イン",is:"イズ","isn't":"イズント","it's":"イッツ",japan:"ジャパン",kai:"カイ","kai's":"カイズ",know:"ノウ",lake:"レイク","let's":"レッツ",library:"ライブラリー",like:"ライク",likes:"ライクス",look:"ルック",market:"マーケット",maybe:"メイビー",meet:"ミート",milo:"マイロ",morning:"モーニング",my:"マイ",nice:"ナイス",no:"ノー",not:"ノット",oh:"オー",open:"オープン",road:"ロード",school:"スクール",see:"シー",small:"スモール",stop:"ストップ",sunset:"サンセット",thank:"サンク",the:"ザ",there:"ゼア",think:"シンク","this":"ディス",to:"トゥ",today:"トゥデイ",town:"タウン",we:"ウィー",welcome:"ウェルカム",where:"ウェア",window:"ウィンドウ",yes:"イエス",you:"ユー",your:"ユア",ms:"ミズ",emma:"エマ",grandpa:"グランパ",baker:"ベイカー",near:"ニア",far:"ファー",came:"ケイム",when:"ウェン",did:"ディッド",come:"カム","new":"ニュー",zealand:"ジーランド",what:"ワット",color:"カラー",run:"ラン",fast:"ファスト",yesterday:"イエスタデイ",ate:"エイト",some:"サム","didn't":"ディドント",but:"バット",right:"ライト",behind:"ビハインド",by:"バイ",water:"ウォーター",help:"ヘルプ",under:"アンダー",that:"ザット",tree:"ツリー",how:"ハウ",was:"ワズ",first:"ファースト",day:"デイ",fun:"ファン",many:"メニー",places:"プレイシズ",tomorrow:"トゥモロー",it:"イット",our:"アワー",of:"オブ"};
+var QK={a:"ア",am:"アム",and:"アンド",are:"アー",at:"アット",bakery:"ベイカリー",beautiful:"ビューティフル",big:"ビッグ",bread:"ブレッド",brown:"ブラウン",bus:"バス",can:"キャン","do":"ドゥ",dog:"ドッグ",episode:"エピソード","for":"フォー",friend:"フレンド",friends:"フレンズ",from:"フロム",gate:"ゲイト",glad:"グラッド",go:"ゴー",good:"グッド",grandfather:"グランドファーザー",he:"ヒー",hello:"ハロー",here:"ヒア",hi:"ハイ",house:"ハウス",hungry:"ハングリー",i:"アイ","i'll":"アイル","i'm":"アイム","in":"イン",is:"イズ","isn't":"イズント","it's":"イッツ",japan:"ジャパン",kai:"カイ","kai's":"カイズ",know:"ノウ",lake:"レイク","let's":"レッツ",library:"ライブラリー",like:"ライク",likes:"ライクス",look:"ルック",market:"マーケット",maybe:"メイビー",meet:"ミート",milo:"マイロ",morning:"モーニング",my:"マイ",nice:"ナイス",no:"ノー",not:"ノット",oh:"オー",open:"オープン",road:"ロード",school:"スクール",see:"シー",small:"スモール",stop:"ストップ",sunset:"サンセット",thank:"サンク",the:"ザ",there:"ゼア",think:"シンク","this":"ディス",to:"トゥ",today:"トゥデイ",town:"タウン",we:"ウィー",welcome:"ウェルカム",where:"ウェア",window:"ウィンドウ",yes:"イエス",you:"ユー",your:"ユア",ms:"ミズ",emma:"エマ",grandpa:"グランパ",baker:"ベイカー",near:"ニア",far:"ファー",came:"ケイム",when:"ウェン",did:"ディッド",come:"カム","new":"ニュー",zealand:"ジーランド",what:"ワット",color:"カラー",run:"ラン",fast:"ファスト",yesterday:"イエスタデイ",ate:"エイト",some:"サム","didn't":"ディドント",but:"バット",right:"ライト",behind:"ビハインド",by:"バイ",water:"ウォーター",help:"ヘルプ",under:"アンダー",that:"ザット",tree:"ツリー",how:"ハウ",was:"ワズ",first:"ファースト",day:"デイ",fun:"ファン",many:"メニー",places:"プレイシズ",tomorrow:"トゥモロー",it:"イット",our:"アワー",of:"オブ",
+ /* v0.3：第2話の言葉 */
+ again:"アゲン",ah:"アー",all:"オール",always:"オールウェイズ",ask:"アスク",bought:"ボート",bring:"ブリング",brings:"ブリングズ",brought:"ブロート",busy:"ビジー",buy:"バイ","can't":"キャント",carrots:"キャロッツ",cook:"クック",course:"コース",curry:"カリー",dinner:"ディナー",doing:"ドゥーイング",excuse:"エクスキューズ",find:"ファインド",fish:"フィッシュ",found:"ファウンド",four:"フォー",fresh:"フレッシュ",get:"ゲット",have:"ハブ",helping:"ヘルピング",hill:"ヒル",hmm:"フーム",idea:"アイディア",job:"ジョブ",kitchen:"キッチン",last:"ラスト",list:"リスト",looking:"ルッキング",make:"メイク",may:"メイ",me:"ミー",mr:"ミスター",need:"ニード",next:"ネクスト",night:"ナイト",on:"オン",onions:"アニオンズ",people:"ピープル",please:"プリーズ",potatoes:"ポテイトウズ",problem:"プロブレム",ready:"レディ",reed:"リード",remember:"リメンバー",rice:"ライス",rolls:"ロールズ",saw:"ソー",say:"セイ",shop:"ショップ",shopkeepers:"ショップキーパーズ",shopping:"ショッピング",shops:"ショップス",should:"シュッド",sleep:"スリープ",sleeping:"スリーピング",slept:"スレプト",smells:"スメルズ",square:"スクエア",stall:"ストール",sunday:"サンデイ",sundays:"サンデイズ",sure:"シュア",take:"テイク","that's":"ザッツ",them:"ゼム",three:"スリー",too:"トゥー",took:"トゥック",two:"トゥー",us:"アス",vegetable:"ベジタブル",vegetables:"ベジタブルズ",very:"ベリー",want:"ウォント",well:"ウェル",went:"ウェント",were:"ワー",white:"ワイト",will:"ウィル","with":"ウィズ",wonderful:"ワンダフル",wow:"ワウ",wrote:"ロウト"};
 /* 英語を出す。設定「英語にカタカナ」が ON なら、単語の上にカタカナを付ける */
 function EN(t){t=String(t);if(!S.set.kana)return h(t);
  return t.split(/(\s+)/).map(function(w){if(!w||/^\s+$/.test(w))return w;var k=w.toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z]+|[^a-z']+$/g,"").replace(/'+$/,""),r=QK[k];return r?"<ruby>"+h(w)+"<rt>"+r+"</rt></ruby>":h(w);}).join("");}
@@ -412,7 +559,7 @@ function nameNote(){var raw=String(S.name||"").trim(),en=nameEn(raw);
  return J("{英語|えいご}では「")+h(en)+J("」と{呼|よ}ばれます。");}
 function fill(t){return String(t).replace(/\{name\}/g,nm());}
 function norm(t){t=String(t||"");try{t=t.normalize("NFKC");}catch(e){}return t.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
-function clues(){return (S.clue.bread?1:0)+(S.clue.lake?1:0);}
+function clues(){var n=0;epd().d.map.items.forEach(function(i){if(S.clue[i[0]])n++;});return n;}
 function toast(t){var o=$(".toast");if(o)o.remove();var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
 
 /* ---------- 画面 ---------- */
@@ -424,7 +571,7 @@ function hud(){if(!S.av)return "";
 function pauseHtml(){return '<div class="pov" role="dialog" aria-modal="true" aria-label="保存して中断"><div class="card povc"><h2>💾 '+J("ここで{中断|ちゅうだん}しますか")+'</h2><div class="dim">'+J("ここまでの{話|はなし}を{保存|ほぞん}します。{次|つぎ}は「{続|つづ}きから」で、ここから{始|はじ}められます。")+'</div>'+
  '<div class="povb"><button class="b go" data-a="pauseyes">'+J("はい、{保存|ほぞん}して{中断|ちゅうだん}する")+'</button><button class="b" data-a="pauseno">'+J("いいえ、{続|つづ}ける")+'</button>'+(recallList().length?'<button class="b" data-a="recall">💭 '+J("これまでの{話|はなし}を{思|おも}い{出|だ}す")+'</button>':"")+'</div></div></div>';}
 /* 思い出す：言えた文を、場面ごとに「相手 → 自分 → 相手の返事」の吹き出しで並べる */
-function recallList(){var idx={},out=[];(S.log||[]).forEach(function(e){if(e.ep!==1||!EP1.scenes[e.sc])return;if(idx[e.sc]==null){idx[e.sc]=out.length;out.push(e);}else out[idx[e.sc]]=e;});return out;}
+function recallList(ep){ep=ep||S.ep;var idx={},out=[],sc=epd(ep).d.scenes;(S.log||[]).forEach(function(e){if(e.ep!==ep||!sc[e.sc])return;if(idx[e.sc]==null){idx[e.sc]=out.length;out.push(e);}else out[idx[e.sc]]=e;});return out;}
 function vRecall(){var list=recallList(),n=0,me=h(nm());
  var bub=function(cls,who,en,ja,v){n++;return '<button class="rb '+cls+'" data-a="rsay" data-t="'+h(en)+'" data-w="'+v+'" data-i="'+n+'"><span class="rbw">'+who+'</span><span class="en">'+EN(en)+'</span>'+(S.set.ja&&ja?'<span class="ja">'+J(ja)+'</span>':"")+'</button>';};
  var body=list.map(function(e){var sc=scn(e.sc),q=null,a=null;(sc.pre||[]).forEach(function(l){if(l[0]!=="n")q=l;});(sc.post||[]).some(function(l){if(l[0]!=="n"){a=l;return true;}return false;});
@@ -433,7 +580,7 @@ function vRecall(){var list=recallList(),n=0,me=h(nm());
   o+=bub("r",me,fill(sc.key.en),fill(sc.key.ja),"Y");
   if(a)o+=bub("l",h(NPC[a[0]].name),fill(a[1]),fill(a[2]),NPC[a[0]].v);
   return o;}).join("");
- return '<div class="rchead"><h1>💭 '+J("これまでの{話|はなし}")+'</h1><div class="dim sm">'+J("{吹|ふ}き{出|だ}しを{押|お}すと、{英語|えいご}が{聞|き}けます。")+'</div></div>'+
+ return '<div class="rchead"><h1>💭 '+J("これまでの{話|はなし}")+'</h1><div class="sm"><b>'+J("{第|だい}"+S.ep+"{話|わ}")+'</b> '+h(epd().d.title)+' ― '+J(epd().d.ja)+'</div><div class="dim sm">'+J("{吹|ふ}き{出|だ}しを{押|お}すと、{英語|えいご}が{聞|き}けます。")+'</div></div>'+
   '<div class="rcl" id="rcl">'+(body||'<div class="dim">'+J("まだ、{話|はな}した{文|ぶん}はありません。")+'</div>')+'</div>'+
   '<div class="ttbot rcbot"><div class="row" style="justify-content:center"><button class="b" data-a="rcall" id="rcall">'+J("{全部|ぜんぶ}{出|だ}す")+'</button><button class="b go" data-a="rcgo">▶ '+J(T.rcFrom==="pause"?"{話|はなし}にもどる":"{続|つづ}きへ")+'</button></div></div>';}
 /* 吹き出しを、1つずつ順に出す（タタタ…）。さわったら、全部出す */
@@ -463,13 +610,22 @@ function setCards(){var r=S.set.rate,fs=S.set.fs||1;
  '<div class="row" style="margin-top:.5rem"><button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+S.set.ja+'">'+J("{日本語|にほんご}を{出|だ}す")+'：'+(S.set.ja?"ON":"OFF")+'</button><button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+S.set.furi+'">'+J("ふりがな")+'：'+(S.set.furi?"ON":"OFF")+'</button><button class="b'+(S.set.kana?" on":"")+'" data-a="tkana" aria-pressed="'+!!S.set.kana+'">'+J("{英語|えいご}にカタカナ")+'：'+(S.set.kana?"ON":"OFF")+'</button></div><div class="dim sm" style="margin-top:.3rem">'+J("カタカナは{読|よ}み{方|かた}の{目安|めやす}です。{本当|ほんとう}の{音|おと}は 🔊 で{聞|き}きましょう。")+'</div></div>';}
 /* v0.2.7 これから作る話（枠だけ）。文法を順に学ぶ のステップと合わせる。題は仮 */
 var EPS=[[1,"The Lake Town","{湖|みずうみ}の{町|まち}",1],[2,"The Morning Market","{朝|あさ}の{市場|いちば}",0],[3,"The Old Map","{古|ふる}い{地図|ちず}",0],[4,"The Letter","とどいた{手紙|てがみ}",0],[5,"The Festival","{町|まち}の{祭|まつ}り",0],[6,"The Long Journey","{長|なが}い{旅|たび}",0],[7,"The Stranger","{知|し}らない{旅人|たびびと}",0],[8,"If I Could","もしも、できたら",0],[9,"Beyond the Lake","{湖|みずうみ}の{向|む}こうへ",0]];
-function epsCard(){return '<div class="card eps"><h2>'+J("{話|はなし}の{一覧|いちらん}")+'</h2><div class="epl">'+EPS.map(function(e){return '<div class="ep'+(e[3]?" on":"")+'"><span class="epn">'+J("{第|だい}")+e[0]+J("{話|わ}")+'</span><span class="ept"><b class="en">'+e[1]+'</b><br>'+J(e[2])+'</span><span class="eps2">'+(e[3]?(S.ended?"🏁 ":"")+'<b>'+recallList().length+' / 7</b>':'🔒 '+J("{準備中|じゅんびちゅう}"))+'</span></div>';}).join("")+'</div><div class="dim">'+J("{数字|すうじ}は、{言|い}えた{文|ぶん}の{数|かず}です。")+'</div><div class="dim">'+J("{話|はなし}は、「{文法|ぶんぽう}を{順|じゅん}に{学|まな}ぶ」のステップ 1〜9 と{同|おな}じ{順番|じゅんばん}で{進|すす}みます。")+'</div></div>';}
-function vTitle(){var go=(S.av?'<button class="b go" data-a="cont">▶ '+J("{続|つづ}きから")+'</button><button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button><button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>');
+/* v0.3：できている話は、押してえらべる（第2話は、第1話をクリアすると開く）。えらんだ話を、1組だけのボタン（続きから・はじめる）で始める */
+function epsCard(){var pick=!!S.av&&epOpen(2),sn=selEp();
+ return '<div class="card eps"><h2>'+J("{話|はなし}の{一覧|いちらん}")+'</h2><div class="epl">'+EPS.map(function(e){var n=e[0],made=!!EPD[n],open=made&&epOpen(n),sel=pick&&open&&sn===n;
+  var inner='<span class="epn">'+J("{第|だい}")+n+J("{話|わ}")+'</span><span class="ept"><b class="en">'+e[1]+'</b><br>'+J(e[2])+(made&&!open?'<br><span class="eplk">🔒 '+J("まだ{入|はい}れない：{第|だい}"+(n-1)+"{話|わ}をクリアすると{開|ひら}きます")+'</span>':"")+(sel?'<br><span class="epsl">▶ '+J("えらんでいます")+'</span>':"")+'</span>'+
+   '<span class="eps2">'+(open?(S.fin[n]?"🏁 ":"")+'<b>'+recallList(n).length+' / 7</b>':(made?"":'🔒 '+J("{準備中|じゅんびちゅう}")))+'</span>';
+  var cls="ep"+(open?" on":"")+(sel?" sel":"");
+  return pick&&open?'<button class="'+cls+'" data-a="epsel" data-v="'+n+'" aria-pressed="'+sel+'">'+inner+'</button>':(made&&!open?'<button class="'+cls+' lk" data-a="eplock" data-v="'+n+'">'+inner+'</button>'+(T.epMsg&&T.epLk===n?'<div class="gatebox" role="status" id="gatebox" style="margin:0"><b>🚧 '+J("まだ{入|はい}れない")+'</b><div>'+J(T.epMsg)+'</div></div>':""):'<div class="'+cls+'">'+inner+'</div>');}).join("")+'</div>'+
+  (pick?'<div>'+J("{話|はなし}を{押|お}してえらび、「▶」のボタンで{始|はじ}めます。")+'</div>':"")+
+  '<div class="dim">'+J("{数字|すうじ}は、{言|い}えた{文|ぶん}の{数|かず}です。")+'</div><div class="dim">'+J("{話|はなし}は、「{文法|ぶんぽう}を{順|じゅん}に{学|まな}ぶ」のステップ 1〜9 と{同|おな}じ{順番|じゅんばん}で{進|すす}みます。")+'</div></div>';}
+function vTitle(){var sn=selEp(),E=epd(sn).d,goT=epOpen(2)?J("{第|だい}"+sn+"{話|わ}")+'：'+J((sn===1&&!tchOn())||epStarted(sn)?"{続|つづ}きから":"はじめる"):J("{続|つづ}きから");
+ var go=(S.av?'<button class="b go" data-a="cont">▶ '+goT+'</button>'+(tchOn()?"":'<button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>')+'<button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>');
  return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div><span class="logo">Sunlit Quest</span><span class="ver">'+VERSION+'</span></div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
- '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap"><span class="tag">EPISODE 1</span>The Lake Town ― '+J(EP1.ja)+'</div></div></div>'+
+ '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap"><span class="tag">EPISODE '+E.no+'</span>'+h(E.title)+' ― '+J(E.ja)+'</div></div></div>'+
  '<div class="row ttgo" style="justify-content:center">'+go+'</div>'+
  (WEB&&!EMB?'<p style="text-align:center"><a href="./" style="color:var(--acc2)">◀ Sunlit Path '+J("にもどる")+'</a></p>':"")+
- '</div><div>'+epsCard()+nameCard()+'<h2 style="margin-top:.6rem">⚙ '+J("{設定|せってい}（あとで ⚙ からも{変|か}えられます）")+'</h2>'+setCards()+'</div></div>'+
+ '</div><div>'+epsCard()+nameCard()+'<h2 style="margin-top:.6rem">⚙ '+J("{設定|せってい}（あとで ⚙ からも{変|か}えられます）")+'</h2>'+setCards()+tchCard()+'</div></div>'+
  '<div class="ttbot"><div class="row" style="justify-content:center">'+go+'</div></div>'+
  '<p class="dim sm" style="text-align:center">Sunlit Quest '+VERSION+' ／ '+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad やスマホの{中|なか}だけに{残|のこ}ります。")+'</p>';}
 
@@ -640,21 +796,33 @@ function vScene(){var sc=cur(),right="";
  if(S.phase==="pre"||S.phase==="post"){var arr=sc[S.phase],l=arr[S.li];right=lineHtml(l)+'<div class="row" style="justify-content:flex-end"><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div>';}
  else if(S.phase==="key")right=keyHtml(sc);
  else right='<div class="keybox pop"><div class="ok">✔ '+J("{言|い}えた！")+'</div><div class="en">'+EN(sc.key.en)+'</div><div class="ja">'+J(sc.key.ja)+'</div>'+gramRow(sc.key)+'<div class="row" style="margin-top:.5rem"><button class="b" data-a="model">🔊</button><span class="sp" style="flex:1"></span><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div></div>';
- return hud()+'<div class="two"><div>'+stageHtml(sc)+'</div><div>'+right+'</div></div>';}
-function vMap(){var c=clues();
- return hud()+'<h2>🗺 '+J("{町|まち}の{地図|ちず}：どこへ{行|い}く？")+'</h2><div class="card"><div class="row"><span>'+J("{手|て}がかり")+' '+c+' / 2</span><span class="items">'+(S.clue.bread?'<span class="item">🍞 '+J("パン")+'</span>':"")+(S.clue.lake?'<span class="item">🗺 '+J("{湖|みずうみ}にいるらしい")+'</span>':"")+'</span></div></div>'+
- '<div class="map">'+PLACES.map(function(p){var done=!!S.done[p[0]],lock=p[0]==="s6"&&c<2;
-  return '<button class="b place'+(done?" on":"")+'" data-a="place" data-v="'+p[0]+'"'+(lock||done?" disabled":"")+'><span style="font-size:1.6rem">'+p[1]+'</span><b>'+h(p[2])+'</b><span class="dim">'+J(p[3])+'</span><span class="sm">'+(done?"✔ "+J("{行|い}った"):(lock?"🔒 "+J("{手|て}がかりを 2 つ{集|あつ}めよう"):"▶ "+J("{行|い}く")))+'</span></button>';}).join("")+'</div>'+
- (S.done.s4&&S.done.s5&&S.done.s6?'<div class="row" style="margin-top:.6rem"><button class="b go" data-a="place" data-v="s7">▶ '+J("{夕方|ゆうがた}の{湖|みずうみ}へ")+'</button></div>':"");}
-function vEnd(){return hud()+'<div class="card pop" style="text-align:center"><div class="sub dim">EPISODE 1 CLEAR</div><h1>The Lake Town</h1><p>'+J("Milo が{見|み}つかった。あなたは{英語|えいご}で 7 つの{文|ぶん}を{言|い}えた。")+'</p><div class="row" style="justify-content:center"><span class="lv" style="background:var(--key);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem">Lv '+lv()+'</span><span>📖 '+S.words.length+'</span></div></div>'+
- '<div class="card"><span class="tag" style="background:var(--acc2);color:#04241b;font-weight:700;border-radius:.3rem;padding:0 .4rem;font-size:.75rem">NEXT</span> <b>Episode 2 : The Morning Market</b><div class="dim">'+J("{次回|じかい}：{朝|あさ}の{市場|いちば}。Kai と{買|か}い{物|もの}に{行|い}くと、また{小|ちい}さな{事件|じけん}が……（{準備中|じゅんびちゅう}）")+'</div></div>'+
- '<div class="row" style="justify-content:center"><button class="b go" data-a="go" data-v="words">📖 '+J("{使|つか}える{言葉|ことば}を{見|み}る")+'</button><button class="b" data-a="again">'+J("もう{一度|いちど}、{第|だい}1{話|わ}を{遊|あそ}ぶ")+'</button></div>';}
+ return hud()+'<div class="two"><div>'+stageHtml(sc)+tchNav()+'</div><div>'+right+'</div></div>';}
+function tchNav(){if(!tchOn())return "";var ids=Object.keys(epd().d.scenes),i=ids.indexOf(S.sc);
+ return '<div class="row tchnav"><span class="tchtag">'+J("{先生用|せんせいよう}")+' '+(i+1)+' / '+ids.length+'</span><button class="b" data-a="tprev"'+(i<=0?" disabled":"")+'>◀ '+J("{前|まえ}の{場面|ばめん}")+'</button><button class="b" data-a="tnext"'+(i>=ids.length-1?" disabled":"")+'>'+J("{次|つぎ}の{場面|ばめん}")+' ▶</button>'+(S.phase==="key"?'<button class="b" data-a="tpass">✔ '+J("この{文|ぶん}を{言|い}えたことにする")+'</button>':"")+'</div>';}
+function tchBar(){return '<div class="tchbar" role="status"><b>🔧 '+J("{先生用|せんせいよう}モード")+'</b><span>'+J("{記録|きろく}は{残|のこ}りません")+'</span><span style="flex:1"></span><button class="b" data-a="tchoff">'+J("オフにする")+'</button></div>';}
+function tchCard(){var on=tchOn();
+ return '<div class="card tchc"><h2>'+J("{先生用|せんせいよう}")+'</h2>'+
+  (on?'<div>'+J("{先生用|せんせいよう}モードは ON です。オフにすると、{元|もと}の{進|すす}み{具合|ぐあい}にもどります。")+'</div><div class="row" style="margin-top:.4rem"><button class="b" data-a="tchoff">'+J("{先生用|せんせいよう}モードをオフにする")+'</button></div>'
+  :(T.tchAsk?'<div role="alertdialog" aria-label="先生用モードにしますか"><b>'+J("{先生用|せんせいよう}モードにしますか")+'</b><div class="dim">'+J("{全部|ぜんぶ}の{話|はなし}と{場面|ばめん}を{見|み}て{回|まわ}れます。このモードで{進|すす}めた{分|ぶん}は、{記録|きろく}に{残|のこ}りません。")+'</div><div class="row" style="margin-top:.4rem"><button class="b" data-a="tchyes">'+J("はい")+'</button><button class="b" data-a="tchno">'+J("いいえ")+'</button></div></div>'
+   :'<div class="dim">'+J("{先生|せんせい}が、{中身|なかみ}を{確|たし}かめるための{入口|いりぐち}です。")+'</div><div class="row" style="margin-top:.4rem"><button class="b" data-a="tchask">'+J("{先生用|せんせいよう}モード")+'</button></div>'))+'</div>';}
+function vMap(){var m=epd().d.map,c=clues(),tc=tchOn(),all=tc||m.places.every(function(p){return !!S.done[p[0]];});
+ return hud()+'<h2>🗺 '+J(m.title)+'</h2><div class="card"><div class="row"><span>'+J(m.label)+' '+c+' / '+m.items.length+'</span><span class="items">'+m.items.map(function(i){return S.clue[i[0]]?'<span class="item">'+i[1]+' '+J(i[2])+'</span>':"";}).join("")+'</span></div></div>'+
+ /* v0.3：まだ入れない場所も押せる。押すと、話の中の理由と、次にすることが出る */
+ (T.gate?'<div class="gatebox" role="status" id="gatebox"><b>🚧 '+h(T.gate.place)+'：'+J("まだ{入|はい}れない")+'</b><div>'+J(T.gate.msg)+'</div><div class="row" style="justify-content:flex-end"><button class="b" data-a="gateok">OK</button></div></div>':"")+
+ '<div class="map">'+m.places.map(function(p){var done=!!S.done[p[0]],g=!done&&!!gateMsg(p[0]);
+  return '<button class="b place'+(done?" on":"")+(g?" gated":"")+'" data-a="place" data-v="'+p[0]+'"'+(g?' data-lock="1"':"")+(done&&!tc?" disabled":"")+'><span style="font-size:1.6rem">'+p[1]+'</span><b>'+h(p[2])+'</b><span class="dim">'+J(p[3])+'</span><span class="sm">'+(done?"✔ "+J("{行|い}った"):(g?"🚧 "+J("まだ{入|はい}れない"):"▶ "+J("{行|い}く")))+'</span></button>';}).join("")+'</div>'+
+ (all?'<div class="row" style="margin-top:.6rem"><button class="b go" data-a="place" data-v="'+m.fin+'">▶ '+J(m.finLabel)+'</button></div>':"");}
+function vEnd(){var E=epd().d,e=E.end,nx=!!EPD[E.no+1];
+ return hud()+'<div class="card pop" style="text-align:center"><div class="sub dim">EPISODE '+E.no+' CLEAR</div><h1>'+h(E.title)+'</h1><p>'+J(e.msg)+'</p><div class="row" style="justify-content:center"><span class="lv" style="background:var(--key);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem">Lv '+lv()+'</span><span>📖 '+S.words.length+'</span></div></div>'+
+ '<div class="card"><span class="tag" style="background:var(--acc2);color:#04241b;font-weight:700;border-radius:.3rem;padding:0 .4rem;font-size:.75rem">NEXT</span> <b>'+h(e.next[0])+'</b><div class="dim">'+J(e.next[1])+'</div>'+
+  (nx?'<div class="row" style="margin-top:.5rem"><button class="b go" data-a="epgo" data-v="'+(E.no+1)+'">▶ '+J("{第|だい}"+(E.no+1)+"{話|わ}へ{進|すす}む")+'</button></div>':"")+'</div>'+
+ '<div class="row" style="justify-content:center"><button class="b'+(nx?"":" go")+'" data-a="go" data-v="words">📖 '+J("{使|つか}える{言葉|ことば}を{見|み}る")+'</button><button class="b" data-a="again">'+J("もう{一度|いちど}、{第|だい}"+E.no+"{話|わ}を{遊|あそ}ぶ")+'</button></div>';}
 function vWords(){return hud()+'<h2>📖 '+J("{使|つか}える{言葉|ことば}")+'（'+S.words.length+'）</h2>'+(S.words.length?S.words.map(function(w,i){return '<div class="card"><div class="row" style="flex-wrap:nowrap"><button class="b" data-a="word" data-v="'+i+'" aria-label="聞く">🔊</button><div><div class="en" style="font-size:1.1rem">'+EN(w.en)+'</div><div class="ja">'+J(w.ja)+'</div></div></div></div>';}).join(""):'<div class="card dim">'+J("まだありません。{英語|えいご}で{言|い}えた{文|ぶん}が、ここにたまります。")+'</div>')+
  '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div>';}
 function vSet(){
  return hud()+'<h2>⚙ '+J("{設定|せってい}")+'</h2>'+nameCard()+setCards()+
- '<div class="card"><div class="row"><button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button><button class="b" data-a="reset">'+(T.reset?J("{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）"):J("{記録|きろく}を{消|け}して{最初|さいしょ}から"))+'</button></div></div>'+
- '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div><p class="dim sm">Sunlit Quest '+VERSION+'</p>';}
+ '<div class="card"><div class="row"><button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>'+(tchOn()?"":'<button class="b" data-a="reset">'+(T.reset?J("{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）"):J("{記録|きろく}を{消|け}して{最初|さいしょ}から"))+'</button>')+'</div></div>'+
+ '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div>'+tchCard()+'<p class="dim sm">Sunlit Quest '+VERSION+'</p>';}
 
 /* ---------- 入力の一時の状態 ---------- */
 var T={peek:false,txt:"",msg:"",good:false,pool:[],put:[],heard:"",rec:false,reset:false,prev:"title",edit:false,caps:false,strokes:[],thick:false,full:false,img:"",read:false,busy:false,ocr:false};
@@ -672,28 +840,41 @@ function voiceOk(k,n){/* 声は聞き取りのゆれがある。手本と同じ�
 function judge(text,how){var sc=cur(),k=sc.key,n=norm(text),ok=k.ok.test(n);
  if(!ok)ok=k.ok.test(n.replace(/\bim\b/g,"i'm").replace(/\bkais\b/g,"kai's").replace(/\bisnt\b/g,"isn't"));/* ' を打てなくても通す。正しい書き方は、言えた後の画面で見せる */
  if(!ok&&(how==="voice"||how==="ocr"))ok=voiceOk(k,n);/* 声と読み取りは、ゆれがあるので少しゆるく見る */
- if(ok){T.msg="";T.miss=0;S.phase="done";if(!S.words.some(function(w){return w.en===k.en;}))S.words.push({en:k.en,ja:k.ja});S.log.push({t:Date.now(),ep:1,lv:S.set.lv,sc:S.sc,en:k.en,said:String(text).slice(0,80),how:how});if(S.log.length>300)S.log=S.log.slice(-300);store();say(k.en);}
+ if(ok){T.msg="";T.miss=0;S.phase="done";if(!tchOn()){if(!S.words.some(function(w){return w.en===k.en;}))S.words.push({en:k.en,ja:k.ja});S.log.push({t:Date.now(),ep:S.ep,lv:S.set.lv,sc:S.sc,en:k.en,said:String(text).slice(0,80),how:how});if(S.log.length>300)S.log=S.log.slice(-300);}store();say(k.en);}
  else{T.good=false;if(n){T.miss=(T.miss||0)+1;say(k.en,"Y");if(T.miss>=2){T.peek=true;T.msg="お{手本|てほん}の{英語|えいご}を{出|だ}しました。🧩 {並|なら}べる でも{進|すす}めます。";}else T.msg="おしい！ お{手本|てほん}を{読|よ}みました。もう{一度|いちど}やってみよう（🔊 でまた{聞|き}けます）。";}else T.msg="{英語|えいご}を{入|い}れてから OK を{押|お}そう。";}
  render();}
 function curLine(){var sc=cur();if(!sc)return null;if(S.phase==="pre"||S.phase==="post")return sc[S.phase][S.li];return null;}
 function speakLine(){var l=curLine();if(l&&l[0]!=="n")say(fill(l[1]),NPC[l[0]].v);}
-function enter(id){S.scr="scene";S.sc=id;S.phase="pre";S.li=0;store();render();speakLine();}
+function enter(id){T.gate=null;T.epMsg="";S.scr="scene";S.sc=id;S.phase="pre";S.li=0;store();render();speakLine();}
 function advance(){var sc=cur();
  if(S.phase==="pre"){if(S.li<sc.pre.length-1){S.li++;}else{S.phase="key";keyStart();}}
  else if(S.phase==="done"){S.phase="post";S.li=0;}
- else if(S.phase==="post"){if(S.li<sc.post.length-1){S.li++;}else{S.done[S.sc]=true;if(sc.clue)S.clue[sc.clue]=true;
-   if(sc.next==="map"){S.scr="map";if(clues()===2&&!S.done.s6)toast(plain("{手|て}がかりがそろった！ {湖|みずうみ}へ{行|い}こう"));}
-   else if(sc.next==="end"){S.scr="end";S.ended=true;}
+ else if(S.phase==="post"){if(S.li<sc.post.length-1){S.li++;}else{var m=epd().d.map,gb={},q;for(q in m.toasts)gb[q]=!!gateMsg(q);S.done[S.sc]=true;if(sc.clue)S.clue[sc.clue]=true;
+   if(sc.next==="map"){S.scr="map";for(q in m.toasts)if(gb[q]&&!gateMsg(q)&&!S.done[q]){toast(plain(m.toasts[q]));break;}}/* 入れなかった場所に、入れるようになった */
+   else if(sc.next==="end"){S.scr="end";if(!tchOn()){S.fin[S.ep]=true;if(S.ep===1)S.ended=true;}}
    else{store();enter(sc.next);return;}}}
  store();render();speakLine();}
 
 var ACT={
- newgame:function(){if(S.av&&!T.reset){T.reset=true;render();return;}T.reset=false;T.edit=false;var keep=S.set,nm0=S.name||spNick();S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.av=avDef();S.name=nm0;S.scr="maker";store();render();},
- cont:function(){T.reset=false;if(recallList().length){T.rcFrom="title";S.scr="recall";render();return;}S.scr=S.at||"maker";render();speakLine();},
+ newgame:function(){if(tchOn())return;if(S.av&&!T.reset){T.reset=true;render();return;}T.reset=false;T.edit=false;var keep=S.set,nm0=S.name||spNick();S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.av=avDef();S.name=nm0;S.scr="maker";T.selEp=null;store();render();},
+ cont:function(){T.reset=false;T.epMsg="";var n=selEp();T.selEp=null;if(n!==S.ep){store();epSwitch(n);S.scr="title";store();}/* 先に今の話の場所を保存してから、切りかえる */
+  if((S.ep!==1||tchOn())&&!S.at){enter("s1");return;}/* 第2話からは、電話の場面なしで始まる */
+  if(!tchOn()&&recallList().length){T.rcFrom="title";S.scr="recall";render();return;}S.scr=S.at||"maker";render();speakLine();},
  pause:function(){T.pause=true;render();},
  pauseno:function(){T.pause=false;render();},
  pauseyes:function(){T.pause=false;store();S.scr="title";render();toast(plain("{保存|ほぞん}しました"));},
  recall:function(){T.pause=false;T.rcFrom="pause";store();S.scr="recall";render();},
+ epsel:function(d){var n=+d.v;if(epOpen(n)){T.selEp=n;T.reset=false;T.epMsg="";render();}},
+ eplock:function(d){var E=EPD[+d.v];T.epLk=+d.v;T.epMsg=(E&&E.d.lockMsg)||"";render();try{$("#gatebox").scrollIntoView({block:"nearest"});}catch(e){}},
+ gateok:function(){T.gate=null;render();},
+ /* 先生用モード */
+ tchask:function(){T.tchAsk=true;render();},tchno:function(){T.tchAsk=false;render();},
+ tchyes:function(){T.tchAsk=false;if(tchOn())return;store();S.tch={on:true,noAv:!S.av,keep:JSON.parse(JSON.stringify({ep:S.ep,at:S.at,sc:S.sc,li:S.li,phase:S.phase,done:S.done,clue:S.clue,park:S.park,call:S.call}))};if(!S.av)S.av=avDef();T.selEp=null;T.reset=false;T.prev="title";T.epMsg="";S.scr="title";store();render();window.scrollTo(0,0);},
+ tchoff:function(){var t=S.tch;if(!t)return;var k=t.keep||{};S.ep=k.ep===2?2:1;S.at=k.at||"";S.sc=k.sc||null;S.li=k.li||0;S.phase=k.phase||"pre";S.done=k.done||{};S.clue=k.clue||{};S.park=k.park||{};S.call=k.call||0;if(t.noAv)S.av=null;S.tch=null;T.pool=[];T.gate=null;T.selEp=null;T.pause=false;T.prev="title";S.scr="title";store();render();window.scrollTo(0,0);toast(plain("{先生用|せんせいよう}モードをオフにしました"));},
+ tprev:function(){var ids=Object.keys(epd().d.scenes),i=ids.indexOf(S.sc);if(tchOn()&&i>0)enter(ids[i-1]);},
+ tnext:function(){var ids=Object.keys(epd().d.scenes),i=ids.indexOf(S.sc);if(tchOn()&&i>=0&&i<ids.length-1)enter(ids[i+1]);},
+ tpass:function(){if(!tchOn()||S.phase!=="key")return;T.msg="";S.phase="done";store();render();},
+ epgo:function(d){T.selEp=+d.v;ACT.cont();},
  rcall:function(){rcShowAll();},
  rcgo:function(){rcStop();S.scr=S.at||"maker";render();if(T.rcFrom!=="pause")speakLine();},
  rsay:function(d){rcShowAll();say(d.t,d.w);},
@@ -731,7 +912,7 @@ var ACT={
    REC.onerror=function(ev){T.rec=false;var er=ev&&ev.error;if(er==="not-allowed"||er==="service-not-allowed"||er==="audio-capture"){SR=null;T.msg="「{押|お}して{話|はな}す」は、この{画面|がめん}では{使|つか}えません。{枠|わく}を{押|お}して、キーボードの 🎤 マイクで{入|い}れてください。";}else T.msg="{声|こえ}を{聞|き}き{取|と}れませんでした。もう{一度|いちど}{押|お}して{話|はな}すか、{並|なら}べる・タイピングで{進|すす}めます。";T.good=false;render();};
    REC.onend=function(){if(T.rec){T.rec=false;render();}};
    T.rec=true;T.heard="";T.msg="";render();REC.start();}catch(e){T.rec=false;SR=null;T.msg="「{押|お}して{話|はな}す」は、この{画面|がめん}では{使|つか}えません。{枠|わく}を{押|お}して、キーボードの 🎤 マイクで{入|い}れてください。";render();}},
- place:function(d){enter(d.v);},
+ place:function(d){var g=S.done[d.v]?null:gateMsg(d.v);if(g){var pl=epd().d.map.places.filter(function(p){return p[0]===d.v;})[0];T.gate={id:d.v,place:pl?pl[2]:"",msg:g};render();try{$("#gatebox").scrollIntoView({block:"nearest"});}catch(e){}return;}enter(d.v);},
  go:function(d){if(/^(call|scene|map|end|title)$/.test(S.scr))T.prev=S.scr;if(d.v==="maker"){if(!S.av)S.av=avDef();T.edit=true;T.from=S.scr;}S.scr=d.v;T.reset=false;render();},
  back:function(){S.scr=T.prev||"title";T.reset=false;render();},
  word:function(d){var w=S.words[+d.v];if(w)say(w.en);},
@@ -740,19 +921,19 @@ var ACT={
  qfs:function(){var fs=S.set.fs||1,k=0;QFS.forEach(function(o,j){if(o[0]===fs)k=j;});S.set.fs=QFS[(k+1)%QFS.length][0];applyLook();store();render();},ratetest:function(){say("Hello! Welcome to my town.");},
  tja:function(){S.set.ja=!S.set.ja;store();render();},tfuri:function(){S.set.furi=!S.set.furi;store();render();},tkana:function(){S.set.kana=!S.set.kana;store();render();},
  fs:function(d){S.set.fs=+d.v;applyLook();store();render();},tbold:function(){S.set.bold=!S.set.bold;applyLook();store();render();},
- reset:function(){if(!T.reset){T.reset=true;render();return;}var keep=S.set,nm0=S.name;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.name=nm0;T.reset=false;T.prev="title";store();render();},
- again:function(){S.done={};S.clue={};S.ended=false;enter("s1");}
+ reset:function(){if(tchOn())return;if(!T.reset){T.reset=true;render();return;}var keep=S.set,nm0=S.name;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.name=nm0;T.reset=false;T.prev="title";T.selEp=null;store();render();},
+ again:function(){S.done={};S.clue={};if(S.ep===1&&!tchOn())S.ended=false;enter("s1");}
 };
 var LASTSCR="";
 function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,map:vMap,end:vEnd,words:vWords,set:vSet,recall:vRecall}[S.scr]||vTitle;if(S.scr!=="recall")rcStop();
  var act=document.activeElement,keep=act&&act.id==="ti",same=LASTSCR===S.scr,sy=window.scrollY||0,fa=act&&act.dataset?act.dataset.a:null,fv=act&&act.dataset?act.dataset.v:null,nmFocus=act&&act.id==="nm";
  if(S.scr==="scene"&&S.phase==="key"&&!T.pool.length)keyStart();
- $("#app").innerHTML=v();
+ $("#app").innerHTML=(tchOn()?tchBar():"")+v();
  var hd=$("#hd");if(hd&&S.av)headInto(hd,S.av);
- var cv=$("#cv");if(cv){if(S.scr==="title")paint(cv,"sunset",[["kai",44,24],["dog",100,72]]);else{var sc=cur();paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
+ var cv=$("#cv");if(cv){if(S.scr==="title"){var cvr=epd(selEp()).d.cover;paint(cv,cvr[0],cvr[1]);}else{var sc=cur();paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
  if(S.scr==="maker"){var f=$("#pf"),b=$("#pb");[[f,false],[b,true]].forEach(function(p){var x=p[0].getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,96,128);drawAv(x,S.av,0,0,4,p[1]);});
   document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
-  if(same){window.scrollTo(0,sy);if(fa&&S.scr==="maker"){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
+  if(same){window.scrollTo(0,sy);if(fa&&(S.scr==="maker"||fa==="epsel"||fa==="eplock"||fa==="place")){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
  if(S.scr==='recall'&&LASTSCR!=='recall')rcStart();
  LASTSCR=S.scr;
  if($("#hwc"))mountHW();
@@ -769,7 +950,7 @@ load();S.scr="title";
 if(!String(S.name||"").trim()){var n0=spNick();if(n0){S.name=n0;store();}}
 applyLook();
 try{if(EMB){var ob=parent.document.getElementById("questOv"),os=ob&&ob.querySelector("span");if(os)os.textContent="Sunlit Quest "+VERSION;}}catch(e){}
-window.__SQ={inkImage:inkImage,fixOcr:fixOcr,photoForOcr:photoForOcr,get S(){return S;},T:T,EP1:EP1,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
+window.__SQ={inkImage:inkImage,fixOcr:fixOcr,photoForOcr:photoForOcr,get S(){return S;},T:T,EP1:EP1,EP2:EP2,EPD:EPD,scn:scn,mePos:mePos,epOpen:epOpen,epSwitch:epSwitch,load:load,gateMsg:gateMsg,tchOn:tchOn,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
 render();
 </script>
 </body>
