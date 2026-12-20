@@ -97,7 +97,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 <script>
 /* Sunlit Quest v0.2 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.2";
+var VERSION="v0.2.1";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -329,7 +329,7 @@ var EP1_A2={
   key:{g:["be動詞の{過去形|かこけい}（is → was）",""],en:"It was fun.",ja:"{楽|たの}しかったです。",must:/\bwas\b|\bhad\b/,ok:/^it was (really |very |so )?(fun|great|good|nice|wonderful|exciting|amazing|interesting)$|^it was (a lot of|so much|great) fun$|^it was a (really |very )?(good|great|fun|nice|wonderful) day$|^i had (a lot of |so much )?fun$|^i had a (really |very )?(good|great|fun|nice|wonderful) (time|day)$/,tiles:["It","was","fun"],ex:["is"],end:"."},
   post:[["kai","I'm glad. There are many nice places in my town.","うれしいな。ぼくの{町|まち}には、すてきな{場所|ばしょ}がたくさんあるんだ。"],["kai","Let's go to the market tomorrow!","あした、{市場|いちば}に{行|い}こう！"]]}
 };
-var LEVELS=[["a1","A1 まで","be動詞・{一般動詞|いっぱんどうし}"],["a2","A2 まで","{疑問詞|ぎもんし}（Where・What）・{過去形|かこけい}・There is・can"],["b1","B1 まで","{準備中|じゅんびちゅう}"],["b2","B2 まで","{準備中|じゅんびちゅう}"]];
+var LEVELS=[["a1","やさしい{会話|かいわ}","{短|みじか}い{文|ぶん}で{答|こた}える。{自分|じぶん}のことを{言|い}う"],["a2","たずねる{会話|かいわ}","{相手|あいて}にたずねる。{前|まえ}にしたことを{言|い}う"],["b1","くわしい{会話|かいわ}","{準備中|じゅんびちゅう}"],["b2","{意見|いけん}を{言|い}う{会話|かいわ}","{準備中|じゅんびちゅう}"]];
 /* いまのレベルの場面。A2 のときは、せりふ・鍵・絵（who）を A2 のものに入れかえる */
 function scn(id){var b=EP1.scenes[id];if(!b)return null;var a=S.set.lv==="a2"?EP1_A2[id]:null;if(!a)return b;var o={},k;for(k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;}
 function cur(){return scn(S.sc);}
@@ -374,14 +374,14 @@ function toast(t){var o=$(".toast");if(o)o.remove();var d=document.createElement
 
 /* ---------- 画面 ---------- */
 function hud(){if(!S.av)return "";
- return '<div class="hud"><canvas id="hd" width="56" height="56" aria-hidden="true"></canvas><span class="nm">'+h(nm())+'</span><span class="lv">Lv '+lv()+'</span><span class="lv">'+(S.set.lv==="a2"?"A2":"A1")+'</span>'+
+ return '<div class="hud"><canvas id="hd" width="56" height="56" aria-hidden="true"></canvas><span class="nm">'+h(nm())+'</span><span class="lv">Lv '+lv()+'</span><span class="lv">'+(S.set.lv==="a2"?"たずねる":"やさしい")+'</span>'+
   '<span class="bar" aria-hidden="true"><i style="width:'+((S.words.length%2)*50)+'%"></i></span><span class="sp"></span>'+
   '<button class="b" data-a="go" data-v="words" aria-label="使える言葉">📖 '+S.words.length+'</button><button class="b" data-a="go" data-v="set" aria-label="設定">⚙</button></div>';}
 /* 名前の欄（タイトルとキャラクター作りで同じ部品）。入れるとすぐ保存する */
 function nameCard(){return '<div class="card"><h2>'+J("{名前|なまえ}（ひらがな・ローマ{字|じ}。ニックネームで）")+'</h2><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora ／ そら" autocomplete="off" aria-label="名前"><div id="nmn" style="margin-top:.3rem;font-weight:700;color:var(--acc)">'+nameNote()+'</div><div class="dim sm">'+J("{本名|ほんみょう}でなくてかまいません。Kai たちが、この{名前|なまえ}で{呼|よ}びます。")+'</div></div>';}
 /* 設定（タイトルと ⚙ で同じ部品） */
 function setCards(){var r=S.set.rate,fs=S.set.fs||1;
- return '<div class="card"><h2>'+J("レベル（{英語|えいご}の{難|むずか}しさ）")+'</h2><div class="row">'+LEVELS.map(function(o){var off=o[0]==="b1"||o[0]==="b2";return '<button class="b'+(S.set.lv===o[0]?" on":"")+'" data-a="lv" data-v="'+o[0]+'" aria-pressed="'+(S.set.lv===o[0])+'"'+(off?" disabled":"")+' style="text-align:left"><b>'+o[1]+'</b><br><span class="sm">'+J(o[2])+'</span></button>';}).join("")+'</div><div class="dim sm" style="margin-top:.3rem">'+J("{同|おな}じ{話|はなし}のまま、{相手|あいて}のせりふと、{言|い}う{英語|えいご}が{変|か}わります。")+'</div></div>'+
+ return '<div class="card"><h2>'+J("レベル（{英語|えいご}の{難|むずか}しさ）")+'</h2><div class="row">'+LEVELS.map(function(o){var off=o[0]==="b1"||o[0]==="b2";return '<button class="b'+(S.set.lv===o[0]?" on":"")+'" data-a="lv" data-v="'+o[0]+'" aria-pressed="'+(S.set.lv===o[0])+'"'+(off?" disabled":"")+' style="text-align:left"><b>'+J(o[1])+'</b><br><span class="sm">'+J(o[2])+'</span></button>';}).join("")+'</div><div class="dim sm" style="margin-top:.3rem">'+J("{同|おな}じ{話|はなし}のまま、{相手|あいて}のせりふと、{言|い}う{英語|えいご}が{変|か}わります。")+'</div></div>'+
  '<div class="card"><h2>'+J("{読|よ}み{上|あ}げの{速|はや}さ")+'</h2><div class="row">'+[[0.5,"とてもゆっくり"],[0.7,"ゆっくり"],[0.85,"{普通|ふつう}"],[1,"{速|はや}い"]].map(function(o){return '<button class="b'+(r===o[0]?" on":"")+'" data-a="rate" data-v="'+o[0]+'" aria-pressed="'+(r===o[0])+'">'+J(o[1])+'</button>';}).join("")+'<button class="b" data-a="ratetest" aria-label="ためしに聞く">🔊</button></div></div>'+
  '<div class="card"><h2>'+J("{文字|もじ}")+'</h2><div class="row"><span class="dim sm">'+J("{大|おお}きさ")+'</span>'+[[0.9,"{小|しょう}"],[1,"{中|ちゅう}"],[1.2,"{大|だい}"],[1.4,"{特大|とくだい}"]].map(function(o){return '<button class="b'+(fs===o[0]?" on":"")+'" data-a="fs" data-v="'+o[0]+'" aria-pressed="'+(fs===o[0])+'">'+J(o[1])+'</button>';}).join("")+'<button class="b'+(S.set.bold?" on":"")+'" data-a="tbold" aria-pressed="'+!!S.set.bold+'">'+J("{太|ふと}い")+'：'+(S.set.bold?"ON":"OFF")+'</button></div>'+
  '<div class="row" style="margin-top:.5rem"><button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+S.set.ja+'">'+J("{日本語|にほんご}を{出|だ}す")+'：'+(S.set.ja?"ON":"OFF")+'</button><button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+S.set.furi+'">'+J("ふりがな")+'：'+(S.set.furi?"ON":"OFF")+'</button><button class="b'+(S.set.kana?" on":"")+'" data-a="tkana" aria-pressed="'+!!S.set.kana+'">'+J("{英語|えいご}にカタカナ")+'：'+(S.set.kana?"ON":"OFF")+'</button></div><div class="dim sm" style="margin-top:.3rem">'+J("カタカナは{読|よ}み{方|かた}の{目安|めやす}です。{本当|ほんとう}の{音|おと}は 🔊 で{聞|き}きましょう。")+'</div></div>';}
