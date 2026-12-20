@@ -84,10 +84,29 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.2";
+var VERSION="v0.3";
 var KEY="sunlit_sounds_01";
 function $(s){return document.querySelector(s);}
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- 学校版（Sunlit Path の中で開いたとき）：記録・クラスの「ここまで習った」・先生が足した単語 ---------- */
+var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}
+function gsr(){try{return EMB&&parent.google&&parent.google.script&&parent.google.script.run?parent.google.script.run:null;}catch(e){return null;}}
+var CFG={ready:false,reg:false,teacher:false,limit:""};/* サーバーから受け取った設定 */
+function logStep(id,n,ok,of){var r=gsr();if(!r||!CFG.reg)return;var need=0;for(var k=1;k<=8;k++)if(hasStep(id,k))need++;
+ try{r.withSuccessHandler(function(){}).withFailureHandler(function(){}).logSounds({id:id,step:n,ok:ok,of:of,need:need,v:VERSION});}catch(e){}}
+/* 先生が足した単語を入れる。音の分け方が、中身のある音だけでできている単語だけ。いちばん後に習う音の所に入る */
+function addWords(list){(list||[]).forEach(function(x){try{var w=String(x[0]),seg=String(x[1]).split("-"),ja=String(x[2]||"");
+  if(seg.join("")!==w)return;var last=-1;for(var i=0;i<seg.length;i++){var q=ORDER.indexOf(seg[i]);if(q<0)return;if(q>last)last=q;}
+  var id=ORDER[last],it=[w,seg,h(ja)];
+  if(x[3]&&!READ[id].some(function(r){return r[0]===w;}))READ[id].push(it);
+  if(x[4]&&!WRITE[id].some(function(r){return r[0]===w;}))WRITE[id].push(it);}catch(e){}});}
+function loadCfg(){var r=gsr();if(!r)return;
+ try{r.withSuccessHandler(function(c){if(!c)return;CFG.ready=true;CFG.reg=!!c.reg;CFG.teacher=!!c.teacher;CFG.limit=ORDER.indexOf(c.limit)>=0?c.limit:(c.limit?ORDER[ORDER.length-1]:"");
+   addWords(c.words);
+   /* ほかの iPad などでやった分も、終わった段として合わせる */
+   var pg=c.prog||{};Object.keys(pg).forEach(function(id){if(ORDER.indexOf(id)<0)return;var d=P(id).d;Object.keys(pg[id]).forEach(function(n){d[n]=true;});});
+   store();if(S.scr==="sound"&&!unlocked(S.id))S.scr="home";render();}).withFailureHandler(function(){}).getSoundsConfig();}catch(e){}}
 
 /* ---------- 保存 ---------- */
 var DEF={scr:"home",id:"s",step:1,fs:1,rate:0.85,disp:"kanji",open:false,prog:{}};
@@ -172,7 +191,9 @@ function stepDone(id,n){return !!(S.prog[id]&&S.prog[id].d[n]);}
 function allDone(id){for(var n=1;n<=8;n++)if(hasStep(id,n)&&!stepDone(id,n))return false;return true;}
 function started(id){var p=S.prog[id];if(!p)return false;for(var k in p.d)if(p.d[k])return true;return false;}
 function mark(id){return allDone(id)?"🌸":(started(id)?"🌱":"・");}
-function unlocked(id){var i=idx(id);if(i<0)return false;if(i===0||S.open)return true;return allDone(ORDER[i-1])||started(id);}
+function unlocked(id){var i=idx(id);if(i<0)return false;if(S.open&&(!EMB||CFG.teacher))return true;
+ if(CFG.limit)return i<=idx(CFG.limit);/* 学校版：先生が決めた「ここまで習った」まで */
+ if(i===0)return true;return allDone(ORDER[i-1])||started(id);}
 function nextStep(id,n){for(var k=n+1;k<=8;k++)if(hasStep(id,k))return k;return 0;}
 function firstTodo(id){for(var n=1;n<=8;n++)if(hasStep(id,n)&&!stepDone(id,n))return n;return hasStep(id,1)?1:2;}
 
@@ -264,7 +285,7 @@ function vHome(){var cont="";for(var i=0;i<ORDER.length;i++){if(!allDone(ORDER[i
   o+='<div class="card"><h3>'+J("グループ")+' '+(gi+1)+(has?"":' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span>')+'</h3><div class="grid6">'+g.map(function(s){
    if(!has)return '<span class="snd lock ltr" aria-hidden="true">'+h(s)+'</span>';
    var ul=unlocked(s);return '<button class="snd ltr'+(ul?"":" lock")+(s===cont?" cur":"")+'" data-a="snd" data-v="'+s+'"'+(ul?"":" disabled")+' aria-label="'+h(s)+'">'+h(s)+'<small>'+(ul?mark(s):"🔒")+'</small></button>';}).join("")+'</div>'+
-   (has?'<div class="dim" style="margin-top:.4rem">・'+J("まだ")+'　🌱 '+J("{始|はじ}めた")+'　🌸 '+J("8つの{段|だん}が{終|お}わった")+'　🔒 '+J("{前|まえ}の{音|おと}が{終|お}わると{開|ひら}きます")+'</div>':"")+'</div>';});
+   (has?'<div class="dim" style="margin-top:.4rem">・'+J("まだ")+'　🌱 '+J("{始|はじ}めた")+'　🌸 '+J("8つの{段|だん}が{終|お}わった")+'　🔒 '+J(CFG.limit?"{先生|せんせい}が{開|ひら}くまで{待|ま}ちます":"{前|まえ}の{音|おと}が{終|お}わると{開|ひら}きます")+'</div>':"")+'</div>';});
  o+='<div class="dim">Sunlit Sounds '+VERSION+'　'+J("{文字|もじ}の{音|おと}は、{今|いま}は{機械|きかい}で{作|つく}った{仮|かり}の{音|おと}です。あとで{先生|せんせい}の{声|こえ}に{入|い}れかえます。")+'</div></div>';
  return o;}
 
@@ -341,8 +362,8 @@ function vSegment(id){var list=WRITE[id],i=T.i;
 
 /* 設定 */
 function vSet(){return '<div class="ov"><div class="card"><h2>⚙ '+J("{設定|せってい}")+'</h2>'+
- '<div class="card"><b>'+J("{先生|せんせい}{用|よう}")+'</b><div class="r" style="margin-top:.4rem"><button class="b'+(S.open?" on":"")+'" data-a="open" aria-pressed="'+!!S.open+'">'+J(S.open?"{全部|ぜんぶ}の{音|おと}を{開|ひら}いています":"{全部|ぜんぶ}の{音|おと}を{開|ひら}く")+'</button></div><div class="dim">'+J("オンにすると、{前|まえ}の{音|おと}が{終|お}わっていなくても、どの{音|おと}も{選|えら}べます。")+'</div></div>'+
- '<div class="card"><b>'+J("{記録|きろく}")+'</b><div class="dim">'+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad・スマホ・パソコンの{中|なか}だけに{残|のこ}ります。")+'</div><div class="r" style="margin-top:.4rem"><button class="b" data-a="wipe">'+J(T.wipe?"{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）":"{記録|きろく}を{全部|ぜんぶ}{消|け}す")+'</button></div></div>'+
+ (EMB&&!CFG.teacher?"":'<div class="card"><b>'+J("{先生|せんせい}{用|よう}")+'</b><div class="r" style="margin-top:.4rem"><button class="b'+(S.open?" on":"")+'" data-a="open" aria-pressed="'+!!S.open+'">'+J(S.open?"{全部|ぜんぶ}の{音|おと}を{開|ひら}いています":"{全部|ぜんぶ}の{音|おと}を{開|ひら}く")+'</button></div><div class="dim">'+J("オンにすると、{前|まえ}の{音|おと}が{終|お}わっていなくても、どの{音|おと}も{選|えら}べます。")+'</div></div>')+
+ '<div class="card"><b>'+J("{記録|きろく}")+'</b><div class="dim">'+J(EMB&&CFG.reg?"{終|お}わった{段|だん}は、{先生|せんせい}の{記録|きろく}（スプレッドシート）にも{残|のこ}ります。":"{記録|きろく}は、{使|つか}っている{人|ひと}の iPad・スマホ・パソコンの{中|なか}だけに{残|のこ}ります。")+'</div>'+(EMB&&CFG.reg?"":'<div class="r" style="margin-top:.4rem"><button class="b" data-a="wipe">'+J(T.wipe?"{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）":"{記録|きろく}を{全部|ぜんぶ}{消|け}す")+'</button></div>')+'</div>'+
  '<div class="dim">Sunlit Sounds '+VERSION+'（'+J("グループ 1 の 6 つの{音|おと}")+'）</div><div class="r" style="margin-top:.5rem"><span class="sp"></span><button class="b go" data-a="set">'+J("{閉|と}じる")+'</button></div></div></div>';}
 
 /* ---------- 文字を書く紙（手本・なぞり・点検） ---------- */
@@ -404,7 +425,7 @@ function mountAir(){var cv=$("#acv");if(!cv)return;stopAnim();var id=S.id,w=cv.c
  (function step(){n+=0.6;g.fillStyle="#fff";g.fillRect(0,0,w,hh);glyph(g,id,k,ox,oy,"#e3e8f2");drawModel(g,id,k,ox,oy,"#111",k*8.6,Math.floor(n));drawStarts(g,id,k,ox,oy);if(n<tot+2)anim=requestAnimationFrame(step);else anim=null;})();}
 
 /* ---------- 操作 ---------- */
-function setDone(n){P(S.id).d[n]=true;store();}
+function setDone(n,ok,of){P(S.id).d[n]=true;store();logStep(S.id,n,ok==null?1:ok,of==null?1:of);}
 function lit(i){T.lit=i;var w=$("#word");if(!w)return;[].forEach.call(w.children,function(c,k){c.classList.toggle("lit",k===i);});}
 function curList(){return S.step===5?LISTEN[S.id]:(S.step===6?READ[S.id]:WRITE[S.id]);}
 var ACT={
@@ -444,13 +465,13 @@ var ACT={
  lpos:function(d){var it=LISTEN[S.id][T.i];
   if(+d.v===it[2]){T.q=3;T.good=true;T.msg="そう、"+POS[it[2]]+"にあります。";if(T.first)T.ok++;}
   else{T.first=false;T.good=false;T.msg="もう{一度|いちど}、1つずつ{聞|き}いてみよう。{光|ひか}る{点|てん}を{見|み}ます。";playSeq(it[3],true,lit);}},
- lnext:function(){T.i++;T.q=1;T.msg="";T.first=true;if(T.i>=LISTEN[S.id].length)setDone(5);else say(LISTEN[S.id][T.i][0]);},
+ lnext:function(){T.i++;T.q=1;T.msg="";T.first=true;if(T.i>=LISTEN[S.id].length)setDone(5,T.ok,LISTEN[S.id].length);else say(LISTEN[S.id][T.i][0]);},
  dot:function(d){var it=READ[S.id][T.i];lit(+d.v);playPh(it[1][+d.v],true);return false;},
  bslow:function(){var it=READ[S.id][T.i];playSeq(it[1],true,lit);return false;},
  bfast:function(){var it=READ[S.id][T.i];playSeq(it[1],false,lit,function(){say(it[0]);});return false;},
  bword:function(){say(READ[S.id][T.i][0]);return false;},
  bja:function(){T.ja=!T.ja;},
- bok:function(){T.i++;T.ja=false;if(T.i>=READ[S.id].length)setDone(6);},
+ bok:function(){T.i++;T.ja=false;if(T.i>=READ[S.id].length)setDone(6,READ[S.id].length,READ[S.id].length);},
  ssay:function(){say(WRITE[S.id][T.i][0]);return false;},
  sslow:function(){playSeq(WRITE[S.id][T.i][1],true);return false;},
  how:function(d){T.how=d.v;T.put=[];T.bad=[];T.msg="";T.ink=[];T.show=false;},
@@ -463,7 +484,7 @@ var ACT={
   else{T.first=false;T.good=false;T.bad=bad;T.msg="{赤|あか}い{枠|わく}の{音|おと}がちがいます。ゆっくり{聞|き}いて、{合|あ}う{音|おと}のタイルを{押|お}します。";playSeq(it[1],true);}},
  shok:function(){if(T.first)T.ok++;ACT.snext();},
  shno:function(){T.first=false;T.show=false;T.ink=[];T.msg="もう{一度|いちど}、ゆっくり{聞|き}いて{書|か}いてみよう。";T.good=false;playSeq(WRITE[S.id][T.i][1],true);},
- snext:function(){T.i++;T.q=1;T.put=[];T.bad=[];T.msg="";T.first=true;T.ink=[];T.show=false;if(T.i>=WRITE[S.id].length)setDone(7);else say(WRITE[S.id][T.i][0]);}
+ snext:function(){T.i++;T.q=1;T.put=[];T.bad=[];T.msg="";T.first=true;T.ink=[];T.show=false;if(T.i>=WRITE[S.id].length)setDone(7,T.ok,WRITE[S.id].length);else say(WRITE[S.id][T.i][0]);}
 };
 function render(){var keep=window.scrollY;stopAnim();
  $("#app").innerHTML=(S.scr==="sound"?vSound():vHome())+(T.set?vSet():"");
@@ -474,8 +495,9 @@ document.addEventListener("click",function(e){var el=e.target.closest?e.target.c
  var r=f({v:el.dataset.v});store();if(r!==false)render();});
 var rzT=null;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){if($("#cv")||$("#acv"))render();},200);});
 load();applyLook();if(S.scr==="sound"&&!unlocked(S.id))S.scr="home";render();
+loadCfg();
 try{if(document.fonts&&document.fonts.load)document.fonts.load("400 40px Andika").then(function(){render();});}catch(e){}
-window.__SS={get S(){return S;},get T(){return T;},ORDER:ORDER,READ:READ,WRITE:WRITE,LISTEN:LISTEN,STROKES:STROKES,render:render,ACT:ACT,learned:learned,hasStep:hasStep,traceScore:traceScore,strokePts:strokePts,allDone:allDone,VERSION:VERSION};
+window.__SS={CFG:CFG,get EMB(){return EMB;},unlocked:unlocked,get S(){return S;},get T(){return T;},ORDER:ORDER,READ:READ,WRITE:WRITE,LISTEN:LISTEN,STROKES:STROKES,render:render,ACT:ACT,learned:learned,hasStep:hasStep,traceScore:traceScore,strokePts:strokePts,allDone:allDone,VERSION:VERSION};
 </script>
 </body>
 </html>

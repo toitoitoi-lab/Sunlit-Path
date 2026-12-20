@@ -1,5 +1,6 @@
 /**
- * Sunlit Path 文法の達成表 v0.46（gramreport）
+ * Sunlit Path 文法の達成表 v0.48（gramreport）
+ * v0.48：メニューに「音と文字」（soundsserver.gs があるときだけ）を足した。ほかは v0.46 と同じ。
  * コード.gs とは別の、新しいスクリプトのファイルです。コード.gs は変えません。
  *
  * すること：
@@ -21,9 +22,15 @@ var GR_ORDER = [
 
 /** スプレッドシートを開いたとき、メニューを足す。 */
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Sunlit Path')
-    .addItem('文法の達成表を作り直す', 'buildGramSheet')
-    .addToUi();
+  var m = SpreadsheetApp.getUi().createMenu('Sunlit Path')
+    .addItem('文法の達成表を作り直す', 'buildGramSheet');
+  // soundsserver.gs が入っているときだけ、「音と文字」のメニューを足す
+  if (typeof buildSoundsSheet === 'function' && typeof setupSoundsSheets === 'function') {
+    m.addSeparator()
+      .addItem('音と文字：シートを作る（最初の1回）', 'setupSoundsSheets')
+      .addItem('音と文字：音の達成表を作り直す', 'buildSoundsSheet');
+  }
+  m.addToUi();
 }
 
 /** events から、まとめテストの記録だけを取り出す。 */

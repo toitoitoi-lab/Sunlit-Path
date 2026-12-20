@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .setov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9000;background:rgba(0,0,0,.6);overflow:auto;padding:.6rem}.setbox{max-width:44rem;margin:0 auto;background:var(--bg);border:2px solid var(--line);border-radius:1rem;padding:.8rem}.setbox .card{margin:.5rem 0}
 .gftop{align-items:center;margin-bottom:.4rem}.gfnow{display:inline-flex;align-items:center;gap:.4rem;font-size:1.1rem}
 .gfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.5rem;margin-top:.4rem}.gfgrid .gfit{width:100%}.gfit.st2,.gfit.st3{border-color:var(--you)}.gfit.st1{border-color:var(--go)}.card.gfdan{border-top:0;padding:.7rem}.card.gfdan .gfdh b{font-size:1.05rem}
-.hm{max-width:60rem;margin:0 auto}.hmh{font-weight:700;font-size:1.15rem;margin:.6rem 0 .4rem}.hm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}.hbx{display:flex;flex-direction:column;gap:.25rem;min-height:11rem;border-color:var(--go)}.hbi{font-size:2.4rem;line-height:1.1}.hbx b{font-size:1.35rem}.hbd{line-height:1.5}.hbm{margin-top:auto}
+.hm{max-width:60rem;margin:0 auto}.hmh{font-weight:700;font-size:1.15rem;margin:.6rem 0 .4rem}.hm3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}@media (max-width:1050px){.hm3{grid-template-columns:repeat(2,minmax(0,1fr))}}.hbx{display:flex;flex-direction:column;gap:.25rem;min-height:11rem;border-color:var(--go)}.hbi{font-size:2.4rem;line-height:1.1}.hbx b{font-size:1.35rem}.hbd{line-height:1.5}.hbm{margin-top:auto}
 .hmsub{margin:.6rem 0}.hmrec{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}.hbs{min-height:4.2rem;padding:.6rem .8rem}.hbs b{font-size:1.05rem}
 @media (max-width:700px){.hm3{grid-template-columns:1fr}.hbx{min-height:0;display:grid;grid-template-columns:3rem 1fr;column-gap:.6rem;align-items:center}.hbx .hbi{grid-row:1 / span 3}.hbx b,.hbx .hbd,.hbx .hbm{grid-column:2}.gfgrid{grid-template-columns:1fr}}
 .bar .ttl{font-weight:700;margin-right:auto;min-width:0}
@@ -254,7 +254,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.47.2";
+var VERSION="v0.48";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -5345,6 +5345,7 @@ function vHome(){
   '<button class="hb hbx" data-a="go" data-v="themes"><span class="hbi" aria-hidden="true">🗣</span><b>'+LJ("場面で話す","Talk in a situation")+'</b><span class="hbd">'+fu("買い物・道案内・自己紹介など、場面を選んで話す")+'</span><span class="hbm dim">'+THEMES.length+LJ("テーマ"," themes")+'</span></button>'+
   '<button class="hb hbx" data-a="go" data-v="gram"><span class="hbi" aria-hidden="true">🌸</span><b>'+LJ("文法を順に学ぶ","Learn grammar step by step")+'</b><span class="hbd">'+fu("ステップ1から、順番に積み重ねる")+'</span><span class="hbm"><span class="lab you">'+LJ("咲いた花","In bloom")+'　'+bl[0]+' / '+bl[1]+'</span></span></button>'+
   '<button class="hb hbx" data-a="quest"><span class="hbi" aria-hidden="true">🗺</span><b>'+LJ("冒険する","Go on a quest")+'</b><span class="hbd">'+fu("Sunlit Quest：英語で話して、町を進む")+'</span><span class="hbm dim">'+LJ("第1話：湖の町","Episode 1: The lake town")+'</span></button>'+
+  '<button class="hb hbx" data-a="sounds"><span class="hbi" aria-hidden="true">🔤</span><b>'+LJ("音と文字","Sounds and letters")+'</b><span class="hbd">'+fu("Sunlit Sounds：文字の音を聞いて、読んで、書く")+'</span><span class="hbm dim">'+LJ("グループ1：s a t i p n","Group 1: s a t i p n")+'</span></button>'+
   '</div>'+
   '<div class="row hmsub"><button class="b" data-a="go" data-v="funcs">🔎 '+LJ("言いたいことからさがす（表現）","Find by what you want to say")+'</button></div>'+
   '<div class="hmh">'+LJ("ノート・記録・辞書","Notes, records, dictionary")+'</div>'+
@@ -6328,18 +6329,25 @@ function doNote(){
  });
 }
 /* v0.44 Sunlit Quest への入口。学校版（GAS）は questserver.gs の getQuestHtml で quest.html を受け取り、上に重ねた枠の中で開く（コード.gs は変えない）。公開版は quest.html へ移る。 */
-function questOpen(html){
+function questOpen(html,title){title=title||"Sunlit Quest";
  questClose();try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
  var o=document.createElement("div");o.id="questOv";o.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0d1424;display:flex;flex-direction:column";
  var b=document.createElement("div");b.style.cssText="display:flex;align-items:center;gap:.6rem;padding:.3rem .6rem;background:#17213a;border-bottom:2px solid #34446e;color:#f3f6ff";
  var bt=document.createElement("button");bt.type="button";bt.textContent="◀ Sunlit Path にもどる";bt.style.cssText="font:inherit;color:#221a00;background:#ffc94d;border:0;border-radius:.6rem;padding:.4rem .9rem;min-height:2.6rem;font-weight:700;cursor:pointer";bt.onclick=questClose;
- var tt=document.createElement("span");tt.textContent="Sunlit Quest";tt.style.cssText="font-weight:700";
+ var tt=document.createElement("span");tt.textContent=title;tt.style.cssText="font-weight:700";
  b.appendChild(bt);b.appendChild(tt);
- var f=document.createElement("iframe");f.title="Sunlit Quest";f.style.cssText="flex:1;width:100%;border:0;background:#0d1424";f.setAttribute("allow","autoplay");f.srcdoc=html;
+ var f=document.createElement("iframe");f.title=title;f.style.cssText="flex:1;width:100%;border:0;background:#0d1424";f.setAttribute("allow","autoplay");f.srcdoc=html;
  o.appendChild(b);o.appendChild(f);document.body.appendChild(o);try{bt.focus();}catch(e){}
 }
 function questClose(){var o=document.getElementById("questOv");if(o&&o.parentNode)o.parentNode.removeChild(o);}
 var ACT={
+ /* v0.48 Sunlit Sounds（音と文字）への入口。学校版は soundsserver.gs の getSoundsHtml で sounds.html を受け取り、Sunlit Quest と同じ枠で開く。公開版は sounds.html へ移る */
+ sounds:function(){
+  if(!GAS){location.href="sounds.html";return;}
+  toast("Sunlit Sounds を読み込んでいます…");
+  try{google.script.run.withSuccessHandler(function(r){if(r&&String(r).indexOf("<html")>=0)questOpen(String(r),"Sunlit Sounds");else toast("Sunlit Sounds がまだ入っていません（sounds.html）");})
+   .withFailureHandler(function(){toast("Sunlit Sounds がまだ入っていません（soundsserver.gs と sounds.html を足してください）");}).getSoundsHtml();}
+  catch(e){toast("Sunlit Sounds を開けませんでした");}},
  quest:function(){
   if(!GAS){location.href="quest.html";return;}
   toast("Sunlit Quest を読み込んでいます…");
