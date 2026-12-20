@@ -67,6 +67,18 @@ input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem
 .place b{font-size:1.05rem}
 .items{display:flex;gap:.4rem;flex-wrap:wrap}
 .item{background:var(--key);border:1px solid var(--line);border-radius:.6rem;padding:.2rem .6rem;font-size:.9rem}
+textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-radius:.6rem;border:2px solid var(--line);background:#0a1020;color:var(--ink);font-size:1.2rem;font-weight:700}
+.kb{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:.4rem}
+.kb.qw{grid-template-columns:repeat(20,minmax(0,1fr));gap:.25rem}
+.kb button{min-height:44px;border-radius:.5rem;border:2px solid var(--line);background:var(--panel2);font-size:1.2rem;padding:0;color:var(--ink);font-family:inherit}
+.kb .w2{grid-column:span 2;font-size:.85rem}.kb .w3{grid-column:span 3;font-size:.85rem}.kb.qw .w2{white-space:nowrap;overflow:hidden;font-size:.72rem}
+.typed{min-height:3rem;border:2px solid var(--acc);border-radius:.7rem;padding:.45rem .7rem;font-size:1.25rem;font-weight:700;background:#0a1020;overflow-wrap:anywhere;margin:.4rem 0}
+.typed .cur{display:inline-block;width:.12em;height:1.1em;background:var(--acc);vertical-align:-.15em}
+.hw{display:flex;flex-direction:column;gap:.4rem}
+.hwc{height:36vh;min-height:11rem;display:grid;place-items:center;background:#0a1020;border-radius:.6rem;overflow:hidden}
+.hw.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:var(--bg);padding:.5rem}.hw.full .hwc{flex:1;height:auto}
+.hwc canvas{background:#fff;border-radius:.4rem;touch-action:none;display:block}
+.photo{max-width:100%;max-height:12rem;border-radius:.6rem;border:2px solid var(--line);display:block;margin:.4rem 0}
 .toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#221a00;font-weight:700;border-radius:999px;padding:.5rem 1.1rem;z-index:9;max-width:92vw;text-align:center}
 .ttl{text-align:center;padding:1.2rem 0}
 .ttl .logo{font-size:2.2rem;font-weight:800;letter-spacing:.04em;color:var(--acc)}
@@ -81,9 +93,9 @@ input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem
 <body>
 <div id="app"></div>
 <script>
-/* Sunlit Quest v0.1.3 public — 英語で進む冒険（Sunlit Path の冒険編）
+/* Sunlit Quest v0.1.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.1.3";
+var VERSION="v0.1.4";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -91,7 +103,7 @@ var $=function(s){return document.querySelector(s);};
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
 /* ---------- 保存 ---------- */
-var DEF={scr:"title",at:"",name:"",av:null,call:0,sc:null,li:0,phase:"pre",done:{},clue:{},words:[],log:[],set:{rate:0.85,ja:true,furi:false,kana:false},how:"tile",ended:false};
+var DEF={scr:"title",at:"",name:"",av:null,call:0,sc:null,li:0,phase:"pre",done:{},clue:{},words:[],log:[],set:{rate:0.85,ja:true,furi:false,kana:false,kbl:"abc"},how:"tile",ended:false};
 var S=JSON.parse(JSON.stringify(DEF));
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object"){for(var k in DEF)if(o[k]!==undefined)S[k]=o[k];if(!S.set)S.set=DEF.set;}}catch(e){}}
 function store(){if(/^(maker|call|scene|map|end)$/.test(S.scr))S.at=S.scr;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -315,6 +327,7 @@ function nameEn(raw){var t=String(raw||"");try{t=t.normalize("NFKC");}catch(e){}
  out=out.replace(/ou(?!e)/g,"o").replace(/uu/g,"u").replace(/oo/g,"o");/* のばす音は書かない（しょうた → Shota） */
  out=out.replace(/\s+/g," ").trim().slice(0,14);
  return out.replace(/(^|[ -])([a-z])/g,function(m,a,b){return a+b.toUpperCase();});}
+function spNick(){try{return EMB&&parent.__WP&&parent.__WP.S&&parent.__WP.S.nick?String(parent.__WP.S.nick).slice(0,12):"";}catch(e){return "";}}
 function nm(){return nameEn(S.name)||"Sora";}
 function nameNote(){var raw=String(S.name||"").trim(),en=nameEn(raw);
  if(!raw)return J("{名前|なまえ}を{入|い}れないと、「Sora」と{呼|よ}ばれます。");
@@ -363,17 +376,66 @@ function lineHtml(l){
  var n=NPC[l[0]];
  return '<div class="card pop"><div class="row"><span class="who">'+h(n.name)+'</span>'+(n.ja?'<span class="dim sm">'+J(n.ja)+'</span>':"")+'</div><div class="en">'+EN(fill(l[1]))+'</div>'+
   (S.set.ja?'<div class="ja">'+J(fill(l[2]))+'</div>':"")+'<div class="row" style="margin-top:.4rem"><button class="b" data-a="hear" aria-label="もう一度聞く">🔊</button>'+(S.set.ja?"":'<button class="b" data-a="peekja">'+J("{日本語|にほんご}")+'</button>')+'</div></div>';}
+/* 答え方は Sunlit Path とそろえる：並べる／声で（キーボードのマイク）／タイピング／ABCキーボード／手書き／写真 */
+function canOcr(){try{return EMB&&!!(parent.google&&parent.google.script&&parent.google.script.run);}catch(e){return false;}}
+function typedBox(){return '<div class="typed" aria-label="入れた文">'+h(T.txt)+'<span class="cur"></span></div>';}
+function okRow(){return '<div class="row"><button class="b" data-a="playmine" aria-label="入れた文を聞く">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="txtok">OK</button></div>';}
+function kb(){var cp=T.caps,qw=S.set.kbl==="qwerty";
+ var key=function(c,span){var ch=cp?c.toUpperCase():c;return '<button data-a="key" data-v="'+ch+'"'+(span?' style="grid-column:span '+span+'"':"")+'>'+ch+'</button>';};
+ var sw='<div class="row" style="margin-top:.4rem"><span class="dim sm">'+J("ならび")+'</span><button class="b'+(!qw?" on":"")+'" data-a="kbl" data-v="abc">ABC</button><button class="b'+(qw?" on":"")+'" data-a="kbl" data-v="qwerty">'+J("キーボード{順|じゅん}")+'</button></div>';
+ var capsB=function(span){return '<button class="w2" data-a="caps" style="grid-column:span '+span+';'+(cp?"border-color:var(--acc)":"")+'">'+J("{大文字|おおもじ}")+'</button>';};
+ var ks=[];
+ if(qw){var gap=function(n){return '<span style="grid-column:span '+n+'"></span>';};
+  "qwertyuiop".split("").forEach(function(c){ks.push(key(c,2));});ks.push(gap(1));"asdfghjkl".split("").forEach(function(c){ks.push(key(c,2));});ks.push(gap(1));
+  ks.push(capsB(3));"zxcvbnm".split("").forEach(function(c){ks.push(key(c,2));});ks.push('<button class="w2" data-a="bs" style="grid-column:span 3">← '+J("1{字|じ}{消|け}す")+'</button>');
+  ["'",".",",","?","!"].forEach(function(c){ks.push('<button data-a="key" data-v="'+c+'" style="grid-column:span 2">'+c+'</button>');});
+  ks.push('<button class="w2" data-a="key" data-v=" " style="grid-column:span 10">'+J("スペース")+'</button><button class="w2" data-a="clr" style="grid-column:span 20">'+J("{全部|ぜんぶ}{消|け}す")+'</button>');
+  return sw+'<div class="kb qw">'+ks.join("")+'</div>';}
+ "abcdefghijklmnopqrstuvwxyz".split("").forEach(function(c){ks.push(key(c));});
+ ["'",".",",","?","!"].forEach(function(c){ks.push('<button data-a="key" data-v="'+c+'">'+c+'</button>');});
+ ks.push(capsB(2)+'<button class="w2" data-a="key" data-v=" ">'+J("スペース")+'</button><button class="w2" data-a="bs">← '+J("1{字|じ}{消|け}す")+'</button><button class="w3" data-a="clr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>');
+ return sw+'<div class="kb">'+ks.join("")+'</div>';}
+function hwBox(){return '<div class="hw'+(T.full?" full":"")+'"><div class="row"><button class="b go" data-a="hwfull">'+(T.full?"⤡ "+J("{戻|もど}す"):"⤢ "+J("{広|ひろ}げる"))+'</button><button class="b'+(T.thick?" on":"")+'" data-a="hwthick" aria-pressed="'+!!T.thick+'">'+J("{太|ふと}いペン")+'</button><button class="b" data-a="hwundo">'+J("1つ{戻|もど}す")+'</button><button class="b" data-a="hwclr">'+J("{全部|ぜんぶ}{消|け}す")+'</button>'+
+  (canOcr()?'<button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button>':(T.full?'<button class="b go" data-a="hwfull">'+J("{書|か}けた")+'</button>':""))+
+  '</div><div class="hwc" id="hwc"><canvas id="hc" aria-label="手書きのスペース"></canvas></div></div>';}
+function readBox(){return '<div class="dim sm">'+(canOcr()?J("{読|よ}み{取|と}った{文|ぶん}です。ちがう{所|ところ}は、{下|した}のキーボードで{直|なお}せます。"):J("{書|か}いた{文|ぶん}を、{下|した}のキーボードで{入|い}れます（この{画面|がめん}には{読|よ}み{取|と}りがありません）。"))+'</div>'+typedBox()+okRow()+kb();}
 function keyHtml(sc){var k=sc.key,how=S.how;
- var tabs='<div class="row" role="tablist">'+[["voice","🎤 "+J("{声|こえ}")],["type","⌨ タイピング"],["tile","🧩 "+J("{並|なら}べる")]].filter(function(t){return t[0]!=="voice"||SR;}).map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
+ var list=[["tile","🧩 "+J("{並|なら}べる")],["voice","🎤 "+J("{声|こえ}で")],["type","⌨ タイピング"],["abc","🔤 ABC"+J("キーボード")],["hand","✍ "+J("{手書|てが}き")],["photo","📷 "+J("{写真|しゃしん}")]];
+ var tabs='<div class="row" role="tablist">'+list.map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
  var body="";
- if(how==="voice")body='<div class="row"><button class="b go" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button><span class="dim">'+h(T.heard||"")+'</span></div>';
+ if(how==="voice")body='<div class="sm">'+J("{下|した}の{枠|わく}を{押|お}して、キーボードの <b>🎤 マイク</b> を{押|お}してから、{英語|えいご}で{話|はな}します。ちがう{所|ところ}は{直|なお}せます。").replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</div><textarea id="ti" lang="en" autocapitalize="sentences" autocomplete="off" spellcheck="false" aria-label="声で入れた英語">'+h(T.txt||"")+'</textarea>'+
+  '<div class="row">'+(SR?'<button class="b" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button>':"")+'<button class="b" data-a="playmine">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="typeok">OK</button></div>';
  if(how==="type")body='<div class="row" style="flex-wrap:nowrap"><input type="text" id="ti" value="'+h(T.txt||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="English" aria-label="英語を入力"><button class="b go" data-a="typeok">OK</button></div>';
+ if(how==="abc")body=typedBox()+okRow()+kb();
+ if(how==="hand")body=hwBox()+((T.read||!canOcr())?readBox():"");
+ if(how==="photo")body='<div class="sm">'+J("{紙|かみ}に{書|か}いて、{写真|しゃしん}を{撮|と}ります。")+'</div><label class="b go" style="display:inline-flex;align-items:center">📷 '+J("{写真|しゃしん}を{撮|と}る・{選|えら}ぶ")+'<input id="ph" type="file" accept="image/*" capture="environment" style="display:none"></label>'+
+  (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<div class="row"><button class="b go" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):J("{読|よ}み{取|と}る"))+'</button></div>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
  if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
   '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
  return '<div class="keybox pop"><span class="lab">'+J("{英語|えいご}で{言|い}おう")+'</span> <span>'+J(fill(k.ja))+'</span>'+
   '<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>'+
   (T.peek?'<div class="en" style="margin-bottom:.4rem">'+EN(k.en)+'</div>':"")+tabs+'<div style="margin-top:.5rem">'+body+'</div>'+
   (T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"")+'</div>';}
+/* 手書き（Sunlit Path と同じ：横の線の入った白い紙。線の太さ・1つ戻す・広げる） */
+var LW=1400,LH=700;
+function drawStrokes(ctx,k){ctx.fillStyle="#fff";ctx.fillRect(0,0,LW*k,LH*k);ctx.strokeStyle="#cfd8e6";ctx.lineWidth=2*k;
+ for(var y=175;y<LH;y+=175){ctx.beginPath();ctx.moveTo(0,y*k);ctx.lineTo(LW*k,y*k);ctx.stroke();}
+ ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineJoin="round";
+ T.strokes.forEach(function(st){ctx.lineWidth=st.w*k;ctx.beginPath();st.p.forEach(function(pt,i){if(i)ctx.lineTo(pt[0]*k,pt[1]*k);else ctx.moveTo(pt[0]*k,pt[1]*k);});if(st.p.length===1)ctx.lineTo(st.p[0][0]*k+0.1,st.p[0][1]*k);ctx.stroke();});}
+function mountHW(){var box=$("#hwc"),cv=$("#hc");if(!box||!cv)return;var bw=box.clientWidth-8,bh=box.clientHeight-8;
+ var k=Math.max(0.05,Math.min(bw/LW,bh/LH)),dpr=window.devicePixelRatio||1;
+ cv.style.width=Math.floor(LW*k)+"px";cv.style.height=Math.floor(LH*k)+"px";cv.width=Math.floor(LW*k*dpr);cv.height=Math.floor(LH*k*dpr);
+ var ctx=cv.getContext("2d"),kk=k*dpr;drawStrokes(ctx,kk);var cu=null;
+ function pos(e){var r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/k),Math.round((e.clientY-r.top)/k)];}
+ cv.onpointerdown=function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}cu={w:T.thick?16:8,p:[pos(e)]};T.strokes.push(cu);drawStrokes(ctx,kk);};
+ cv.onpointermove=function(e){if(!cu)return;e.preventDefault();var p=pos(e),q=cu.p[cu.p.length-1];cu.p.push(p);ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineWidth=cu.w*kk;ctx.beginPath();ctx.moveTo(q[0]*kk,q[1]*kk);ctx.lineTo(p[0]*kk,p[1]*kk);ctx.stroke();};
+ cv.onpointerup=cv.onpointercancel=function(){cu=null;};}
+function hwImage(){if(!T.strokes.length)return "";var c=document.createElement("canvas");c.width=LW;c.height=LH;drawStrokes(c.getContext("2d"),1);return c.toDataURL("image/png");}
+function onPhoto(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);T.img=c.toDataURL("image/jpeg",0.82);T.read=false;T.msg="";render();};im.src=rd.result;};rd.readAsDataURL(f);}
+/* 読み取り：学校版（Sunlit Path の中）だけ。Sunlit Path と同じサーバーの readImage を使う（画像は保存しない） */
+function ocr(img){T.busy=true;T.msg="";render();
+ var done=function(t){T.busy=false;T.read=true;T.full=false;T.ocr=!!t;T.txt=String(t||"").replace(/\s+/g," ").trim();if(!T.txt){T.good=false;T.msg="{読|よ}み{取|と}れませんでした。{下|した}のキーボードで{入|い}れられます。";}render();};
+ try{parent.google.script.run.withSuccessHandler(function(r){done(r&&r.text);}).withFailureHandler(function(){done("");}).readImage({img:img});}catch(e){done("");}}
 function vScene(){var sc=EP1.scenes[S.sc],right="";
  if(S.phase==="pre"||S.phase==="post"){var arr=sc[S.phase],l=arr[S.li];right=lineHtml(l)+'<div class="row" style="justify-content:flex-end"><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div>';}
  else if(S.phase==="key")right=keyHtml(sc);
@@ -392,15 +454,15 @@ function vWords(){return hud()+'<h2>📖 '+J("{使|つか}える{言葉|こと�
 function vSet(){var r=S.set.rate;
  return hud()+'<h2>⚙ '+J("{設定|せってい}")+'</h2><div class="card"><h2>'+J("{読|よ}み{上|あ}げの{速|はや}さ")+'</h2><div class="row">'+[[0.5,"とてもゆっくり"],[0.7,"ゆっくり"],[0.85,"{普通|ふつう}"],[1,"{速|はや}い"]].map(function(o){return '<button class="b'+(r===o[0]?" on":"")+'" data-a="rate" data-v="'+o[0]+'" aria-pressed="'+(r===o[0])+'">'+J(o[1])+'</button>';}).join("")+'<button class="b" data-a="ratetest">🔊</button></div></div>'+
  '<div class="card"><div class="row"><button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+S.set.ja+'">'+J("{日本語|にほんご}を{出|だ}す")+'：'+(S.set.ja?"ON":"OFF")+'</button><button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+S.set.furi+'">'+J("ふりがな")+'：'+(S.set.furi?"ON":"OFF")+'</button><button class="b'+(S.set.kana?" on":"")+'" data-a="tkana" aria-pressed="'+!!S.set.kana+'">'+J("{英語|えいご}にカタカナ")+'：'+(S.set.kana?"ON":"OFF")+'</button></div><div class="dim sm" style="margin-top:.3rem">'+J("カタカナは{読|よ}み{方|かた}の{目安|めやす}です。{本当|ほんとう}の{音|おと}は 🔊 で{聞|き}きましょう。")+'</div></div>'+
- '<div class="card"><div class="row"><button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button><button class="b" data-a="reset">'+(T.reset?J("{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）"):J("{記録|きろく}を{消|け}して{最初|さいしょ}から"))+'</button></div></div>'+
+ '<div class="card"><div style="margin-bottom:.4rem">'+J("{名前|なまえ}")+'：<b>'+h(nm())+'</b>'+(S.name&&S.name!==nm()?'（'+h(S.name)+'）':"")+' <span class="dim sm">'+J("「キャラクターを{変|か}える」で{直|なお}せます。")+'</span></div><div class="row"><button class="b" data-a="go" data-v="maker">'+J("キャラクター・{名前|なまえ}を{変|か}える")+'</button><button class="b" data-a="reset">'+(T.reset?J("{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）"):J("{記録|きろく}を{消|け}して{最初|さいしょ}から"))+'</button></div></div>'+
  '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div><p class="dim sm">Sunlit Quest '+VERSION+'</p>';}
 
 /* ---------- 入力の一時の状態 ---------- */
-var T={peek:false,txt:"",msg:"",good:false,pool:[],put:[],heard:"",rec:false,reset:false,prev:"title",edit:false};
+var T={peek:false,txt:"",msg:"",good:false,pool:[],put:[],heard:"",rec:false,reset:false,prev:"title",edit:false,caps:false,strokes:[],thick:false,full:false,img:"",read:false,busy:false,ocr:false};
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,REC=null;
-if(EMB)SR=null;/* Sunlit Path の中（GAS の画面）ではマイクが使えないので、声のボタンを出さない */
+if(EMB)SR=null;/* Sunlit Path の中（GAS の画面）では「押して話す」が使えない。キーボードのマイクで入れる「声で」は使える */
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function keyStart(){var k=EP1.scenes[S.sc].key;T.peek=false;T.miss=0;T.txt="";T.msg="";T.good=false;T.heard="";T.put=[];T.pool=shuffle(k.tiles.concat(k.ex));if(T.pool.join(" ")===k.tiles.concat(k.ex).join(" ")&&T.pool.length>1)T.pool.reverse();if(S.how==="voice"&&!SR)S.how="tile";}
+function keyStart(){var k=EP1.scenes[S.sc].key;T.peek=false;T.miss=0;T.txt="";T.msg="";T.good=false;T.heard="";T.put=[];T.caps=false;T.strokes=[];T.full=false;T.img="";T.read=false;T.busy=false;T.ocr=false;T.pool=shuffle(k.tiles.concat(k.ex));if(T.pool.join(" ")===k.tiles.concat(k.ex).join(" ")&&T.pool.length>1)T.pool.reverse();}
 function lcs(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[0];for(j=1;j<=b.length;j++)m[i][j]=i===0?0:(a[i-1]===b[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1]));}return m[a.length][b.length];}
 function voiceOk(k,n){/* 声は聞き取りのゆれがある。手本と同じ順に7割合い、最初の言葉が同じで、否定の言葉が入っていなければよい */
  var tw=norm(k.en).split(" "),hw=n.split(" ");if(!n||hw[0]!==tw[0]||hw.length>tw.length+2)return false;
@@ -409,7 +471,7 @@ function voiceOk(k,n){/* 声は聞き取りのゆれがある。手本と同じ�
  return lcs(core,hw)/core.length>=0.7;}
 function judge(text,how){var sc=EP1.scenes[S.sc],k=sc.key,n=norm(text),ok=k.ok.test(n);
  if(!ok)ok=k.ok.test(n.replace(/\bim\b/g,"i'm").replace(/\bkais\b/g,"kai's").replace(/\bisnt\b/g,"isn't"));/* ' を打てなくても通す。正しい書き方は、言えた後の画面で見せる */
- if(!ok&&how==="voice")ok=voiceOk(k,n);
+ if(!ok&&(how==="voice"||how==="ocr"))ok=voiceOk(k,n);/* 声と読み取りは、ゆれがあるので少しゆるく見る */
  if(ok){T.msg="";T.miss=0;S.phase="done";if(!S.words.some(function(w){return w.en===k.en;}))S.words.push({en:k.en,ja:k.ja});S.log.push({t:Date.now(),ep:1,sc:S.sc,en:k.en,said:String(text).slice(0,80),how:how});if(S.log.length>300)S.log=S.log.slice(-300);store();say(k.en);}
  else{T.good=false;if(n){T.miss=(T.miss||0)+1;if(T.miss>=2){T.peek=true;T.msg="お{手本|てほん}の{英語|えいご}を{出|だ}しました。🧩 {並|なら}べる でも{進|すす}めます。";}else T.msg="おしい！ もう{一度|いちど}。お{手本|てほん}を{聞|き}いてみよう。";}else T.msg="{英語|えいご}を{入|い}れてから OK を{押|お}そう。";}
  render();}
@@ -426,7 +488,7 @@ function advance(){var sc=EP1.scenes[S.sc];
  store();render();speakLine();}
 
 var ACT={
- newgame:function(){if(S.av&&!T.reset){T.reset=true;render();return;}T.reset=false;T.edit=false;var keep=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.av=avDef();S.scr="maker";store();render();},
+ newgame:function(){if(S.av&&!T.reset){T.reset=true;render();return;}T.reset=false;T.edit=false;var keep=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.av=avDef();S.name=spNick();S.scr="maker";store();render();},
  cont:function(){T.reset=false;S.scr=S.at||"maker";render();speakLine();},
  preset:function(d){var p=PRESET[+d.v],a=S.av;["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});render();},
  hair:function(d){S.av.hair=+d.v;render();},hc:function(d){S.av.hc=+d.v;render();},skin:function(d){S.av.skin=+d.v;render();},shirt:function(d){S.av.shirt=+d.v;render();},
@@ -441,16 +503,23 @@ var ACT={
  peekja:function(){S.set.ja=true;store();render();},
  model:function(){say(EP1.scenes[S.sc].key.en);},
  peek:function(){T.peek=!T.peek;render();},
- how:function(d){S.how=d.v;T.msg="";store();render();},
- typeok:function(){var i=$("#ti");T.txt=i?i.value:"";judge(T.txt,"type");},
+ how:function(d){S.how=d.v;T.msg="";T.full=false;store();render();},
+ typeok:function(){var i=$("#ti");T.txt=i?i.value:"";judge(T.txt,S.how==="voice"?"voice":"type");},
+ txtok:function(){T.full=false;judge(T.txt,(S.how==="hand"||S.how==="photo")?(T.ocr?"ocr":S.how):"abc");},
+ playmine:function(){var i=$("#ti");if(i)T.txt=i.value;if(norm(T.txt))say(T.txt,"Y");},
+ key:function(d){T.txt=(T.txt||"")+d.v;if(T.caps&&/[A-Z]/.test(d.v))T.caps=false;T.msg="";render();},
+ caps:function(){T.caps=!T.caps;render();},bs:function(){T.txt=String(T.txt||"").slice(0,-1);render();},clr:function(){T.txt="";render();},
+ kbl:function(d){S.set.kbl=d.v;store();render();},
+ hwfull:function(){T.full=!T.full;render();},hwthick:function(){T.thick=!T.thick;render();},hwundo:function(){T.strokes.pop();render();},hwclr:function(){T.strokes=[];render();},
+ read:function(){var img=S.how==="hand"?hwImage():T.img;if(!img){T.good=false;T.msg="まだ{書|か}いていません。";render();return;}ocr(img);},
  put:function(d){T.put.push(+d.v);T.msg="";render();},unput:function(d){T.put=T.put.filter(function(i){return i!==+d.v;});render();},tileclr:function(){T.put=[];T.msg="";render();},
  tileok:function(){judge(T.put.map(function(i){return T.pool[i];}).join(" "),"tile");},
  mic:function(){if(!SR)return;if(T.rec&&REC){try{REC.stop();}catch(e){}return;}
   try{REC=new SR();REC.lang="en-US";REC.interimResults=false;REC.maxAlternatives=3;
-   REC.onresult=function(ev){var alts=[],r=ev.results[0],i;for(i=0;i<r.length;i++)alts.push(r[i].transcript);T.heard=alts[0]||"";var k=EP1.scenes[S.sc].key,hit=alts.filter(function(a){return k.ok.test(norm(a));})[0];T.rec=false;judge(hit||alts[0]||"","voice");};
-   REC.onerror=function(ev){T.rec=false;var er=ev&&ev.error;if(er==="not-allowed"||er==="service-not-allowed"||er==="audio-capture"){SR=null;S.how="tile";T.msg="この{画面|がめん}ではマイクが{使|つか}えません。🧩 {並|なら}べる か ⌨ タイピングで{進|すす}めます。";}else T.msg="{声|こえ}を{聞|き}き{取|と}れませんでした。もう{一度|いちど}{押|お}して{話|はな}すか、{並|なら}べる・タイピングで{進|すす}めます。";T.good=false;render();};
+   REC.onresult=function(ev){var alts=[],r=ev.results[0],i;for(i=0;i<r.length;i++)alts.push(r[i].transcript);T.heard=alts[0]||"";T.txt=T.heard;var k=EP1.scenes[S.sc].key,hit=alts.filter(function(a){return k.ok.test(norm(a));})[0];T.rec=false;judge(hit||alts[0]||"","voice");};
+   REC.onerror=function(ev){T.rec=false;var er=ev&&ev.error;if(er==="not-allowed"||er==="service-not-allowed"||er==="audio-capture"){SR=null;T.msg="「{押|お}して{話|はな}す」は、この{画面|がめん}では{使|つか}えません。{枠|わく}を{押|お}して、キーボードの 🎤 マイクで{入|い}れてください。";}else T.msg="{声|こえ}を{聞|き}き{取|と}れませんでした。もう{一度|いちど}{押|お}して{話|はな}すか、{並|なら}べる・タイピングで{進|すす}めます。";T.good=false;render();};
    REC.onend=function(){if(T.rec){T.rec=false;render();}};
-   T.rec=true;T.heard="";T.msg="";render();REC.start();}catch(e){T.rec=false;SR=null;S.how="tile";T.msg="この{画面|がめん}ではマイクが{使|つか}えません。🧩 {並|なら}べる か ⌨ タイピングで{進|すす}めます。";render();}},
+   T.rec=true;T.heard="";T.msg="";render();REC.start();}catch(e){T.rec=false;SR=null;T.msg="「{押|お}して{話|はな}す」は、この{画面|がめん}では{使|つか}えません。{枠|わく}を{押|お}して、キーボードの 🎤 マイクで{入|い}れてください。";render();}},
  place:function(d){enter(d.v);},
  go:function(d){if(/^(call|scene|map|end|title)$/.test(S.scr))T.prev=S.scr;if(d.v==="maker"){if(!S.av)S.av=avDef();T.edit=true;}S.scr=d.v;T.reset=false;render();},
  back:function(){S.scr=T.prev||"title";T.reset=false;render();},
@@ -471,10 +540,13 @@ function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,map:v
   document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
   if(same){window.scrollTo(0,sy);if(fa&&S.scr==="maker"){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
  LASTSCR=S.scr;
+ if($("#hwc"))mountHW();
  if(keep){var ti=$("#ti");if(ti){ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length);}catch(e){}}}
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var f=ACT[b.dataset.a];if(f)f(b.dataset);});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="ti"){e.preventDefault();ACT.typeok();}});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="ph")onPhoto(e);});
+window.addEventListener("resize",function(){if($("#hwc"))mountHW();});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"){S.name=String(e.target.value).slice(0,12);var nn=$("#nmn");if(nn)nn.innerHTML=nameNote();var hn=document.querySelector(".hud .nm");if(hn)hn.textContent=nm();}if(e.target&&e.target.id==="ti")T.txt=e.target.value;});
 load();S.scr="title";
 window.__SQ={get S(){return S;},T:T,EP1:EP1,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
