@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.45 public
+- Version: v0.46 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -14,6 +14,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.32: The grammar focus and "Build it" now follow the display switch (kanji / furigana / English labels). Word tiles are also an answer method when you write sentences in a theme (Express, Talk and My sentence stages).
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
+- v0.46: Three more Grammar focus units (third person -s, nouns and numbers, present progressive). The grammar list now shows "steps" and can-do statements instead of grade labels. A new "My grammar garden" page shows each learner's progress with flowers on the grammar map. For the school (GAS) version, a small extra server file (tools/gramreport.gs) builds a "student x grammar" sheet for the teacher.
 - v0.45: Six new Grammar focus units for the first half of junior-high year 1 (question words, commands and Let's, pronouns, can, first past forms, like ~ing), written only with grammar taught before each unit. A new "Grammar map" page shows how the 48 grammar items follow the Japanese Course of Study (elementary to high school), with links to the source documents.
 - v0.44: The home screen has a "Sunlit Quest" button. The public version moves to quest.html; the school (GAS) version loads quest.html through a small server file (tools/questserver.gs) and opens it in a frame on top, with a "Back to Sunlit Path" button.
 - Sunlit Quest v0.1 (quest.html, prototype): an adventure game in the same place as Sunlit Path. You make your own character (hair, clothes, wheelchair, forearm crutches, white cane, bags, hearing aid, glasses), then move through a town by saying, typing or arranging English sentences. Episode 1 "The Lake Town" uses be-verb and general-verb sentences. No AI; the script is fixed; progress stays in the browser.
