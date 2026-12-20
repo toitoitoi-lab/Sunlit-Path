@@ -74,6 +74,7 @@ h2,h3{margin:0 0 .4rem;font-size:1.05rem}
 }
 ruby rt{font-size:.55em}
 .sp{flex:1}
+.after{display:flex;flex-direction:column;gap:.35rem}.aft{display:flex;align-items:center;gap:.7rem;padding:.45rem .7rem;border:2px dashed rgba(255,255,255,.22);border-radius:.6rem;opacity:.62}.aftl{flex:none;min-width:6.2em;font-size:1.15em}.aft span:nth-child(2){flex:1;min-width:0}.aftk{flex:none}
 </style>
 </head>
 <body>
@@ -84,7 +85,7 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.3.1";
+var VERSION="v0.3.2";
 var KEY="sunlit_sounds_01";
 function $(s){return document.querySelector(s);}
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -298,6 +299,10 @@ function vHome(){var cont="";for(var i=0;i<ORDER.length;i++){if(!allDone(ORDER[i
    if(!has)return '<span class="snd lock ltr" aria-hidden="true">'+h(s)+'</span>';
    var ul=unlocked(s);return '<button class="snd ltr'+(ul?"":" lock")+(s===cont?" cur":"")+'" data-a="snd" data-v="'+s+'"'+(ul?"":" disabled")+' aria-label="'+h(s)+'">'+h(s)+'<small>'+(ul?mark(s):"🔒")+'</small></button>';}).join("")+'</div>'+
    (has?'<div class="dim" style="margin-top:.4rem">・'+J("まだ")+'　🌱 '+J("{始|はじ}めた")+'　🌸 '+J("8つの{段|だん}が{終|お}わった")+'　🔒 '+J(CFG.limit?"{先生|せんせい}が{開|ひら}くまで{待|ま}ちます":"{前|まえ}の{音|おと}が{終|お}わると{開|ひら}きます")+'</div>':"")+'</div>';});
+ /* v0.3.2 42音のあとに学ぶこと（枠だけ） */
+ o+='<div class="card"><h3>'+J("42の{音|おと}のあと")+' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span></h3><div class="after">'+
+  [["ai  ay  a_e","{同|おな}じ{音|おと}の、ちがうつづり"],["the  was  to","ひっかけ{単語|たんご}（{音|おと}のとおりに{読|よ}めない{単語|たんご}）"],["A a  B b","{大文字|おおもじ}と、{文字|もじ}の{名前|なまえ}"],["It is a cat.","{短|みじか}い{文|ぶん}を{読|よ}む・{書|か}く"]].map(function(x){
+   return '<div class="aft" aria-disabled="true"><span class="ltr aftl">'+h(x[0])+'</span><span>'+J(x[1])+'</span><span class="aftk">🔒</span></div>';}).join("")+'</div></div>';
  o+='<div class="dim">Sunlit Sounds '+VERSION+'　'+J("{文字|もじ}の{音|おと}は、{今|いま}は{機械|きかい}で{作|つく}った{仮|かり}の{音|おと}です。あとで{先生|せんせい}の{声|こえ}に{入|い}れかえます。")+'</div></div>';
  return o;}
 
