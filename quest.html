@@ -82,6 +82,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 .hw{display:flex;flex-direction:column;gap:.4rem}
 .hwc{height:36vh;min-height:11rem;display:grid;place-items:center;background:#0a1020;border-radius:.6rem;overflow:hidden}
 .hw.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:var(--bg);padding:.5rem}.hw.full .hwc{flex:1;height:auto}
+@media (max-width:480px){.howtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}.howtabs .b{font-size:14px;padding:4px 2px;min-height:40px;white-space:nowrap;text-align:center}}
 .keyq{position:sticky;top:0;z-index:5;background:var(--key);margin:-.3rem -.3rem .2rem;padding:.3rem;border-radius:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
 .keyq .kqt{flex:1 1 12rem;min-width:0}.keyq .kqe{flex:1 1 100%;font-size:1.15rem}
 .keyq.inhw{position:static;margin:0;padding:.25rem .5rem;border:2px solid var(--acc)}.keyq.inhw .b{font-size:14px;padding:4px 9px;min-height:36px;white-space:nowrap}
@@ -448,7 +449,7 @@ function lineHtml(l){
 function gramIdx(id){try{if(!EMB||!id)return -1;var G=parent.__WP&&parent.__WP.GRAM,i;if(!G)return -1;for(i=0;i<G.length;i++)if(G[i].id===id)return i;}catch(e){}return -1;}
 function gramRow(k){if(!k.g)return "";var gi=gramIdx(k.g[1]);
  return '<div class="row sm" style="margin:.3rem 0"><span class="item">📘 '+J("{文法|ぶんぽう}")+'：'+J(k.g[0])+'</span>'+(gi>=0?'<button class="b" data-a="gram" data-v="'+gi+'">'+J("{文法|ぶんぽう}フォーカスで{練習|れんしゅう}する")+'</button>':"")+'</div>';}
-/* 答え方は Sunlit Path とそろえる：並べる／声で（キーボードのマイク）／タイピング／ABCキーボード／手書き／写真 */
+/* 答え方は Sunlit Path とそろえる：並べる／声で（キーボードのマイク）／タイピング／画面のキー／手書き／写真 */
 function canOcr(){try{return EMB&&!!(parent.google&&parent.google.script&&parent.google.script.run);}catch(e){return false;}}
 function typedBox(){return '<div class="typed" aria-label="入れた文">'+h(T.txt)+'<span class="cur"></span></div>';}
 function okRow(){return '<div class="row"><button class="b" data-a="playmine" aria-label="入れた文を聞く">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="txtok">OK</button></div>';}
@@ -476,8 +477,8 @@ function hwBox(k){return '<div class="hw'+(T.full?" full":"")+'">'+(T.full&&k?ke
   '</div><div class="hwc" id="hwc"><canvas id="hc" aria-label="手書きのスペース"></canvas></div></div>';}
 function readBox(){return '<div class="dim sm">'+(canOcr()?J("{読|よ}み{取|と}った{文|ぶん}です。ちがう{所|ところ}は、{下|した}のキーボードで{直|なお}せます。"):J("{書|か}いた{文|ぶん}を、{下|した}のキーボードで{入|い}れます（この{画面|がめん}には{読|よ}み{取|と}りがありません）。"))+'</div>'+typedBox()+okRow()+kb();}
 function keyHtml(sc){var k=sc.key,how=S.how;
- var list=[["tile","🧩 "+J("{並|なら}べる")],["voice","🎤 "+J("{声|こえ}で")],["type","⌨ タイピング"],["abc","🔤 ABC"+J("キーボード")],["hand","✍ "+J("{手書|てが}き")],["photo","📷 "+J("{写真|しゃしん}")]];
- var tabs='<div class="row" role="tablist">'+list.map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
+ var list=[["tile","🧩 "+J("{並|なら}べる")],["voice","🎤 "+J("{声|こえ}で")],["type","⌨ タイピング"],["abc","🔤 "+J("{画面|がめん}のキー")],["hand","✍ "+J("{手書|てが}き")],["photo","📷 "+J("{写真|しゃしん}")]];
+ var tabs='<div class="row howtabs" role="tablist">'+list.map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
  var body="";
  if(how==="voice")body='<div class="sm">'+J("{下|した}の{枠|わく}を{押|お}して、キーボードの <b>🎤 マイク</b> を{押|お}してから、{英語|えいご}で{話|はな}します。ちがう{所|ところ}は{直|なお}せます。").replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</div><textarea id="ti" lang="en" autocapitalize="sentences" autocomplete="off" spellcheck="false" aria-label="声で入れた英語">'+h(T.txt||"")+'</textarea>'+
   '<div class="row">'+(SR?'<button class="b" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button>':"")+'<button class="b" data-a="playmine">▶ '+J("{聞|き}く")+'</button><span style="flex:1"></span><button class="b go" data-a="typeok">OK</button></div>';
