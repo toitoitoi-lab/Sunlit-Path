@@ -47,8 +47,12 @@ input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:.45rem}
 .opt{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem;text-align:center;font-size:.85rem}
 .opt canvas{width:3.4rem;height:4.5rem;image-rendering:pixelated}
-.prev{display:flex;gap:.8rem;justify-content:center;align-items:flex-end;background:#22315a;border-radius:.8rem;padding:.6rem}
-.prev canvas{width:7.5rem;height:10rem;image-rendering:pixelated}
+.prev{display:flex;gap:.8rem;justify-content:center;align-items:flex-end;background:#22315a;border-radius:.8rem;padding:.4rem .6rem;flex:1}
+.prev canvas{width:5.4rem;height:7.2rem;image-rendering:pixelated}
+.mktop{position:sticky;top:0;z-index:5;background:var(--bg);padding:.4rem 0 .5rem;border-bottom:2px solid var(--line);display:flex;gap:.6rem;align-items:stretch}
+.mktop .side{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;min-width:7.5rem}
+.mktop h1{font-size:1.05rem;margin:0}
+@media (min-height:900px){.prev canvas{width:7.5rem;height:10rem}}
 .prev div{text-align:center;font-size:.8rem;color:var(--dim)}
 .sw{width:2.3rem;height:2.3rem;min-width:2.3rem;min-height:2.3rem;border-radius:50%;border:3px solid var(--line);padding:0}
 .sw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
@@ -76,9 +80,9 @@ input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem
 <body>
 <div id="app"></div>
 <script>
-/* Sunlit Quest v0.1 public — 英語で進む冒険（Sunlit Path の冒険編）
+/* Sunlit Quest v0.1.1 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.1";
+var VERSION="v0.1.1";
 var KEY="sunlit_quest_01";
 var $=function(s){return document.querySelector(s);};
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -270,12 +274,13 @@ function vTitle(){return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENT
 function swatches(list,cur,act){return '<div class="row">'+list.map(function(c,i){return '<button class="sw'+(i===cur?" on":"")+'" style="background:'+c+'" data-a="'+act+'" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+(i===cur)+'"></button>';}).join("")+'</div>';}
 function opts(list,cur,act){return '<div class="row">'+list.map(function(o){return '<button class="b'+(o[0]===cur?" on":"")+'" data-a="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+J(o[1])+'</button>';}).join("")+'</div>';}
 function vMaker(){var a=S.av;
- return '<h1>'+J("キャラクターを{作|つく}る")+'</h1><div class="two"><div>'+
- '<div class="card"><div class="prev"><div><canvas id="pf" width="96" height="128"></canvas><br>'+J("{前|まえ}")+'</div><div><canvas id="pb" width="96" height="128"></canvas><br>'+J("{後|うし}ろ")+'</div></div></div>'+
+ return '<div class="mktop"><div class="prev"><div><canvas id="pf" width="96" height="128"></canvas><br>'+J("{前|まえ}")+'</div><div><canvas id="pb" width="96" height="128"></canvas><br>'+J("{後|うし}ろ")+'</div></div>'+
+ '<div class="side"><h1>'+J("キャラクターを{作|つく}る")+'</h1><div class="dim sm">'+J("{下|した}で{選|えら}ぶと、ここがすぐ{変|か}わります。")+'</div><button class="b go" data-a="makerok">'+J("これで{決|き}める")+' ▶</button></div></div>'+
+ '<div class="two"><div>'+
  '<div class="card"><h2>'+J("{名前|なまえ}（ローマ{字|じ}。ニックネームで）")+'</h2><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora" autocomplete="off" autocapitalize="words"><div class="dim sm">'+J("{本名|ほんみょう}でなくてかまいません。")+'</div></div>'+
  '<div class="card"><h2>'+J("{見本|みほん}から{選|えら}ぶ")+'</h2><div class="grid">'+PRESET.map(function(p,i){return '<button class="b opt" data-a="preset" data-v="'+i+'" aria-label="見本 '+(i+1)+'"><canvas class="pv" data-i="'+i+'" width="48" height="64"></canvas></button>';}).join("")+'</div></div>'+
- '</div><div>'+
  '<div class="card"><h2>'+J("{髪型|かみがた}")+'</h2><div class="row">'+HAIRN.map(function(n,i){return '<button class="b'+(a.hair===i?" on":"")+'" data-a="hair" data-v="'+i+'" aria-pressed="'+(a.hair===i)+'">'+n+'</button>';}).join("")+'</div><h2 style="margin-top:.6rem">'+J("{髪|かみ}の{色|いろ}")+'</h2>'+swatches(HAIR,a.hc,"hc")+'<h2 style="margin-top:.6rem">'+J("{肌|はだ}の{色|いろ}")+'</h2>'+swatches(SKIN,a.skin,"skin")+'</div>'+
+ '</div><div>'+
  '<div class="card"><h2>'+J("{服|ふく}")+'</h2>'+swatches(CLOTH,a.shirt,"shirt")+'<div style="height:.5rem"></div>'+opts(BOT,a.bot,"bot")+'<div style="height:.5rem"></div>'+swatches(CLOTH,a.bc,"bc")+'</div>'+
  '<div class="card"><h2>'+J("{移動|いどう}と{使|つか}う{道具|どうぐ}")+'</h2>'+opts(MOVE,a.move,"move")+'</div>'+
  '<div class="card"><h2>'+J("かばん")+'</h2>'+opts(BAG.filter(function(b){return b[0]!=="chairbag"||a.move==="chair";}),a.bag,"bag")+(a.bag!=="none"?'<div style="height:.5rem"></div>'+swatches(CLOTH,a.bagc,"bagc"):"")+'</div>'+
@@ -390,15 +395,18 @@ var ACT={
  reset:function(){if(!T.reset){T.reset=true;render();return;}var keep=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=keep;T.reset=false;T.prev="title";store();render();},
  again:function(){S.done={};S.clue={};S.ended=false;enter("s1");}
 };
+var LASTSCR="";
 function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,map:vMap,end:vEnd,words:vWords,set:vSet}[S.scr]||vTitle;
- var act=document.activeElement,keep=act&&act.id==="ti";
+ var act=document.activeElement,keep=act&&act.id==="ti",same=LASTSCR===S.scr,sy=window.scrollY||0,fa=act&&act.dataset?act.dataset.a:null,fv=act&&act.dataset?act.dataset.v:null,nmFocus=act&&act.id==="nm";
  if(S.scr==="scene"&&S.phase==="key"&&!T.pool.length)keyStart();
  $("#app").innerHTML=v();
  var hd=$("#hd");if(hd&&S.av)headInto(hd,S.av);
  var cv=$("#cv");if(cv){if(S.scr==="title")paint(cv,"sunset",[["kai",44,24],["dog",100,72]]);else{var sc=EP1.scenes[S.sc];paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
  if(S.scr==="maker"){var f=$("#pf"),b=$("#pb");[[f,false],[b,true]].forEach(function(p){var x=p[0].getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,96,128);drawAv(x,S.av,0,0,4,p[1]);});
   document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
-  if(keep){var ti=$("#ti");if(ti){ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length);}catch(e){}}}
+  if(same){window.scrollTo(0,sy);if(fa&&S.scr==="maker"){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
+ LASTSCR=S.scr;
+ if(keep){var ti=$("#ti");if(ti){ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length);}catch(e){}}}
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var f=ACT[b.dataset.a];if(f)f(b.dataset);});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="ti"){e.preventDefault();ACT.typeok();}});
