@@ -146,7 +146,9 @@ textarea{min-height:5rem;font-size:1.2rem}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top;font-size:.9rem}
 .modal{position:fixed;inset:0;background:#000c;z-index:60;display:grid;place-items:center;padding:1rem}
 .modal .card{max-width:34rem;width:100%;max-height:90vh;overflow:auto}
-.toast{position:fixed;left:50%;top:4.2rem;pointer-events:none;transform:translateX(-50%);background:var(--go);color:var(--ongo);font-weight:700;padding:.5rem 1rem;border-radius:.8rem;z-index:70;max-width:90vw}
+/* v0.50.1：お知らせは、ボタンとちがう見た目にする（ボタン＝色でぬる。お知らせ＝地の色に字、太い枠、押せない） */
+.toast{position:fixed;left:50%;top:4.2rem;pointer-events:none;transform:translateX(-50%);background:var(--bg);color:var(--tx);font-weight:700;padding:.5rem .9rem;border:3px solid var(--kai);border-left-width:.7rem;border-radius:.5rem;z-index:70;max-width:90vw;width:max-content;box-shadow:0 .3rem 1rem rgba(0,0,0,.45)}
+@media (max-width:700px){.toast{top:6.8rem}}
 .stg{background:transparent;font:inherit;cursor:pointer;min-height:36px}
 .slot{color:var(--go);font-style:italic;font-weight:700;padding:0 .2em}
 .say.tier{margin-top:.35rem;background:var(--panel2)}
@@ -254,7 +256,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.50";
+var VERSION="v0.50.1";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
