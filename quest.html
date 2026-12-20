@@ -80,9 +80,11 @@ input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem
 <body>
 <div id="app"></div>
 <script>
-/* Sunlit Quest v0.1.1 public — 英語で進む冒険（Sunlit Path の冒険編）
+/* Sunlit Quest v0.1.2 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.1.1";
+var VERSION="v0.1.2";
+var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
+var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
 var $=function(s){return document.querySelector(s);};
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -280,7 +282,7 @@ function hud(){if(!S.av)return "";
 function vTitle(){return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div class="logo">Sunlit Quest</div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
  '<div class="card"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap"><span class="tag">EPISODE 1</span>The Lake Town ― '+J(EP1.ja)+'</div></div></div>'+
  '<div class="row" style="justify-content:center">'+(S.av?'<button class="b go" data-a="cont">▶ '+J("{続|つづ}きから")+'</button><button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>')+'</div>'+
- '<p class="dim sm" style="text-align:center">'+VERSION+' ／ '+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad やスマホの{中|なか}だけに{残|のこ}ります。")+'</p>';}
+ (WEB&&!EMB?'<p style="text-align:center"><a href="./" style="color:var(--acc2)">◀ Sunlit Path '+J("にもどる")+'</a></p>':"")+'<p class="dim sm" style="text-align:center">'+VERSION+' ／ '+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad やスマホの{中|なか}だけに{残|のこ}ります。")+'</p>';}
 
 function swatches(list,cur,act){return '<div class="row">'+list.map(function(c,i){return '<button class="sw'+(i===cur?" on":"")+'" style="background:'+c+'" data-a="'+act+'" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+(i===cur)+'"></button>';}).join("")+'</div>';}
 function opts(list,cur,act){return '<div class="row">'+list.map(function(o){return '<button class="b'+(o[0]===cur?" on":"")+'" data-a="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+J(o[1])+'</button>';}).join("")+'</div>';}
