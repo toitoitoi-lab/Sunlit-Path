@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunlit Quest</title>
+<style>
+:root{--bg:#0d1424;--panel:#17213a;--panel2:#1f2c4d;--line:#34446e;--ink:#f3f6ff;--dim:#b4c0df;--acc:#ffc94d;--acc2:#6fe3c1;--ok:#7be08a;--ng:#ff9a8a;--key:#101a30}
+*{box-sizing:border-box}
+html{font-size:clamp(16px,2.1vw,20px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+#app{max-width:1100px;margin:0 auto;padding:.5rem .6rem calc(1.2rem + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{background:var(--panel2);border:2px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;min-height:2.9rem;min-width:2.9rem;line-height:1.3}
+.b.go{background:var(--acc);border-color:var(--acc);color:#221a00;font-weight:700}
+.b.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.b:disabled{opacity:.45;cursor:default}
+.b:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .8rem;margin:.5rem 0}
+.dim{color:var(--dim)}
+.sm{font-size:.86rem}
+h1{font-size:1.5rem;margin:.3rem 0}
+h2{font-size:1.1rem;margin:.2rem 0 .4rem}
+rt{font-size:.55em;color:var(--dim)}
+.hud{display:flex;align-items:center;gap:.5rem;padding:.3rem 0}
+.hud canvas{width:2.6rem;height:2.6rem;border-radius:.5rem;background:#2a3a66;border:2px solid var(--line);image-rendering:pixelated}
+.hud .nm{font-weight:700;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .lv{background:var(--key);border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;font-size:.85rem;white-space:nowrap}
+.hud .sp{flex:1}
+.bar{height:.45rem;background:var(--key);border-radius:999px;overflow:hidden;min-width:3rem;flex:1;max-width:8rem}
+.bar i{display:block;height:100%;background:var(--acc2)}
+.stage{position:relative;border-radius:.9rem;overflow:hidden;border:2px solid var(--line);background:#000}
+.stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.cap{padding:.35rem .6rem;background:#0a1020;font-size:.9rem;border-top:2px solid var(--line)}
+.cap .tag{display:inline-block;background:var(--acc2);color:#04241b;font-weight:700;border-radius:.3rem;padding:0 .4rem;font-size:.75rem;margin-right:.4rem;letter-spacing:.04em}
+.who{font-weight:700;color:var(--acc)}
+.en{font-size:1.25rem;font-weight:700;line-height:1.4;word-break:break-word}
+.ja{color:var(--dim)}
+.keybox{background:var(--key);border:2px solid var(--acc);border-radius:.9rem;padding:.7rem .8rem;margin:.5rem 0}
+.keybox .lab{display:inline-block;background:var(--acc);color:#221a00;font-weight:700;border-radius:.3rem;padding:0 .45rem;font-size:.8rem}
+input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem;border:2px solid var(--line);background:#0a1020;color:var(--ink);min-height:2.9rem}
+.tiles{display:flex;flex-wrap:wrap;gap:.45rem;min-height:3.2rem;align-items:center}
+.tile{background:#28396a;border:2px solid #4d64a6;border-radius:.6rem;padding:.45rem .7rem;min-height:2.8rem;font-weight:700;font-size:1.05rem}
+.ans{background:#0a1020;border:2px dashed var(--line);border-radius:.7rem;padding:.4rem;margin:.4rem 0}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:.45rem}
+.opt{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem;text-align:center;font-size:.85rem}
+.opt canvas{width:3.4rem;height:4.5rem;image-rendering:pixelated}
+.prev{display:flex;gap:.8rem;justify-content:center;align-items:flex-end;background:#22315a;border-radius:.8rem;padding:.6rem}
+.prev canvas{width:7.5rem;height:10rem;image-rendering:pixelated}
+.prev div{text-align:center;font-size:.8rem;color:var(--dim)}
+.sw{width:2.3rem;height:2.3rem;min-width:2.3rem;min-height:2.3rem;border-radius:50%;border:3px solid var(--line);padding:0}
+.sw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.phone{max-width:22rem;margin:.6rem auto;background:#05080f;border:4px solid #3a4a78;border-radius:1.6rem;padding:.8rem .7rem 1rem}
+.phone .scr{background:linear-gradient(#27407a,#16223f);border-radius:1rem;padding:.7rem;text-align:center}
+.phone canvas{width:8rem;height:8rem;image-rendering:pixelated;border-radius:50%;background:#35508f;border:3px solid #6f8bd0}
+.bub{background:#fff;color:#1a2238;border-radius:1rem;padding:.5rem .8rem;margin:.6rem 0;text-align:left}
+.bub rt{color:#55617f}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
+.place{display:flex;flex-direction:column;gap:.2rem;align-items:flex-start;text-align:left;padding:.7rem}
+.place b{font-size:1.05rem}
+.items{display:flex;gap:.4rem;flex-wrap:wrap}
+.item{background:var(--key);border:1px solid var(--line);border-radius:.6rem;padding:.2rem .6rem;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#221a00;font-weight:700;border-radius:999px;padding:.5rem 1.1rem;z-index:9;max-width:92vw;text-align:center}
+.ttl{text-align:center;padding:1.2rem 0}
+.ttl .logo{font-size:2.2rem;font-weight:800;letter-spacing:.04em;color:var(--acc)}
+.ttl .sub{color:var(--acc2);letter-spacing:.2em;font-size:.85rem}
+@media (min-width:820px) and (orientation:landscape){
+ .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.7rem;align-items:start}
+ .two .card:first-child,.two .keybox:first-child{margin-top:0}
+}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Sunlit Quest v0.1 public — 英語で進む冒険（Sunlit Path の冒険編）
+   会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
+var VERSION="v0.1";
+var KEY="sunlit_quest_01";
+var $=function(s){return document.querySelector(s);};
+function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- 保存 ---------- */
+var DEF={scr:"title",at:"",name:"",av:null,call:0,sc:null,li:0,phase:"pre",done:{},clue:{},words:[],log:[],set:{rate:0.85,ja:true,furi:false},how:"type",ended:false};
+var S=JSON.parse(JSON.stringify(DEF));
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object"){for(var k in DEF)if(o[k]!==undefined)S[k]=o[k];if(!S.set)S.set=DEF.set;}}catch(e){}}
+function store(){if(/^(maker|call|scene|map|end)$/.test(S.scr))S.at=S.scr;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- 日本語（ふりがな） {漢字|よみ} ---------- */
+function J(t){return h(t).replace(/\{([^|{}]+)\|([^{}]+)\}/g,function(m,a,b){return S.set.furi?"<ruby>"+a+"<rt>"+b+"</rt></ruby>":a;});}
+function plain(t){return String(t).replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1");}
+
+/* ---------- 読み上げ ---------- */
+var lastSay=0,ACX=null;
+function audioWake(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ACX)ACX=new C();if(ACX.state==="suspended")ACX.resume();var b=ACX.createBuffer(1,Math.floor(ACX.sampleRate*0.3),ACX.sampleRate),s=ACX.createBufferSource();s.buffer=b;s.connect(ACX.destination);s.start(0);}catch(e){}}
+function say(text,pitch){
+ var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;
+ var idle=Date.now()-lastSay>4000,was=sy.speaking||sy.pending;
+ try{sy.cancel();}catch(e){}
+ if(idle)audioWake();
+ var u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=S.set.rate;u.pitch=pitch||1;
+ try{var vs=sy.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang);});var v=vs.filter(function(v){return /en[-_]US/i.test(v.lang);})[0]||vs[0];if(v)u.voice=v;}catch(e){}
+ lastSay=Date.now();
+ setTimeout(function(){try{sy.speak(u);lastSay=Date.now();}catch(e){}},idle?320:(was?200:60));
+}
+
+/* ---------- ドット絵：人 ---------- */
+var SKIN=["#f6d2b0","#e9b98f","#c98d5e","#8d5a3b"];
+var HAIR=["#2b2018","#5a3a22","#a66a2c","#d8b24a","#8d8f98","#b23b3b","#3b5fb2"];
+var CLOTH=["#e85d5d","#f0a23a","#f2d34a","#58b96b","#3f9fd8","#5868d8","#a66bd6","#f08fb4","#f3f3f3","#3c4254"];
+var HAIRN=["ショート","つんつん","ボブ","ロング","ポニーテール","ベリーショート"];
+var MOVE=[["walk","{歩|ある}く（{道具|どうぐ}なし）"],["chair","{車|くるま}いす"],["crutch","クラッチ（つえ）"],["cane","{白杖|はくじょう}"]];
+var BAG=[["none","なし"],["pack","リュック"],["knap","ナップサック"],["cross","たすき{掛|が}け"],["chairbag","{車|くるま}いすのかばん"]];
+var ACC=[["aid","{補聴器|ほちょうき}"],["sun","サングラス"],["glass","めがね"]];
+function has(a,k){return Array.isArray(a.acc)?a.acc.indexOf(k)>=0:a.acc===k;}
+var BOT=[["pants","ズボン"],["skirt","スカート"]];
+var PRESET=[
+ {hair:0,hc:0,skin:0,shirt:4,bot:"pants",bc:9},{hair:1,hc:1,skin:1,shirt:3,bot:"pants",bc:5},{hair:5,hc:0,skin:0,shirt:1,bot:"pants",bc:9},
+ {hair:2,hc:0,skin:0,shirt:7,bot:"skirt",bc:5},{hair:3,hc:1,skin:1,shirt:6,bot:"pants",bc:9},{hair:4,hc:2,skin:0,shirt:2,bot:"skirt",bc:4}];
+function avDef(){var p=PRESET[0];return {hair:p.hair,hc:p.hc,skin:p.skin,shirt:p.shirt,bot:p.bot,bc:p.bc,move:"walk",bag:"none",bagc:0,acc:[]};}
+function shade(c,f){var n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,Math.round(r*f)));g=Math.max(0,Math.min(255,Math.round(g*f)));b=Math.max(0,Math.min(255,Math.round(b*f)));return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+/* 24×32 のマスに描く。back=true で後ろ姿 */
+function drawAv(ctx,a,ox,oy,sc,back){
+ function P(x,y,w,hh,c){ctx.fillStyle=c;ctx.fillRect(ox+x*sc,oy+y*sc,w*sc,hh*sc);}
+ var sk=SKIN[a.skin]||SKIN[0],hc=HAIR[a.hc]||HAIR[0],sh=CLOTH[a.shirt]||CLOTH[0],bc=CLOTH[a.bc]||CLOTH[9],bg=CLOTH[a.bagc]||CLOTH[0];
+ var chair=a.move==="chair",dy=chair?2:0,met="#9aa3b8",dk="#2a3044";
+ /* 車いす：後ろの背もたれと大きい車輪 */
+ if(chair){P(7,13+dy,10,9,dk);P(2,17,4,14,dk);P(3,18,2,12,met);P(18,17,4,14,dk);P(19,18,2,12,met);P(3,23,2,2,dk);P(19,23,2,2,dk);}
+ /* 長い髪（体の後ろ） */
+ if(a.hair===3&&!back)P(7,5+dy,10,12,hc);
+ if(a.hair===4&&!back)P(16,5+dy,3,8,hc);
+ /* 足 */
+ if(chair){P(8,22+dy,8,3,bc);P(8,25+dy,3,3,a.bot==="skirt"?sk:bc);P(13,25+dy,3,3,a.bot==="skirt"?sk:bc);P(7,28+dy,4,2,dk);P(13,28+dy,4,2,dk);P(6,30,12,1,met);}
+ else if(a.bot==="skirt"){P(7,20,10,4,bc);P(9,24,2,5,sk);P(13,24,2,5,sk);P(8,29,4,2,dk);P(12,29,4,2,dk);}
+ else{P(8,20,8,3,bc);P(8,23,3,6,bc);P(13,23,3,6,bc);P(7,29,4,2,dk);P(13,29,4,2,dk);}
+ /* 体とうで */
+ P(8,12+dy,8,8,sh);P(6,12+dy,2,4,sh);P(16,12+dy,2,4,sh);P(6,16+dy,2,3,sk);P(16,16+dy,2,3,sk);P(11,11+dy,2,1,sk);
+ /* 頭 */
+ P(8,3+dy,8,8,sk);
+ if(!back){
+  var ey="#1c1c28";P(10,7+dy,1,1,ey);P(13,7+dy,1,1,ey);P(11,9+dy,2,1,shade(sk,.72));
+  if(has(a,"sun")){P(9,6+dy,6,2,"#15161c");P(9,6+dy,1,1,"#3a3d4a");}
+  if(has(a,"glass")){var gl="#6b7aa8";P(9,6+dy,3,1,gl);P(9,8+dy,3,1,gl);P(9,7+dy,1,1,gl);P(11,7+dy,1,1,gl);P(12,6+dy,3,1,gl);P(12,8+dy,3,1,gl);P(12,7+dy,1,1,gl);P(14,7+dy,1,1,gl);}
+ }
+ /* 髪 */
+ if(back){P(7,2+dy,10,8,hc);if(a.hair===2)P(7,10+dy,10,1,hc);if(a.hair===3)P(7,10+dy,10,7,hc);if(a.hair===4){P(11,6+dy,2,2,shade(hc,1.3));P(10,8+dy,4,8,hc);}if(a.hair===5){P(7,2+dy,10,8,sk);P(7,2+dy,10,5,hc);}}
+ else{
+  if(a.hair===5){P(8,2+dy,8,2,hc);P(7,3+dy,1,2,hc);P(16,3+dy,1,2,hc);}
+  else{P(7,2+dy,10,3,hc);P(7,5+dy,1,3,hc);P(16,5+dy,1,3,hc);}
+  if(a.hair===1){P(8,1+dy,2,1,hc);P(11,1+dy,2,1,hc);P(14,1+dy,2,1,hc);}
+  if(a.hair===2){P(7,5+dy,1,6,hc);P(16,5+dy,1,6,hc);P(8,5+dy,2,1,hc);P(14,5+dy,2,1,hc);}
+  if(a.hair===3){P(7,5+dy,1,7,hc);P(16,5+dy,1,7,hc);P(8,5+dy,1,1,hc);}
+  if(a.hair===4){P(8,5+dy,3,1,hc);}
+ }
+ /* 補聴器（耳にかける小さい器具） */
+ if(has(a,"aid")){P(16,6+dy,1,3,"#ff8fd0");if(!back)P(15,8+dy,1,1,"#ff8fd0");}
+ /* かばん */
+ if(a.bag==="pack"){if(back){P(8,12+dy,8,8,bg);P(10,15+dy,4,3,shade(bg,.75));P(9,12+dy,6,1,shade(bg,1.25));}else{P(9,12+dy,1,6,bg);P(14,12+dy,1,6,bg);}}
+ if(a.bag==="knap"){if(back){P(9,13+dy,6,7,bg);P(9,13+dy,6,1,shade(bg,.7));P(9,12+dy,1,2,"#f3f3f3");P(14,12+dy,1,2,"#f3f3f3");}else{P(9,12+dy,1,5,"#f3f3f3");P(14,12+dy,1,5,"#f3f3f3");}}
+ if(a.bag==="cross"){var st=shade(bg,.7),i;if(back){for(i=0;i<7;i++)P(8+i,12+dy+i,2,1,st);P(13,17+dy,5,4,bg);P(13,17+dy,5,1,shade(bg,1.25));}else{for(i=0;i<7;i++)P(14-i,12+dy+i,2,1,st);P(6,17+dy,5,4,bg);P(6,17+dy,5,1,shade(bg,1.25));}}
+ if(a.bag==="chairbag"&&chair){if(back){P(8,16+dy,8,6,bg);P(8,16+dy,8,2,shade(bg,.75));P(11,18+dy,2,1,"#f3f3f3");}else{P(17,15+dy,1,4,bg);}}
+ /* 車いすのひじ置きと前の小さい車輪 */
+ if(chair&&!back){P(6,19+dy,2,1,dk);P(16,19+dy,2,1,dk);P(7,30,2,2,dk);P(15,30,2,2,dk);}
+ /* クラッチ：手で握り、前うでを輪で支える形 */
+ if(a.move==="crutch"){P(4,15,1,16,met);P(19,15,1,16,met);P(4,14,3,2,"#3f9fd8");P(17,14,3,2,"#3f9fd8");P(5,18,2,1,dk);P(17,18,2,1,dk);P(3,30,3,1,dk);P(18,30,3,1,dk);}
+ /* 白杖 */
+ if(a.move==="cane"){var k;for(k=0;k<12;k++)P(18+Math.floor(k/3),18+k,1,1,k>9?"#e03a3a":"#ffffff");P(17,17,2,1,dk);}
+}
+function avCanvas(a,back,w,hh){var c=document.createElement("canvas");c.width=w||24;c.height=hh||32;var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,(w||24)/24,back);return c;}
+function headInto(cv,a){var x=cv.getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);var s=cv.width/14,dy=a.move==="chair"?2:0;x.save();x.beginPath();x.rect(0,0,cv.width,cv.height);x.clip();drawAv(x,a,-5*s,-(1+dy)*s,s,false);x.restore();}
+
+/* 登場人物 */
+var NPC={
+ kai:{name:"Kai",pitch:1.0,av:{hair:1,hc:1,skin:1,shirt:3,bot:"pants",bc:9,move:"walk",bag:"none",bagc:0,acc:"none"}},
+ nb:{name:"Ms. Brown",ja:"{近所|きんじょ}の{人|ひと}",pitch:1.25,av:{hair:2,hc:3,skin:0,shirt:6,bot:"skirt",bc:9,move:"walk",bag:"cross",bagc:1,acc:"none"}},
+ baker:{name:"Baker",ja:"パン{屋|や}の{人|ひと}",pitch:1.15,av:{hair:4,hc:2,skin:2,shirt:8,bot:"pants",bc:1,move:"walk",bag:"none",bagc:0,acc:"none"}},
+ gp:{name:"Grandpa",ja:"Kai のおじいさん",pitch:0.75,av:{hair:5,hc:4,skin:1,shirt:5,bot:"pants",bc:9,move:"chair",bag:"chairbag",bagc:3,acc:"glass"}},
+ girl:{name:"Emma",ja:"{湖|みずうみ}にいた{女|おんな}の{子|こ}",pitch:1.35,av:{hair:3,hc:5,skin:0,shirt:2,bot:"skirt",bc:4,move:"walk",bag:"pack",bagc:0,acc:"none"}},
+ fam:{av:{hair:2,hc:0,skin:0,shirt:7,bot:"pants",bc:9,move:"walk",bag:"none",bagc:0,acc:"none"}}
+};
+
+/* ---------- ドット絵：場面（160×90） ---------- */
+function drawDog(x,ox,oy){function P(a,b,w,hh,c){x.fillStyle=c;x.fillRect(ox+a,oy+b,w,hh);}var br="#9a6238",dk="#5e3a1f";
+ P(2,4,10,5,br);P(10,1,5,5,br);P(10,0,2,2,dk);P(14,3,2,2,br);P(15,3,1,1,"#1c1c28");P(12,2,1,1,"#1c1c28");P(2,9,2,3,br);P(9,9,2,3,br);P(0,3,2,2,dk);}
+var BG={
+ bus:function(x){R(x,0,0,160,60,"#8fd3ff");R(x,0,40,160,20,"#7bbf8a");hill(x,20,44,50,"#5fa873");hill(x,110,46,60,"#5fa873");R(x,0,60,160,30,"#6f7686");R(x,0,74,160,2,"#f3f3f3");
+  R(x,8,30,62,34,"#f2d34a");R(x,8,30,62,6,"#f0a23a");R(x,14,38,12,10,"#bfe6ff");R(x,30,38,12,10,"#bfe6ff");R(x,46,38,18,22,"#3c4254");R(x,18,62,8,8,"#2a3044");R(x,52,62,8,8,"#2a3044");
+  R(x,64,60,18,3,"#b9bfd0");R(x,64,63,22,2,"#8d94a8");/* スロープ */
+  R(x,140,26,2,40,"#3c4254");R(x,133,22,16,10,"#3f9fd8");R(x,137,25,8,4,"#f3f3f3");},
+ road:function(x){R(x,0,0,160,58,"#9bdcff");R(x,0,44,160,10,"#3f9fd8");hill(x,80,44,90,"#6fb583");R(x,0,54,160,36,"#84c98f");R(x,0,70,160,20,"#c9b48a");
+  house(x,10,30,"#f08fb4");house(x,112,32,"#f2d34a");tree(x,60,40);tree(x,96,44);},
+ house:function(x){R(x,0,0,160,60,"#9bdcff");R(x,0,56,160,34,"#84c98f");house(x,22,20,"#f3f3f3",1);R(x,0,72,160,18,"#c9b48a");
+  var i;for(i=0;i<7;i++)R(x,84+i*10,58,2,14,"#8a6a3f");R(x,84,62,62,2,"#8a6a3f");R(x,118,56,3,18,"#5e3a1f");R(x,121,58,16,2,"#8a6a3f");R(x,135,58,2,14,"#8a6a3f");/* 開いた門 */
+  R(x,92,44,18,12,"#b23b3b");R(x,96,49,8,7,"#2a3044");tree(x,146,36);},
+ bakery:function(x){R(x,0,0,160,90,"#f4e3c1");R(x,0,62,160,28,"#c98d5e");R(x,10,10,140,8,"#b23b3b");R(x,48,11,64,6,"#f3f3f3");
+  R(x,14,24,54,26,"#bfe6ff");R(x,14,24,54,2,"#8a6a3f");var i;for(i=0;i<4;i++){R(x,18+i*12,40,9,6,"#d9953f");R(x,19+i*12,39,7,2,"#e9b56a");}
+  R(x,78,44,72,18,"#8a6a3f");R(x,78,44,72,3,"#a9834f");R(x,84,36,10,8,"#e9b56a");R(x,98,38,12,6,"#d9953f");R(x,132,34,12,10,"#f3f3f3");},
+ library:function(x){R(x,0,0,160,60,"#9bdcff");R(x,0,58,160,32,"#b9bfd0");R(x,20,14,120,46,"#e9d9b8");R(x,20,10,120,6,"#8d5a3b");R(x,50,17,60,7,"#3c4254");
+  var i;for(i=0;i<4;i++)R(x,28+i*12,28,8,12,"#bfe6ff");R(x,84,34,22,26,"#5e3a1f");R(x,112,30,20,30,"#9aa3b8");R(x,121,30,1,30,"#3c4254");R(x,117,24,10,5,"#3f9fd8");/* エレベーター */
+  R(x,20,60,64,3,"#8d94a8");R(x,20,63,74,3,"#7a8196");/* スロープ */ tree(x,6,34);tree(x,148,38);},
+ lake:function(x){R(x,0,0,160,44,"#9bdcff");hill(x,40,44,70,"#6a8fb5");hill(x,120,44,80,"#5b7fa6");R(x,0,44,160,26,"#3f9fd8");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,10,1,"#bfe6ff");R(x,0,68,160,22,"#84c98f");tree(x,10,44);tree(x,144,46);R(x,60,70,34,3,"#8a6a3f");},
+ sunset:function(x){R(x,0,0,160,16,"#ff9a5a");R(x,0,16,160,14,"#ffb86b");R(x,0,30,160,14,"#ffd98a");R(x,66,24,28,20,"#fff1b8");hill(x,30,44,70,"#7a5c8a");hill(x,128,44,80,"#6a4f7c");R(x,0,44,160,26,"#d9785a");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,12,1,"#ffd98a");R(x,70,46,20,2,"#fff1b8");R(x,0,68,160,22,"#4f7a5a");tree(x,10,44,1);tree(x,144,46,1);}
+};
+function R(x,a,b,w,hh,c){x.fillStyle=c;x.fillRect(a,b,w,hh);}
+function hill(x,cx,base,w,c){var i,hh=Math.round(w/4);for(i=0;i<hh;i++)R(x,cx-Math.round(w/2*(hh-i)/hh),base-i-1,Math.round(w*(hh-i)/hh),1,c);}
+function tree(x,a,b,dark){R(x,a+3,b+12,3,10,"#6a4a2a");R(x,a,b+2,9,10,dark?"#2f5a3a":"#3f9a55");R(x,a+2,b,5,3,dark?"#2f5a3a":"#3f9a55");}
+function house(x,a,b,c,big){var w=big?52:36,hh=big?36:26;R(x,a,b+10,w,hh,c);var i;for(i=0;i<10;i++)R(x,a-2+i*((w+4)/20),b+10-i-1,(w+4)-i*((w+4)/10),1,"#b23b3b");R(x,a+6,b+18,8,8,"#bfe6ff");R(x,a+w-16,b+hh-6,9,16,"#8a6a3f");}
+function paint(cv,bg,who){var x=cv.getContext("2d");x.imageSmoothingEnabled=false;x.setTransform(cv.width/160,0,0,cv.width/160,0,0);x.clearRect(0,0,160,90);(BG[bg]||BG.road)(x);
+ (who||[]).forEach(function(w){if(w[0]==="dog"){drawDog(x,w[1],w[2]);return;}var n=NPC[w[0]];if(n)drawAv(x,n.av,w[1],w[2],w[3]||2,false);});}
+
+/* ---------- 第1話の台本 ---------- */
+/* key.ok は入力した文（小文字・記号なし）に当てる形。tiles は並べる言葉、ex は余分な言葉 */
+var EP1={no:1,title:"The Lake Town",ja:"{湖|みずうみ}の{町|まち}",scenes:{
+ s1:{tag:"10:00",place:"Bus Stop",pj:"バス{停|てい}",bg:"bus",who:[["kai",96,22]],
+  pre:[["n","バス{停|てい}で{待|ま}っていると、{男|おとこ}の{子|こ}が{手|て}をふりながら{来|き}た。オンラインで{話|はな}してきた Kai だ。"],["kai","Hi! Are you {name}?","やあ！ きみが {name}？"]],
+  key:{en:"Yes, I am.",ja:"はい、そうです。",ok:/^yes (i am|(i am |i'm |i am i am |i am i'm )(?!i\b|am\b)[a-z][a-z .'-]*)$/,tiles:["Yes","I","am"],ex:["are"],end:"."},
+  post:[["kai","I'm Kai. Nice to meet you!","ぼくは Kai。{会|あ}えてうれしいよ！"],["kai","Welcome to my town.","ぼくの{町|まち}へようこそ。"]],next:"s2"},
+ s2:{tag:"10:20",place:"Town Road",pj:"{町|まち}の{道|みち}",bg:"road",who:[["kai",40,24],["nb",92,24]],
+  pre:[["nb","Hello, Kai! Is this your friend?","こんにちは、Kai。こちらはお{友達|ともだち}？"],["kai","Yes! This is {name}.","うん！ こちらは {name} だよ。"],["nb","Nice to meet you. Where are you from?","はじめまして。どこの{出身|しゅっしん}？"]],
+  key:{en:"I'm from Japan.",ja:"{私|わたし}は{日本|にほん}の{出身|しゅっしん}です。",ok:/^(i am|i'm) from japan$/,tiles:["I'm","from","Japan"],ex:["are","in"],end:"."},
+  post:[["nb","Oh, Japan! Welcome!","わあ、{日本|にほん}！ ようこそ！"]],next:"s3"},
+ s3:{tag:"10:40",place:"Kai's House",pj:"Kai の{家|いえ}",bg:"house",who:[["kai",50,24]],
+  pre:[["kai","This is my house.","ここがぼくの{家|いえ}だよ。"],["kai","Oh no! The gate is open. Milo is not here!","たいへん！ {門|もん}が{開|あ}いてる。Milo がいない！"],["kai","Milo is my dog.","Milo はぼくの{犬|いぬ}なんだ。"],["n","どんな{犬|いぬ}か、{聞|き}いてみよう。"]],
+  key:{en:"Is Milo big?",ja:"Milo は{大|おお}きいですか。",ok:/^is (milo|he|your dog) (big|a big dog)$/,tiles:["Is","Milo","big"],ex:["Are"],end:"?"},
+  post:[["kai","No, he isn't. He is small and brown.","ううん。{小|ちい}さくて{茶色|ちゃいろ}だよ。"],["kai","He likes bread. And he likes the lake.","パンが{好|す}きで、{湖|みずうみ}も{好|す}きなんだ。"],["kai","Let's look for Milo! I'll go to the school.","Milo を{探|さが}そう！ ぼくは{学校|がっこう}の{方|ほう}へ{行|い}くね。"],["n","{手分|てわ}けして{探|さが}そう。あなたは{町|まち}の{人|ひと}に{聞|き}いてみよう。"]],next:"map"},
+ s4:{tag:"11:10",place:"Bakery",pj:"パン{屋|や}",bg:"bakery",who:[["baker",100,14]],clue:"bread",
+  pre:[["baker","Hello! Welcome to my bakery.","いらっしゃい！ うちのパン{屋|や}へようこそ。"],["n","Milo を{知|し}っているか、{聞|き}いてみよう。"]],
+  key:{en:"Do you know Milo?",ja:"Milo を{知|し}っていますか。",ok:/^(excuse me |hello |hi )?do you know milo$/,tiles:["Do","you","know","Milo"],ex:["Are"],end:"?"},
+  post:[["baker","Yes, I do. Milo is Kai's dog. He likes my bread.","うん、{知|し}ってるよ。Kai の{犬|いぬ}だね。うちのパンが{好|す}きなんだ。"],["baker","He is not here today. Here, this bread is for Milo.","{今日|きょう}は{来|き}てないよ。はい、このパンを Milo にあげて。"],["n","🍞 パンをもらった。（{手|て}がかり 1）"]],next:"map"},
+ s5:{tag:"11:30",place:"Library",pj:"{図書館|としょかん}",bg:"library",who:[["gp",40,22]],clue:"lake",
+  pre:[["gp","Hello. Are you and Kai friends?","こんにちは。きみと Kai は{友達|ともだち}かな？"]],
+  key:{en:"We are friends.",ja:"{私|わたし}たちは{友達|ともだち}です。",ok:/^(yes )?(we are|we're) (good )?friends$|^yes we are( (we are|we're) (good )?friends)?$/,tiles:["We","are","friends"],ex:["am"],end:"."},
+  post:[["gp","Good. I'm Kai's grandfather.","それはいい。{私|わたし}は Kai の{祖父|そふ}だよ。"],["n","Milo がいなくなったことを{伝|つた}えた。"],["gp","Milo? Look. I can see the lake from this window.","Milo？ {見|み}てごらん。この{窓|まど}から{湖|みずうみ}が{見|み}えるんだ。"],["gp","A small brown dog is there. Maybe it's Milo!","{小|ちい}さい{茶色|ちゃいろ}の{犬|いぬ}がいる。Milo かもしれない！"],["n","🗺 {湖|みずうみ}にいるらしい。（{手|て}がかり 2）Milo の{好|す}きな{物|もの}があると、{呼|よ}びやすそうだ。"]],next:"map"},
+ s6:{tag:"12:00",place:"The Lake",pj:"{湖|みずうみ}",bg:"lake",who:[["girl",46,24],["dog",96,70]],
+  pre:[["n","{湖|みずうみ}に{着|つ}くと、{女|おんな}の{子|こ}のそばに、{小|ちい}さい{茶色|ちゃいろ}の{犬|いぬ}がいる。"],["girl","Hi. Is this your dog?","こんにちは。この{子|こ}、あなたの{犬|いぬ}？"]],
+  key:{en:"He is Kai's dog.",ja:"この{子|こ}は Kai の{犬|いぬ}です。",ok:/^(no )?(he isn't |he is not |he's not |it isn't |it's not )?(he is|he's|this is|it is|it's|milo is) kai's dog$/,tiles:["He","is","Kai's","dog"],ex:["are"],end:"."},
+  post:[["girl","Oh, I see. I think he is hungry.","そうなんだ。おなかがすいているみたい。"],["n","🍞 パンをあげると、Milo はしっぽをふった。そこへ、Kai が{走|はし}ってきた。"],["kai","Milo! Thank you, {name}!","Milo！ ありがとう、{name}！"]],who2:[["girl",30,24],["dog",82,70],["kai",108,24]],next:"s7"},
+ s7:{tag:"18:30",place:"Sunset at the Lake",pj:"{夕方|ゆうがた}の{湖|みずうみ}",bg:"sunset",who:[["kai",44,24],["dog",100,72]],
+  pre:[["n","{夕方|ゆうがた}。Milo といっしょに、{湖|みずうみ}にもどってきた。"],["kai","The sunset is beautiful.","{夕日|ゆうひ}がきれいだね。"],["kai","Do you like my town?","ぼくの{町|まち}、{好|す}き？"]],
+  key:{en:"I like this town.",ja:"{私|わたし}はこの{町|まち}が{好|す}きです。",ok:/^(yes )?(i do )?i (really )?(like|love) (this|your) town( very much| a lot)?$|^yes i do$|^(yes )?i (really )?(like|love) it( very much| a lot)?$/,tiles:["I","like","this","town"],ex:["am"],end:"."},
+  post:[["kai","I'm glad. You are a good friend.","うれしいな。きみはいい{友達|ともだち}だよ。"]],next:"end"}
+}};
+var PLACES=[["s4","🥖","Bakery","パン{屋|や}"],["s5","📚","Library","{図書館|としょかん}"],["s6","🏞","The Lake","{湖|みずうみ}"]];
+var CALL=[
+ ["もしもし、{着|つ}いた？",["{着|つ}いたよ！","うん、{今|いま}{着|つ}いたところ。"]],
+ ["{長|なが}い{旅|たび}だったね。{英語|えいご}、{大丈夫|だいじょうぶ}そう？",["がんばってみる。","ちょっとドキドキしてる。"]],
+ ["あなたなら{大丈夫|だいじょうぶ}。Kai くんによろしくね。",["{楽|たの}しんでくるよ。じゃあね！"]]];
+
+/* ---------- 進み具合 ---------- */
+function lv(){return 1+Math.floor(S.words.length/2);}
+function nm(){return S.name||"Sora";}
+function fill(t){return String(t).replace(/\{name\}/g,nm());}
+function norm(t){t=String(t||"");try{t=t.normalize("NFKC");}catch(e){}return t.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+function clues(){return (S.clue.bread?1:0)+(S.clue.lake?1:0);}
+function toast(t){var o=$(".toast");if(o)o.remove();var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+
+/* ---------- 画面 ---------- */
+function hud(){if(!S.av)return "";
+ return '<div class="hud"><canvas id="hd" width="56" height="56" aria-hidden="true"></canvas><span class="nm">'+h(nm())+'</span><span class="lv">Lv '+lv()+'</span>'+
+  '<span class="bar" aria-hidden="true"><i style="width:'+((S.words.length%2)*50)+'%"></i></span><span class="sp"></span>'+
+  '<button class="b" data-a="go" data-v="words" aria-label="使える言葉">📖 '+S.words.length+'</button><button class="b" data-a="go" data-v="set" aria-label="設定">⚙</button></div>';}
+function vTitle(){return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div class="logo">Sunlit Quest</div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
+ '<div class="card"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap"><span class="tag">EPISODE 1</span>The Lake Town ― '+J(EP1.ja)+'</div></div></div>'+
+ '<div class="row" style="justify-content:center">'+(S.av?'<button class="b go" data-a="cont">▶ '+J("{続|つづ}きから")+'</button><button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>')+'</div>'+
+ '<p class="dim sm" style="text-align:center">'+VERSION+' ／ '+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad やスマホの{中|なか}だけに{残|のこ}ります。")+'</p>';}
+
+function swatches(list,cur,act){return '<div class="row">'+list.map(function(c,i){return '<button class="sw'+(i===cur?" on":"")+'" style="background:'+c+'" data-a="'+act+'" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+(i===cur)+'"></button>';}).join("")+'</div>';}
+function opts(list,cur,act){return '<div class="row">'+list.map(function(o){return '<button class="b'+(o[0]===cur?" on":"")+'" data-a="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+J(o[1])+'</button>';}).join("")+'</div>';}
+function vMaker(){var a=S.av;
+ return '<h1>'+J("キャラクターを{作|つく}る")+'</h1><div class="two"><div>'+
+ '<div class="card"><div class="prev"><div><canvas id="pf" width="96" height="128"></canvas><br>'+J("{前|まえ}")+'</div><div><canvas id="pb" width="96" height="128"></canvas><br>'+J("{後|うし}ろ")+'</div></div></div>'+
+ '<div class="card"><h2>'+J("{名前|なまえ}（ローマ{字|じ}。ニックネームで）")+'</h2><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora" autocomplete="off" autocapitalize="words"><div class="dim sm">'+J("{本名|ほんみょう}でなくてかまいません。")+'</div></div>'+
+ '<div class="card"><h2>'+J("{見本|みほん}から{選|えら}ぶ")+'</h2><div class="grid">'+PRESET.map(function(p,i){return '<button class="b opt" data-a="preset" data-v="'+i+'" aria-label="見本 '+(i+1)+'"><canvas class="pv" data-i="'+i+'" width="48" height="64"></canvas></button>';}).join("")+'</div></div>'+
+ '</div><div>'+
+ '<div class="card"><h2>'+J("{髪型|かみがた}")+'</h2><div class="row">'+HAIRN.map(function(n,i){return '<button class="b'+(a.hair===i?" on":"")+'" data-a="hair" data-v="'+i+'" aria-pressed="'+(a.hair===i)+'">'+n+'</button>';}).join("")+'</div><h2 style="margin-top:.6rem">'+J("{髪|かみ}の{色|いろ}")+'</h2>'+swatches(HAIR,a.hc,"hc")+'<h2 style="margin-top:.6rem">'+J("{肌|はだ}の{色|いろ}")+'</h2>'+swatches(SKIN,a.skin,"skin")+'</div>'+
+ '<div class="card"><h2>'+J("{服|ふく}")+'</h2>'+swatches(CLOTH,a.shirt,"shirt")+'<div style="height:.5rem"></div>'+opts(BOT,a.bot,"bot")+'<div style="height:.5rem"></div>'+swatches(CLOTH,a.bc,"bc")+'</div>'+
+ '<div class="card"><h2>'+J("{移動|いどう}と{使|つか}う{道具|どうぐ}")+'</h2>'+opts(MOVE,a.move,"move")+'</div>'+
+ '<div class="card"><h2>'+J("かばん")+'</h2>'+opts(BAG.filter(function(b){return b[0]!=="chairbag"||a.move==="chair";}),a.bag,"bag")+(a.bag!=="none"?'<div style="height:.5rem"></div>'+swatches(CLOTH,a.bagc,"bagc"):"")+'</div>'+
+ '<div class="card"><h2>'+J("{身|み}に{着|つ}ける{物|もの}（いくつでも）")+'</h2><div class="row">'+ACC.map(function(o){var on=has(a,o[0]);return '<button class="b'+(on?" on":"")+'" data-a="acc" data-v="'+o[0]+'" aria-pressed="'+on+'">'+J(o[1])+'</button>';}).join("")+'</div></div>'+
+ '</div></div><div class="row" style="justify-content:flex-end"><button class="b go" data-a="makerok">'+J("これで{決|き}める")+' ▶</button></div>';}
+
+function vCall(){var c=CALL[S.call];
+ if(!c)return hud()+'<div class="phone pop"><div class="scr"><div class="dim sm" style="color:#cfe0ff">'+J("{通話|つうわ}{終了|しゅうりょう}")+'</div><p style="color:#fff">'+J("さあ、ここからは{英語|えいご}の{世界|せかい}。")+'</p><button class="b go" data-a="callend">▶ '+J("Kai に{会|あ}いに{行|い}く")+'</button></div></div>';
+ return hud()+'<div class="phone pop"><div class="scr"><div class="sm" style="color:#cfe0ff">📱 '+J("{家|いえ}の{人|ひと}と{通話|つうわ}（{日本|にほん}）")+'</div><div aria-hidden="true" style="font-size:3.2rem;line-height:1.4">📞</div><div class="bub">'+J(c[0])+'</div>'+
+  '<div class="row" style="justify-content:center">'+c[1].map(function(t,i){return '<button class="b" data-a="callsay" data-v="'+i+'">'+J(t)+'</button>';}).join("")+'</div></div></div>'+
+  '<p class="dim sm" style="text-align:center">'+J("ニュージーランドの{町|まち}に{着|つ}いたところ。まず、{家|いえ}の{人|ひと}に{電話|でんわ}しよう。")+'</p>';}
+
+function stageHtml(sc){return '<div class="stage"><canvas id="cv" width="640" height="360" role="img" aria-label="'+h(sc.place)+'"></canvas><div class="cap"><span class="tag">'+h(sc.tag)+'</span>'+h(sc.place)+' ― '+J(sc.pj)+'</div></div>';}
+function lineHtml(l){
+ if(l[0]==="n")return '<div class="card pop"><div class="ja" style="color:var(--ink)">'+J(fill(l[1]))+'</div><div class="row" style="margin-top:.4rem"><button class="b" data-a="hearja" aria-label="読み上げ">🔊</button></div></div>';
+ var n=NPC[l[0]];
+ return '<div class="card pop"><div class="row"><span class="who">'+h(n.name)+'</span>'+(n.ja?'<span class="dim sm">'+J(n.ja)+'</span>':"")+'</div><div class="en">'+h(fill(l[1]))+'</div>'+
+  (S.set.ja?'<div class="ja">'+J(fill(l[2]))+'</div>':"")+'<div class="row" style="margin-top:.4rem"><button class="b" data-a="hear" aria-label="もう一度聞く">🔊</button>'+(S.set.ja?"":'<button class="b" data-a="peekja">'+J("{日本語|にほんご}")+'</button>')+'</div></div>';}
+function keyHtml(sc){var k=sc.key,how=S.how;
+ var tabs='<div class="row" role="tablist">'+[["voice","🎤 "+J("{声|こえ}")],["type","⌨ タイピング"],["tile","🧩 "+J("{並|なら}べる")]].filter(function(t){return t[0]!=="voice"||SR;}).map(function(t){return '<button class="b'+(how===t[0]?" on":"")+'" role="tab" aria-selected="'+(how===t[0])+'" data-a="how" data-v="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
+ var body="";
+ if(how==="voice")body='<div class="row"><button class="b go" data-a="mic">'+(T.rec?"● "+J("{聞|き}いています…"):"🎤 "+J("{押|お}して{話|はな}す"))+'</button><span class="dim">'+h(T.heard||"")+'</span></div>';
+ if(how==="type")body='<div class="row" style="flex-wrap:nowrap"><input type="text" id="ti" value="'+h(T.txt||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="English" aria-label="英語を入力"><button class="b go" data-a="typeok">OK</button></div>';
+ if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+h(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+h(w)+'</button>';}).join("")+'</div>'+
+  '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
+ return '<div class="keybox pop"><span class="lab">'+J("{英語|えいご}で{言|い}おう")+'</span> <span>'+J(fill(k.ja))+'</span>'+
+  '<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>'+
+  (T.peek?'<div class="en" style="margin-bottom:.4rem">'+h(k.en)+'</div>':"")+tabs+'<div style="margin-top:.5rem">'+body+'</div>'+
+  (T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"")+'</div>';}
+function vScene(){var sc=EP1.scenes[S.sc],right="";
+ if(S.phase==="pre"||S.phase==="post"){var arr=sc[S.phase],l=arr[S.li];right=lineHtml(l)+'<div class="row" style="justify-content:flex-end"><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div>';}
+ else if(S.phase==="key")right=keyHtml(sc);
+ else right='<div class="keybox pop"><div class="ok">✔ '+J("{言|い}えた！")+'</div><div class="en">'+h(sc.key.en)+'</div><div class="ja">'+J(sc.key.ja)+'</div><div class="row" style="margin-top:.5rem"><button class="b" data-a="model">🔊</button><span class="sp" style="flex:1"></span><button class="b go" data-a="next">'+J("{次|つぎ}へ")+' ▶</button></div></div>';
+ return hud()+'<div class="two"><div>'+stageHtml(sc)+'</div><div>'+right+'</div></div>';}
+function vMap(){var c=clues();
+ return hud()+'<h2>🗺 '+J("{町|まち}の{地図|ちず}：どこへ{行|い}く？")+'</h2><div class="card"><div class="row"><span>'+J("{手|て}がかり")+' '+c+' / 2</span><span class="items">'+(S.clue.bread?'<span class="item">🍞 '+J("パン")+'</span>':"")+(S.clue.lake?'<span class="item">🗺 '+J("{湖|みずうみ}にいるらしい")+'</span>':"")+'</span></div></div>'+
+ '<div class="map">'+PLACES.map(function(p){var done=!!S.done[p[0]],lock=p[0]==="s6"&&c<2;
+  return '<button class="b place'+(done?" on":"")+'" data-a="place" data-v="'+p[0]+'"'+(lock||done?" disabled":"")+'><span style="font-size:1.6rem">'+p[1]+'</span><b>'+h(p[2])+'</b><span class="dim">'+J(p[3])+'</span><span class="sm">'+(done?"✔ "+J("{行|い}った"):(lock?"🔒 "+J("{手|て}がかりを 2 つ{集|あつ}めよう"):"▶ "+J("{行|い}く")))+'</span></button>';}).join("")+'</div>'+
+ (S.done.s4&&S.done.s5&&S.done.s6?'<div class="row" style="margin-top:.6rem"><button class="b go" data-a="place" data-v="s7">▶ '+J("{夕方|ゆうがた}の{湖|みずうみ}へ")+'</button></div>':"");}
+function vEnd(){return hud()+'<div class="card pop" style="text-align:center"><div class="sub dim">EPISODE 1 CLEAR</div><h1>The Lake Town</h1><p>'+J("Milo が{見|み}つかった。あなたは{英語|えいご}で 7 つの{文|ぶん}を{言|い}えた。")+'</p><div class="row" style="justify-content:center"><span class="lv" style="background:var(--key);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem">Lv '+lv()+'</span><span>📖 '+S.words.length+'</span></div></div>'+
+ '<div class="card"><span class="tag" style="background:var(--acc2);color:#04241b;font-weight:700;border-radius:.3rem;padding:0 .4rem;font-size:.75rem">NEXT</span> <b>Episode 2 : The Morning Market</b><div class="dim">'+J("{次回|じかい}：{朝|あさ}の{市場|いちば}。Kai と{買|か}い{物|もの}に{行|い}くと、また{小|ちい}さな{事件|じけん}が……（{準備中|じゅんびちゅう}）")+'</div></div>'+
+ '<div class="row" style="justify-content:center"><button class="b go" data-a="go" data-v="words">📖 '+J("{使|つか}える{言葉|ことば}を{見|み}る")+'</button><button class="b" data-a="again">'+J("もう{一度|いちど}、{第|だい}1{話|わ}を{遊|あそ}ぶ")+'</button></div>';}
+function vWords(){return hud()+'<h2>📖 '+J("{使|つか}える{言葉|ことば}")+'（'+S.words.length+'）</h2>'+(S.words.length?S.words.map(function(w,i){return '<div class="card"><div class="row" style="flex-wrap:nowrap"><button class="b" data-a="word" data-v="'+i+'" aria-label="聞く">🔊</button><div><div class="en" style="font-size:1.1rem">'+h(w.en)+'</div><div class="ja">'+J(w.ja)+'</div></div></div></div>';}).join(""):'<div class="card dim">'+J("まだありません。{英語|えいご}で{言|い}えた{文|ぶん}が、ここにたまります。")+'</div>')+
+ '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div>';}
+function vSet(){var r=S.set.rate;
+ return hud()+'<h2>⚙ '+J("{設定|せってい}")+'</h2><div class="card"><h2>'+J("{読|よ}み{上|あ}げの{速|はや}さ")+'</h2><div class="row">'+[[0.5,"とてもゆっくり"],[0.7,"ゆっくり"],[0.85,"{普通|ふつう}"],[1,"{速|はや}い"]].map(function(o){return '<button class="b'+(r===o[0]?" on":"")+'" data-a="rate" data-v="'+o[0]+'" aria-pressed="'+(r===o[0])+'">'+J(o[1])+'</button>';}).join("")+'<button class="b" data-a="ratetest">🔊</button></div></div>'+
+ '<div class="card"><div class="row"><button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+S.set.ja+'">'+J("{日本語|にほんご}を{出|だ}す")+'：'+(S.set.ja?"ON":"OFF")+'</button><button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+S.set.furi+'">'+J("ふりがな")+'：'+(S.set.furi?"ON":"OFF")+'</button></div></div>'+
+ '<div class="card"><div class="row"><button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button><button class="b" data-a="reset">'+(T.reset?J("{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）"):J("{記録|きろく}を{消|け}して{最初|さいしょ}から"))+'</button></div></div>'+
+ '<div class="row"><button class="b go" data-a="back">◀ '+J("もどる")+'</button></div><p class="dim sm">Sunlit Quest '+VERSION+'</p>';}
+
+/* ---------- 入力の一時の状態 ---------- */
+var T={peek:false,txt:"",msg:"",good:false,pool:[],put:[],heard:"",rec:false,reset:false,prev:"title",edit:false};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,REC=null;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function keyStart(){var k=EP1.scenes[S.sc].key;T.peek=false;T.miss=0;T.txt="";T.msg="";T.good=false;T.heard="";T.put=[];T.pool=shuffle(k.tiles.concat(k.ex));if(T.pool.join(" ")===k.tiles.concat(k.ex).join(" ")&&T.pool.length>1)T.pool.reverse();if(S.how==="voice"&&!SR)S.how="type";}
+function lcs(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[0];for(j=1;j<=b.length;j++)m[i][j]=i===0?0:(a[i-1]===b[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1]));}return m[a.length][b.length];}
+function voiceOk(k,n){/* 声は聞き取りのゆれがある。手本と同じ順に7割合い、最初の言葉が同じで、否定の言葉が入っていなければよい */
+ var tw=norm(k.en).split(" "),hw=n.split(" ");if(!n||hw[0]!==tw[0]||hw.length>tw.length+2)return false;
+ if(/\b(not|no|never)\b|n't\b/.test(n)&&!/\b(not|no)\b|n't\b/.test(norm(k.en)))return false;
+ var core=tw.filter(function(w){return !/^(milo|kai's)$/.test(w);});/* 名前は聞き取りがゆれるので数えない */
+ return lcs(core,hw)/core.length>=0.7;}
+function judge(text,how){var sc=EP1.scenes[S.sc],k=sc.key,n=norm(text),ok=k.ok.test(n);
+ if(!ok)ok=k.ok.test(n.replace(/\bim\b/g,"i'm").replace(/\bkais\b/g,"kai's").replace(/\bisnt\b/g,"isn't"));/* ' を打てなくても通す。正しい書き方は、言えた後の画面で見せる */
+ if(!ok&&how==="voice")ok=voiceOk(k,n);
+ if(ok){T.msg="";T.miss=0;S.phase="done";if(!S.words.some(function(w){return w.en===k.en;}))S.words.push({en:k.en,ja:k.ja});S.log.push({t:Date.now(),ep:1,sc:S.sc,en:k.en,said:String(text).slice(0,80),how:how});if(S.log.length>300)S.log=S.log.slice(-300);store();say(k.en);}
+ else{T.good=false;if(n){T.miss=(T.miss||0)+1;if(T.miss>=2){T.peek=true;T.msg="お{手本|てほん}の{英語|えいご}を{出|だ}しました。🧩 {並|なら}べる でも{進|すす}めます。";}else T.msg="おしい！ もう{一度|いちど}。お{手本|てほん}を{聞|き}いてみよう。";}else T.msg="{英語|えいご}を{入|い}れてから OK を{押|お}そう。";}
+ render();}
+function curLine(){var sc=EP1.scenes[S.sc];if(!sc)return null;if(S.phase==="pre"||S.phase==="post")return sc[S.phase][S.li];return null;}
+function speakLine(){var l=curLine();if(l&&l[0]!=="n")say(fill(l[1]),NPC[l[0]].pitch);}
+function enter(id){S.scr="scene";S.sc=id;S.phase="pre";S.li=0;store();render();speakLine();}
+function advance(){var sc=EP1.scenes[S.sc];
+ if(S.phase==="pre"){if(S.li<sc.pre.length-1){S.li++;}else{S.phase="key";keyStart();}}
+ else if(S.phase==="done"){S.phase="post";S.li=0;}
+ else if(S.phase==="post"){if(S.li<sc.post.length-1){S.li++;}else{S.done[S.sc]=true;if(sc.clue)S.clue[sc.clue]=true;
+   if(sc.next==="map"){S.scr="map";if(clues()===2&&!S.done.s6)toast(plain("{手|て}がかりがそろった！ {湖|みずうみ}へ{行|い}こう"));}
+   else if(sc.next==="end"){S.scr="end";S.ended=true;}
+   else{store();enter(sc.next);return;}}}
+ store();render();speakLine();}
+
+var ACT={
+ newgame:function(){if(S.av&&!T.reset){T.reset=true;render();return;}T.reset=false;T.edit=false;var keep=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.av=avDef();S.scr="maker";store();render();},
+ cont:function(){T.reset=false;S.scr=S.at||"maker";render();speakLine();},
+ preset:function(d){var p=PRESET[+d.v],a=S.av;["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});render();},
+ hair:function(d){S.av.hair=+d.v;render();},hc:function(d){S.av.hc=+d.v;render();},skin:function(d){S.av.skin=+d.v;render();},shirt:function(d){S.av.shirt=+d.v;render();},
+ bc:function(d){S.av.bc=+d.v;render();},bagc:function(d){S.av.bagc=+d.v;render();},bot:function(d){S.av.bot=d.v;render();},
+ move:function(d){S.av.move=d.v;if(d.v!=="chair"&&S.av.bag==="chairbag")S.av.bag="none";render();},bag:function(d){S.av.bag=d.v;render();},acc:function(d){var a=S.av;if(!Array.isArray(a.acc))a.acc=a.acc&&a.acc!=="none"?[a.acc]:[];var i=a.acc.indexOf(d.v);if(i>=0)a.acc.splice(i,1);else{a.acc.push(d.v);if(d.v==="sun")a.acc=a.acc.filter(function(k){return k!=="glass";});if(d.v==="glass")a.acc=a.acc.filter(function(k){return k!=="sun";});}render();},
+ makerok:function(){var i=$("#nm");S.name=(i?i.value:"").replace(/[^A-Za-z .'-]/g,"").trim().slice(0,12);if(T.edit){T.edit=false;S.scr="set";store();render();return;}S.scr="call";S.call=0;store();render();},
+ callsay:function(){S.call++;store();render();},
+ callend:function(){enter("s1");},
+ next:function(){advance();},
+ hear:function(){speakLine();},
+ hearja:function(){var l=curLine();if(!l)return;var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;try{sy.cancel();}catch(e){}var u=new SpeechSynthesisUtterance(plain(fill(l[1])).replace(/[^\u3040-\u30ff\u4e00-\u9fffA-Za-z0-9、。！？ ]/g," "));u.lang="ja-JP";u.rate=1;setTimeout(function(){try{sy.speak(u);}catch(e){}},80);},
+ peekja:function(){S.set.ja=true;store();render();},
+ model:function(){say(EP1.scenes[S.sc].key.en);},
+ peek:function(){T.peek=!T.peek;render();},
+ how:function(d){S.how=d.v;T.msg="";store();render();},
+ typeok:function(){var i=$("#ti");T.txt=i?i.value:"";judge(T.txt,"type");},
+ put:function(d){T.put.push(+d.v);T.msg="";render();},unput:function(d){T.put=T.put.filter(function(i){return i!==+d.v;});render();},tileclr:function(){T.put=[];T.msg="";render();},
+ tileok:function(){judge(T.put.map(function(i){return T.pool[i];}).join(" "),"tile");},
+ mic:function(){if(!SR)return;if(T.rec&&REC){try{REC.stop();}catch(e){}return;}
+  try{REC=new SR();REC.lang="en-US";REC.interimResults=false;REC.maxAlternatives=3;
+   REC.onresult=function(ev){var alts=[],r=ev.results[0],i;for(i=0;i<r.length;i++)alts.push(r[i].transcript);T.heard=alts[0]||"";var k=EP1.scenes[S.sc].key,hit=alts.filter(function(a){return k.ok.test(norm(a));})[0];T.rec=false;judge(hit||alts[0]||"","voice");};
+   REC.onerror=function(){T.rec=false;T.msg="{声|こえ}を{聞|き}き{取|と}れませんでした。タイピングか、{並|なら}べるでも{進|すす}めます。";T.good=false;render();};
+   REC.onend=function(){if(T.rec){T.rec=false;render();}};
+   T.rec=true;T.heard="";T.msg="";render();REC.start();}catch(e){T.rec=false;T.msg="この{画面|がめん}では{声|こえ}が{使|つか}えません。タイピングか、{並|なら}べるで{進|すす}めます。";render();}},
+ place:function(d){enter(d.v);},
+ go:function(d){if(/^(call|scene|map|end|title)$/.test(S.scr))T.prev=S.scr;if(d.v==="maker"){if(!S.av)S.av=avDef();T.edit=true;}S.scr=d.v;T.reset=false;render();},
+ back:function(){S.scr=T.prev||"title";T.reset=false;render();},
+ word:function(d){var w=S.words[+d.v];if(w)say(w.en);},
+ rate:function(d){S.set.rate=+d.v;store();render();},ratetest:function(){say("Hello! Welcome to my town.");},
+ tja:function(){S.set.ja=!S.set.ja;store();render();},tfuri:function(){S.set.furi=!S.set.furi;store();render();},
+ reset:function(){if(!T.reset){T.reset=true;render();return;}var keep=S.set;S=JSON.parse(JSON.stringify(DEF));S.set=keep;T.reset=false;T.prev="title";store();render();},
+ again:function(){S.done={};S.clue={};S.ended=false;enter("s1");}
+};
+function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,map:vMap,end:vEnd,words:vWords,set:vSet}[S.scr]||vTitle;
+ var act=document.activeElement,keep=act&&act.id==="ti";
+ if(S.scr==="scene"&&S.phase==="key"&&!T.pool.length)keyStart();
+ $("#app").innerHTML=v();
+ var hd=$("#hd");if(hd&&S.av)headInto(hd,S.av);
+ var cv=$("#cv");if(cv){if(S.scr==="title")paint(cv,"sunset",[["kai",44,24],["dog",100,72]]);else{var sc=EP1.scenes[S.sc];paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
+ if(S.scr==="maker"){var f=$("#pf"),b=$("#pb");[[f,false],[b,true]].forEach(function(p){var x=p[0].getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,96,128);drawAv(x,S.av,0,0,4,p[1]);});
+  document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
+  if(keep){var ti=$("#ti");if(ti){ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length);}catch(e){}}}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var f=ACT[b.dataset.a];if(f)f(b.dataset);});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="ti"){e.preventDefault();ACT.typeok();}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm")S.name=e.target.value.replace(/[^A-Za-z .'-]/g,"").slice(0,12);if(e.target&&e.target.id==="ti")T.txt=e.target.value;});
+load();S.scr="title";
+window.__SQ={get S(){return S;},T:T,EP1:EP1,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
+render();
+</script>
+</body>
+</html>
