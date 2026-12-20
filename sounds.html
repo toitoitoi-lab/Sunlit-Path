@@ -75,6 +75,7 @@ h2,h3{margin:0 0 .4rem;font-size:1.05rem}
 ruby rt{font-size:.55em}
 .sp{flex:1}
 .after{display:flex;flex-direction:column;gap:.35rem}.aft{display:flex;align-items:center;gap:.7rem;padding:.45rem .7rem;border:2px dashed rgba(255,255,255,.22);border-radius:.6rem;opacity:.62}.aftl{flex:none;min-width:6.2em;font-size:1.15em}.aft span:nth-child(2){flex:1;min-width:0}.aftk{flex:none}
+.sumrow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin:.2rem 0 .6rem}.sumbar{flex:1 1 100%;height:.55rem;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.sumbar i{display:block;height:100%;background:#ffc94d;border-radius:999px}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.3.2";
+var VERSION="v0.3.3";
 var KEY="sunlit_sounds_01";
 function $(s){return document.querySelector(s);}
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -113,7 +114,9 @@ function loadCfg(){var r=gsr();if(!r)return;
 var DEF={scr:"home",id:"s",step:1,fs:1,rate:0.85,disp:"kanji",open:false,prog:{}};
 var S=JSON.parse(JSON.stringify(DEF));
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")for(var k in DEF)if(o[k]!==undefined)S[k]=o[k];}catch(e){}if(!S.prog||typeof S.prog!=="object")S.prog={};}
-function store(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+/* v0.3.3：どこまでできたか（終わった音の数）も一緒に残す。Sunlit Path のホームがこれを読む */
+function sumProg(){var d=0,st=0;try{ORDER.forEach(function(id){if(allDone(id))d++;else if(started(id))st++;});}catch(e){}return {done:d,started:st,total:42,have:ORDER.length};}
+function store(){try{S.sum=sumProg();}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function applyLook(){document.documentElement.style.setProperty("--fs",String(S.fs||1));}
 
 /* ---------- 日本語の表示：{漢字|よみ}  かな＝ひらがな多め／ふり＝ふりがな付き／漢字 ---------- */
@@ -293,6 +296,7 @@ function doneMsg(id,n,txt){return '<div class="msg ok">◎ '+J(txt)+'</div>'+nex
 /* ---------- 画面：音をえらぶ ---------- */
 function vHome(){var cont="";for(var i=0;i<ORDER.length;i++){if(!allDone(ORDER[i])&&unlocked(ORDER[i])){cont=ORDER[i];break;}}
  var o=bar("Sunlit Sounds",false)+'<div class="wrap">';
+ var sm=sumProg();o+='<div class="sumrow" aria-label="どこまでできたか"><span class="sumbar" aria-hidden="true"><i style="width:'+Math.round(sm.done/sm.total*100)+'%"></i></span><b>🌸 '+J("{終|お}わった{音|おと}")+'　'+sm.done+' / '+sm.total+'</b>'+(sm.started?'<span class="dim">🌱 '+J("{始|はじ}めた{音|おと}")+' '+sm.started+'</span>':"")+'</div>';
  if(cont){var n=firstTodo(cont);o+='<div class="card"><h3>▶ '+J(started(cont)?"{続|つづ}きから":"ここから{始|はじ}める")+'</h3><div class="r"><span class="snd cur ltr" style="width:54px">'+h(cont)+'</span><div style="flex:1;min-width:0"><b><span class="ltr">'+h(cont)+'</span> '+J("の")+'「'+n+' '+J(STEPN[n-1])+'」</b></div><button class="b go" data-a="snd" data-v="'+cont+'">'+J("{始|はじ}める")+'</button></div></div>';}
  GROUPS.forEach(function(g,gi){var has=gi===0;
   o+='<div class="card"><h3>'+J("グループ")+' '+(gi+1)+(has?"":' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span>')+'</h3><div class="grid6">'+g.map(function(s){
