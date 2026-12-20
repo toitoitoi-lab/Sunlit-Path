@@ -43,3 +43,7 @@ Note: The levels (A1–C2) are practice stages based on word lists such as CEFR-
 - Example sentences and conversations: original to Sunlit Path.
 - Katakana reading hints: generated from the CMU Pronouncing Dictionary (BSD license).
 - ejdict.js (dictionary search in "My theme"): shortened from EJDict-hand (public domain); readings generated with kuromoji (Apache License 2.0).
+
+## Sunlit Sounds（音と文字編）
+- `sounds.html`：シンセティック・フォニックスで 42 の音を順に練習する。v0.1 はグループ1（s a t i p n）。
+- 設計：`docs/サウンズ設計.md`。英語の文字は Andika。AI は呼ばない。
