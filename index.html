@@ -253,7 +253,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.47";
+var VERSION="v0.47.1";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -5979,31 +5979,30 @@ function wrapBtns(){
 }
 /* ---------- 手書き ---------- */
 var LW=1400,LH=900;
-function drawStrokes(ctx,k){
- ctx.fillStyle="#fff";ctx.fillRect(0,0,LW*k,LH*k);
+function drawStrokes(ctx,k,W,H){W=W||LW;H=H||LH;ctx.fillStyle="#fff";ctx.fillRect(0,0,W*k,H*k);
  ctx.strokeStyle="#cfd8e6";ctx.lineWidth=2*k;
- for(var y=150;y<LH;y+=150){ctx.beginPath();ctx.moveTo(0,y*k);ctx.lineTo(LW*k,y*k);ctx.stroke();}
+ for(var y=150;y<H;y+=150){ctx.beginPath();ctx.moveTo(0,y*k);ctx.lineTo(W*k,y*k);ctx.stroke();}
  ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineJoin="round";
  S.hw.strokes.forEach(function(s){ctx.lineWidth=s.w*k;ctx.beginPath();
   s.p.forEach(function(pt,i){if(i)ctx.lineTo(pt[0]*k,pt[1]*k);else ctx.moveTo(pt[0]*k,pt[1]*k);});
   if(s.p.length===1)ctx.lineTo(s.p[0][0]*k+0.1,s.p[0][1]*k);ctx.stroke();});
 }
-function mountHW(){
- var box=$("hwc"),cv=$("cv"),bw=box.clientWidth-8,bh=box.clientHeight-8;
- var k=Math.max(0.05,Math.min(bw/LW,bh/LH)),dpr=window.devicePixelRatio||1;
- cv.style.width=Math.floor(LW*k)+"px";cv.style.height=Math.floor(LH*k)+"px";
- cv.width=Math.floor(LW*k*dpr);cv.height=Math.floor(LH*k*dpr);
- var ctx=cv.getContext("2d"),kk=k*dpr;drawStrokes(ctx,kk);
+function hwExt(){var mx=0,my=0;S.hw.strokes.forEach(function(st){st.p.forEach(function(pt){if(pt[0]>mx)mx=pt[0];if(pt[1]>my)my=pt[1];});});return [Math.max(LW,mx+40),Math.max(LH,my+40)];}
+function mountHW(){var box=$("hwc"),cv=$("cv");if(!box||!cv)return;var bw=Math.max(40,box.clientWidth-8),bh=Math.max(40,box.clientHeight-8);
+ /* v0.47.1：白いスペースは枠いっぱい。大きさ（k）は、もとの広さ（LW×LH）と今ある字が全部入るように決める。枠が横長・縦長でも、余った所まで書ける */
+ var ex=hwExt(),k=Math.max(0.05,Math.min(bw/ex[0],bh/ex[1])),dpr=window.devicePixelRatio||1;
+ cv.style.width=bw+"px";cv.style.height=bh+"px";cv.width=Math.floor(bw*dpr);cv.height=Math.floor(bh*dpr);
+ var ctx=cv.getContext("2d"),kk=k*dpr;drawStrokes(ctx,kk,bw/k,bh/k);
  var cu=null;
  function pos(e){var r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/k),Math.round((e.clientY-r.top)/k)];}
- cv.onpointerdown=function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}cu={w:S.hw.thick?14:7,p:[pos(e)]};S.hw.strokes.push(cu);drawStrokes(ctx,kk);};
+ cv.onpointerdown=function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}cu={w:S.hw.thick?14:7,p:[pos(e)]};S.hw.strokes.push(cu);drawStrokes(ctx,kk,bw/k,bh/k);};
  cv.onpointermove=function(e){if(!cu)return;e.preventDefault();var p=pos(e),q=cu.p[cu.p.length-1];cu.p.push(p);
   ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineWidth=cu.w*kk;ctx.beginPath();ctx.moveTo(q[0]*kk,q[1]*kk);ctx.lineTo(p[0]*kk,p[1]*kk);ctx.stroke();};
  cv.onpointerup=cv.onpointercancel=function(){cu=null;};
 }
 function hwImage(){
  if(!S.hw.strokes.length)return "";
- var c=document.createElement("canvas");c.width=LW;c.height=LH;drawStrokes(c.getContext("2d"),1);return c.toDataURL("image/png");
+ var c=document.createElement("canvas");var ex=hwExt();c.width=ex[0];c.height=ex[1];drawStrokes(c.getContext("2d"),1,ex[0],ex[1]);return c.toDataURL("image/png");
 }
 function onPhoto(e){
  var f=e.target.files&&e.target.files[0];if(!f)return;
@@ -6408,6 +6407,7 @@ document.addEventListener("click",function(e){
 function saveScroll(){return [].map.call(document.querySelectorAll(".pane,.main"),function(p){return p.scrollTop;});}
 function restoreScroll(sc){if(TOP_ONCE){TOP_ONCE=false;try{[].forEach.call(document.querySelectorAll(".pane,.main"),function(p){p.scrollTop=0;});window.scrollTo(0,0);}catch(e){}return;}[].forEach.call(document.querySelectorAll(".pane,.main"),function(p,i){if(sc[i])p.scrollTop=sc[i];});}
 window.addEventListener("resize",function(){if($("cv"))mountHW();});
+window.addEventListener("orientationchange",function(){setTimeout(function(){if($("cv"))mountHW();},300);});
 /* iPad：キーボード（音声入力を含む）が下から出てきたら、入力欄が隠れないように、
    入力欄を画面の上のほうへ自動で上げる。生徒が自分でスクロールしなくてよいように。（v0.13） */
 function isField(el){return el&&/^(TEXTAREA|INPUT)$/.test(el.tagName)&&el.type!=="file";}
