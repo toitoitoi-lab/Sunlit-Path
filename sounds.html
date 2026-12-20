@@ -84,7 +84,7 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.3";
+var VERSION="v0.3.1";
 var KEY="sunlit_sounds_01";
 function $(s){return document.querySelector(s);}
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -129,7 +129,7 @@ var GROUPS=[
  ["y","x","ch","sh","th","th"],
  ["qu","ou","oi","ue","er","ar"]];
 var ORDER=GROUPS[0];/* 中身がある音（教える順） */
-var STEPN=["{音|おと}の{復習|ふくしゅう}","おはなし","アクション","{文字|もじ}{指導|しどう}","{音|おと}の{聞|き}き{取|と}り","ブレンディング（{読|よ}む）","セグメンティング（{書|か}く）","{歌|うた}"];
+var STEPN=["{音|おと}の{復習|ふくしゅう}","おはなし","アクション","{文字|もじ}の{練習|れんしゅう}","{音|おと}の{聞|き}き{取|と}り","ブレンディング（{読|よ}む）","セグメンティング（{書|か}く）","{歌|うた}"];
 var TEACHER={2:"おはなし",3:"アクション",8:"{歌|うた}"};
 
 /* 口の形のひとこと（図は次の版で足す） */
@@ -201,7 +201,19 @@ function firstTodo(id){for(var n=1;n<=8;n++)if(hasStep(id,n)&&!stepDone(id,n))re
 /* REC に「音の名前: 音声データ」を入れると、機械の音の代わりにそれを鳴らす（グループごとに録音して足す予定） */
 var REC={};
 var AC=null,NB=null;
-function ac(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();}catch(e){return null;}}if(AC.state==="suspended"){try{AC.resume();}catch(e){}}return AC;}
+/* v0.3.1 iPhone：横の消音スイッチ（マナーモード）がオンだと、この作り方の音（WebAudio）は鳴らない。
+   「音を出すページ」として知らせる（新しい iOS）。古い iOS では、音のない音声を小さく回しておくと鳴る。 */
+var SIL="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==",SILEL=null,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function unmute(){
+ var done=false;
+ [navigator,(function(){try{return parent.navigator;}catch(e){return null;}})()].forEach(function(n){try{if(n&&n.audioSession){n.audioSession.type="playback";done=true;}}catch(e){}});
+ if(done||!IOS)return;
+ try{if(!SILEL){SILEL=document.createElement("audio");SILEL.src=SIL;SILEL.loop=true;SILEL.setAttribute("playsinline","");SILEL.preload="auto";}
+  if(SILEL.paused){var q=SILEL.play();if(q&&q.catch)q.catch(function(){});}}catch(e){}}
+function ac(){unmute();if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();}catch(e){return null;}}if(AC.state!=="running"){try{var q=AC.resume();if(q&&q.catch)q.catch(function(){});}catch(e){}}return AC;}
+/* 最初に画面にさわったときに、音を出せるようにしておく（さわった時でないと、iPhone・iPad は音を始められない） */
+["touchend","pointerup","click","keydown"].forEach(function(ev){document.addEventListener(ev,function(){ac();},{passive:true,capture:true});});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&SILEL){try{SILEL.pause();}catch(e){}}});
 function noise(a){if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}var s=a.createBufferSource();s.buffer=NB;s.loop=true;return s;}
 function envl(g,t,at,dur,peak){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+at);g.gain.setValueAtTime(peak,Math.max(t+at,t+dur-0.05));g.gain.linearRampToValueAtTime(0.0001,t+dur);}
 function fric(a,t,dur,hp,pk,peak){var s=noise(a),f=a.createBiquadFilter();f.type="highpass";f.frequency.value=hp;var b=a.createBiquadFilter();b.type="peaking";b.frequency.value=pk;b.gain.value=9;var g=a.createGain();envl(g,t,0.03,dur,peak);s.connect(f);f.connect(b);b.connect(g);g.connect(a.destination);s.start(t);s.stop(t+dur+0.03);}
@@ -364,6 +376,7 @@ function vSegment(id){var list=WRITE[id],i=T.i;
 function vSet(){return '<div class="ov"><div class="card"><h2>⚙ '+J("{設定|せってい}")+'</h2>'+
  (EMB&&!CFG.teacher?"":'<div class="card"><b>'+J("{先生|せんせい}{用|よう}")+'</b><div class="r" style="margin-top:.4rem"><button class="b'+(S.open?" on":"")+'" data-a="open" aria-pressed="'+!!S.open+'">'+J(S.open?"{全部|ぜんぶ}の{音|おと}を{開|ひら}いています":"{全部|ぜんぶ}の{音|おと}を{開|ひら}く")+'</button></div><div class="dim">'+J("オンにすると、{前|まえ}の{音|おと}が{終|お}わっていなくても、どの{音|おと}も{選|えら}べます。")+'</div></div>')+
  '<div class="card"><b>'+J("{記録|きろく}")+'</b><div class="dim">'+J(EMB&&CFG.reg?"{終|お}わった{段|だん}は、{先生|せんせい}の{記録|きろく}（スプレッドシート）にも{残|のこ}ります。":"{記録|きろく}は、{使|つか}っている{人|ひと}の iPad・スマホ・パソコンの{中|なか}だけに{残|のこ}ります。")+'</div>'+(EMB&&CFG.reg?"":'<div class="r" style="margin-top:.4rem"><button class="b" data-a="wipe">'+J(T.wipe?"{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）":"{記録|きろく}を{全部|ぜんぶ}{消|け}す")+'</button></div>')+'</div>'+
+ '<div class="card"><b>'+J("{音|おと}が{出|で}ないとき")+'</b><div class="dim">'+J("{音量|おんりょう}を{上|あ}げます。iPhone は、{横|よこ}の{消音|しょうおん}スイッチ（マナーモード）も{確|たし}かめます。")+'</div></div>'+
  '<div class="dim">Sunlit Sounds '+VERSION+'（'+J("グループ 1 の 6 つの{音|おと}")+'）</div><div class="r" style="margin-top:.5rem"><span class="sp"></span><button class="b go" data-a="set">'+J("{閉|と}じる")+'</button></div></div></div>';}
 
 /* ---------- 文字を書く紙（手本・なぞり・点検） ---------- */

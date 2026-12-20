@@ -1,5 +1,5 @@
 /**
- * Sunlit Sounds（音と文字編）を Sunlit Path の中で開くための、サーバーのコード v0.3（soundsserver）
+ * Sunlit Sounds（音と文字編）を Sunlit Path の中で開くための、サーバーのコード v0.3.1（soundsserver）
  * Apps Script「Sunlit Path」に、新しいスクリプトのファイル「soundsserver」として足す。コード.gs は変えない。
  *
  * すること：
@@ -19,7 +19,7 @@ var SS_DONE = '音の達成';
 var SS_ALL = ['s', 'a', 't', 'i', 'p', 'n', 'c k', 'e', 'h', 'r', 'm', 'd', 'g', 'o', 'u', 'l', 'f', 'b',
   'ai', 'j', 'oa', 'ie', 'ee', 'or', 'z', 'w', 'ng', 'v', 'oo', 'ooL', 'y', 'x', 'ch', 'sh', 'th', 'thV',
   'qu', 'ou', 'oi', 'ue', 'er', 'ar'];
-var SS_STEPS = ['', '音の復習', 'おはなし', 'アクション', '文字指導', '音の聞き取り', 'ブレンディング', 'セグメンティング', '歌'];
+var SS_STEPS = ['', '音の復習', 'おはなし', 'アクション', '文字の練習', '音の聞き取り', 'ブレンディング', 'セグメンティング', '歌'];
 
 /** 生徒の画面用：sounds.html の中身を返す。 */
 function getSoundsHtml() {
