@@ -10,6 +10,8 @@ const MID={scr:'map',at:'map',name:'そら',av:AV,call:3,sc:'s4',li:0,phase:'pos
 async function page(b,w,hh,tag,save){const p=await (await b.newContext({viewport:{width:w,height:hh},deviceScaleFactor:1})).newPage();
  p.on('pageerror',e=>ng(tag+': '+e.message));p.on('console',m=>{if(m.type()==='error')ng(tag+' console: '+m.text());});
  await p.addInitScript(()=>{const S=window.speechSynthesis;if(S){S.speak=function(){};S.cancel=function(){};}});
+ /* 学校版のまね：サーバーが「先生です」と答える */
+ await p.addInitScript(()=>{function R(){this.ok=null;}R.prototype.withSuccessHandler=function(f){var r=new R();r.ok=f;return r;};R.prototype.withFailureHandler=function(){return this;};R.prototype.isQuestTeacher=function(){var f=this.ok;setTimeout(function(){f&&f(true);},20);};window.google={script:{run:new R()}};});
  await p.goto(URL);if(save){await p.evaluate(([k,o])=>localStorage.setItem(k,JSON.stringify(o)),[KEY,save]);await p.reload();}await p.waitForTimeout(150);return p;}
 const over=p=>p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
 const rec=p=>p.evaluate(k=>{const o=JSON.parse(localStorage.getItem(k));return JSON.stringify({log:o.log.length,words:o.words.length,ended:o.ended,fin:o.fin,ep:o.ep,at:o.at,sc:o.sc,phase:o.phase,done:o.done,clue:o.clue,park:o.park,lvl:1+Math.floor(o.words.length/2)});},KEY);

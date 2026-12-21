@@ -1,5 +1,5 @@
 /**
- * Sunlit Sounds（音と文字編）を Sunlit Path の中で開くための、サーバーのコード v0.3.1（soundsserver）
+ * Sunlit Sounds（音と文字編）を Sunlit Path の中で開くための、サーバーのコード v0.3.2（soundsserver）
  * Apps Script「Sunlit Path」に、新しいスクリプトのファイル「soundsserver」として足す。コード.gs は変えない。
  *
  * すること：
@@ -42,6 +42,23 @@ function ssPlayer_(email) {
   return null;
 }
 
+/** v0.3.2：先生かどうか（「全部の音を開く」を出す人）。Sunlit Quest の先生用モードと同じ決まり：
+ *  スプレッドシートの持ち主か、シート「teachers」の A 列にメールアドレスがある人。 */
+function ssTeacher_(email, ss) {
+  if (!email) return false;
+  var owner = '';
+  try { var o = ss.getOwner(); owner = o ? String(o.getEmail() || '').toLowerCase() : ''; } catch (e) { }
+  if (!owner) { try { owner = String(Session.getEffectiveUser().getEmail() || '').toLowerCase(); } catch (e) { } }
+  if (owner && email === owner) return true;
+  try {
+    var sh = ss.getSheetByName('teachers');
+    if (!sh || sh.getLastRow() < 1) return false;
+    var v = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+    for (var i = 0; i < v.length; i++) if (String(v[i][0]).trim().toLowerCase() === email) return true;
+  } catch (e) { }
+  return false;
+}
+
 /** 3つのシート（sounds_words・sounds_class・sounds_log）を作る。もうあるシートは、そのままにする。 */
 function setupSoundsSheets() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), made = [];
@@ -72,7 +89,7 @@ function setupSoundsSheets() {
 function getSoundsConfig() {
   var email = ssEmail_(), pl = ssPlayer_(email), ss = SpreadsheetApp.getActiveSpreadsheet();
   var out = { reg: !!pl, teacher: false, limit: '', words: [], prog: {} };
-  try { out.teacher = !!email && email === String(Session.getEffectiveUser().getEmail() || '').toLowerCase(); } catch (e) { }
+  out.teacher = ssTeacher_(email, ss);
   // クラスごとの「ここまで習った」：クラスの先頭がいちばん長く合う行。なければ「全員」。
   var cs = ss.getSheetByName(SS_CLASS);
   if (cs && pl) {
