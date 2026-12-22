@@ -160,7 +160,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.4.2";
+var VERSION="v0.4.3";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -346,6 +346,26 @@ var BG={
   R(x,20,60,64,3,"#8d94a8");R(x,20,63,74,3,"#7a8196");/* スロープ */ tree(x,6,34);tree(x,148,38);},
  lake:function(x){R(x,0,0,160,44,"#9bdcff");hill(x,40,44,70,"#6a8fb5");hill(x,120,44,80,"#5b7fa6");R(x,0,44,160,26,"#3f9fd8");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,10,1,"#bfe6ff");R(x,0,68,160,22,"#84c98f");tree(x,10,44);tree(x,144,46);R(x,60,70,34,3,"#8a6a3f");},
  sunset:function(x){R(x,0,0,160,16,"#ff9a5a");R(x,0,16,160,14,"#ffb86b");R(x,0,30,160,14,"#ffd98a");R(x,66,24,28,20,"#fff1b8");hill(x,30,44,70,"#7a5c8a");hill(x,128,44,80,"#6a4f7c");R(x,0,44,160,26,"#d9785a");var i;for(i=0;i<8;i++)R(x,6+i*20,50+(i%3)*5,12,1,"#ffd98a");R(x,70,46,20,2,"#fff1b8");R(x,0,68,160,22,"#4f7a5a");tree(x,10,44,1);tree(x,144,46,1);} ,
+ /* v0.4.3：タイトルの絵（朝日の湖の町）。話の中の「夕方の湖」は sunset のまま */
+ dawn:function(x){var i,j;[["#8fd0f5",0,9],["#aedff8",9,8],["#cdebf8",17,7],["#ffe9dc",24,7],["#ffefc4",31,7],["#fff3b0",38,8]].forEach(function(b){R(x,0,b[1],160,b[2],b[0]);});
+  function disc(cx,cy,r,c){for(j=-r;j<r;j++){var w=Math.round(Math.sqrt(r*r-(j+.5)*(j+.5)));R(x,cx-w,cy+j,w*2,1,c);}}
+  disc(90,38,20,"rgba(255,240,150,.45)");
+  /* 光のすじ */
+  R(x,89,10,2,6,"#ffc93a");[[1,-1],[-1,-1]].forEach(function(d){for(i=0;i<4;i++){R(x,90+d[0]*(12+i)-1,20-i,2,1,"#ffc93a");R(x,90+d[0]*(18+i)-1,29-Math.floor(i/2),2,1,"#ffc93a");}});
+  disc(90,38,13,"#fffdf0");disc(90,38,11,"#ffd23f");
+  /* 雲 */
+  [[8,12],[122,8]].forEach(function(c){R(x,c[0],c[1]+3,24,4,"#ffffff");R(x,c[0]+5,c[1],9,3,"#ffffff");R(x,c[0]+13,c[1]+1,6,2,"#ffffff");});
+  hill(x,26,46,96,"#a9d3d6");hill(x,140,46,92,"#b9dcc4");R(x,0,43,160,5,"#b4dccb");
+  /* 対岸の小さい町 */
+  [[4,"#e8836b"],[13,"#5b9bd0"],[146,"#e8836b"]].forEach(function(t){R(x,t[0],41,7,6,"#fff6e6");R(x,t[0]-1,39,9,2,t[1]);R(x,t[0]+1,37,5,2,t[1]);R(x,t[0]+2,43,2,2,"#f2b632");});
+  /* 湖と、朝日のうつり */
+  R(x,0,47,160,17,"#8fd3f0");R(x,0,47,160,2,"#c9ecf7");for(i=0;i<8;i++)R(x,4+i*21,52+(i%3)*4,11,1,"#d8f3fb");
+  for(i=0;i<6;i++){var w=[16,20,14,18,12,8][i];R(x,90-w/2,49+i*2,w,1,i%2?"#ffe58a":"#fff6c4");}
+  /* 手前の草と、小道 */
+  R(x,0,62,160,28,"#8ccb63");R(x,0,62,160,2,"#b5df84");R(x,0,80,160,10,"#74ba5c");
+  for(i=0;i<27;i++){var ww=6+i*1.1,cx=90+Math.sin(i/5)*9-i*.5;R(x,Math.round(cx-ww/2),63+i,Math.round(ww),1,i<9?"#fff3bf":"#ffe08a");}
+  tree(x,0,44);tree(x,151,45);
+  [[8,72,"#ff8fb8"],[17,81,"#ffffff"],[24,69,"#ff8a4c"],[100,85,"#ffffff"],[143,68,"#ff8fb8"],[146,82,"#ff8a4c"],[154,71,"#ffffff"]].forEach(function(f){R(x,f[0]+1,f[1]+3,1,3,"#2f8a50");R(x,f[0],f[1]+1,3,1,f[2]);R(x,f[0]+1,f[1],1,3,f[2]);R(x,f[0]+1,f[1]+1,1,1,"#ffd23f");});},
  /* ---- 第2話（v0.3）：市場の入口・市場の広場・野菜の店・魚の店・台所（朝／夕方） ---- */
  market:function(x){R(x,0,0,160,52,"#9bdcff");hill(x,36,52,84,"#6fb583");hill(x,128,52,72,"#5fa873");R(x,0,52,160,38,"#dccba6");R(x,0,66,160,1,"#c2ae84");R(x,0,79,160,1,"#c2ae84");
   var i,c=["#e0483c","#3f9fd8","#58b96b"];for(i=0;i<3;i++){var a=40+i*28;R(x,a,34,22,5,c[i]);R(x,a+4,34,4,5,"#f3f3f3");R(x,a+12,34,4,5,"#f3f3f3");R(x,a+1,39,1,13,"#7a4e2d");R(x,a+20,39,1,13,"#7a4e2d");R(x,a,45,22,7,"#a9834f");R(x,a+3,42,4,3,c[(i+1)%3]);R(x,a+9,42,4,3,"#f2d34a");R(x,a+15,42,4,3,c[(i+2)%3]);}
@@ -402,6 +422,9 @@ function paint(cv,bg,who){var x=cv.getContext("2d");x.imageSmoothingEnabled=fals
  var me=mePos(who);if(me)drawAv(x,S.av,me[0],me[1],2,false);
  (who||[]).forEach(function(w){if(w[0]==="dog"){drawDog(x,w[1],w[2]);return;}var n=NPC[w[0]];if(n)drawAv(x,n.av,w[1],w[2],w[3]||2,false);});
  if(FG[bg])FG[bg](x);}
+/* v0.4.3 タイトルの絵：キャラクターを作ったあとは、自分のキャラクターが手前に大きく立ち、Kai（と Milo）がとなりにいる */
+function paintCover(cv,c){if(!S.av){paint(cv,c[0],c[1]);return;}var x=cv.getContext("2d");x.imageSmoothingEnabled=false;x.setTransform(cv.width/160,0,0,cv.width/160,0,0);x.clearRect(0,0,160,90);(BG[c[0]]||BG.road)(x);
+ drawAv(x,NPC.kai.av,104,22,2,false);if((c[1]||[]).some(function(w){return w[0]==="dog";}))drawDog(x,86,73);drawAv(x,S.av,16,9,2.5,false);}
 function mePos(who){if(!S.av)return null;var xs=(who||[]).filter(function(w){return w[0]!=="dog";}).map(function(w){return w[1];});if(!xs.length)return [56,24];
  /* 1人の絵は横48。体があるのは、その中の 8〜40 のあたり */
  var mn=Math.min.apply(null,xs),mx=Math.max.apply(null,xs);
@@ -538,7 +561,7 @@ EP1.map={title:"{町|まち}の{地図|ちず}：どこへ{行|い}く？",label
  gates:{s6:[[["bread","lake"],"{湖|みずうみ}へ{行|い}く{道|みち}は、まだ{分|わ}からない。{町|まち}の{人|ひと}に{聞|き}いてみよう。パン{屋|や}か{図書館|としょかん}へ。"],[["lake"],"{湖|みずうみ}へ{行|い}く{道|みち}は、まだ{分|わ}からない。{図書館|としょかん}で{聞|き}いてみよう。"],[["bread"],"Milo は{湖|みずうみ}にいるらしい。でも、{呼|よ}ぶための{好|す}きな{物|もの}がない。{先|さき}にパン{屋|や}へ{行|い}こう。"]]},
  toasts:{s6:"{手|て}がかりがそろった！ {湖|みずうみ}へ{行|い}こう"},fin:"s7",finLabel:"{夕方|ゆうがた}の{湖|みずうみ}へ"};
 EP1.end={msg:"Milo が{見|み}つかった。あなたは{英語|えいご}で 7 つの{文|ぶん}を{言|い}えた。",next:["Episode 2 : The Morning Market","{次回|じかい}：{朝|あさ}の{市場|いちば}。Kai と{買|か}い{物|もの}に{行|い}くと、また{小|ちい}さな{事件|じけん}が……"]};
-EP1.cover=["sunset",[["kai",44,24],["dog",100,72]]];
+EP1.cover=["dawn",[["kai",34,24],["dog",98,72]]];
 EP2.map={title:"{市場|いちば}の{地図|ちず}：どの{店|みせ}へ{行|い}く？",label:"{材料|ざいりょう}",items:[["veg","🥕","{野菜|やさい}"],["fish","🐟","{魚|さかな}"],["bread","🍞","パン"]],places:[["s4","🥕","Vegetable Stall","{野菜|やさい}の{店|みせ}"],["s5","🐟","Fish Shop","{魚|さかな}の{店|みせ}"],["s6","🥖","Bakery","パン{屋|や}"]],
  gates:{s5:[[["veg"],"{魚|さかな}の{店|みせ}は、まだ{開|あ}いていない。{先|さき}に{野菜|やさい}の{店|みせ}へ{行|い}こう。"]],
   s6:[[["veg"],"パンは、まだ{焼|や}けていない。{先|さき}に{野菜|やさい}の{店|みせ}へ{行|い}こう。"],[["fish"],"パンは、もうすぐ{焼|や}ける。{店|みせ}の{前|まえ}は{人|ひと}でいっぱいだ。{先|さき}に{魚|さかな}の{店|みせ}へ{行|い}こう。"]]},
@@ -656,7 +679,7 @@ function epsCard(){var pick=!!S.av&&epOpen(2),sn=selEp();
 function vTitle(){var sn=selEp(),E=epd(sn).d,goT=epOpen(2)?J("{第|だい}"+sn+"{話|わ}")+'：'+J((sn===1&&!tchOn())||epStarted(sn)?"{続|つづ}きから":"はじめる"):J("{続|つづ}きから");
  var go=(S.av?'<button class="b go" data-a="cont">▶ '+goT+'</button>'+(tchOn()?"":'<button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>')+'<button class="b" data-a="go" data-v="world">🗺 '+J("{世界|せかい}の{地図|ちず}")+'</button>'+'<button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>');
  return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div><span class="logo">Sunlit Quest</span><span class="ver">'+VERSION+'</span></div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
- '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap"><span class="tag">EPISODE '+E.no+'</span>'+h(E.title)+' ― '+J(E.ja)+'</div></div></div>'+
+ '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360" role="img" aria-label="'+(S.av?h(S.name||"自分のキャラクター")+"と Kai":"Kai")+'の絵"></canvas><div class="cap"><span class="tag">EPISODE '+E.no+'</span>'+h(E.title)+' ― '+J(E.ja)+(S.av&&S.name?'<br>★ '+h(S.name)+J("の{冒険|ぼうけん}"):"")+'</div></div></div>'+
  '<div class="row ttgo" style="justify-content:center">'+go+'</div>'+
  (WEB&&!EMB?'<p style="text-align:center"><a href="./" style="color:var(--acc2)">◀ Sunlit Path '+J("にもどる")+'</a></p>':"")+
  '</div><div>'+epsCard()+nameCard()+'<h2 style="margin-top:.6rem">⚙ '+J("{設定|せってい}（あとで ⚙ からも{変|か}えられます）")+'</h2>'+setCards()+tchCard()+'</div></div>'+
@@ -1681,7 +1704,7 @@ function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,walk:
  if(S.scr==="scene"&&S.phase==="key"&&!T.pool.length)keyStart();
  $("#app").innerHTML=(tchOn()?tchBar():"")+v();
  var hd=$("#hd");if(hd&&S.av)headInto(hd,S.av);
- var cv=$("#cv");if(cv){if(S.scr==="title"){var cvr=epd(selEp()).d.cover;paint(cv,cvr[0],cvr[1]);}else{var sc=cur();paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
+ var cv=$("#cv");if(cv){if(S.scr==="title"){paintCover(cv,epd(selEp()).d.cover);}else{var sc=cur();paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
  if(S.scr==="maker"){var f=$("#pf"),b=$("#pb");[[f,false],[b,true]].forEach(function(p){var x=p[0].getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,96,128);drawAv(x,S.av,0,0,4,p[1]);});
   document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
   if(same){window.scrollTo(0,sy);if(fa&&(S.scr==="maker"||fa==="epsel"||fa==="eplock"||fa==="place")){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
