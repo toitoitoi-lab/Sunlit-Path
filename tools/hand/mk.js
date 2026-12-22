@@ -1,0 +1,2 @@
+const fs=require('fs');let e=fs.readFileSync('ev.js','utf8');e=e.slice(0,e.indexOf('const nrm='));process.argv[2]='w06';
+new Function('require','process','out',e+";const o={};for(const w of ['w06','w07','w11','w01'])o[w]=['Yes, I am.','I went to the park yesterday.','Can you see a brown dog?','She likes music.'].map(t=>[t,compose(t,w,{gap:.2,gapj:.2,word:.9,j:.15}).map(s=>({w:8,p:s.p.map(q=>[Math.round(q[0]*1.6)+60,Math.round(q[1]*1.6)+220])}))]);fs.writeFileSync('/home/claude/hwx/ink.json',JSON.stringify(o));")(require,process);

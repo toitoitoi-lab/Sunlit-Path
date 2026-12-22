@@ -21,6 +21,7 @@ for(const [w,hh,tag] of [[390,844,'phone'],[1180,820,'ipadL']]){
  await p.evaluate(()=>__SQ.ACT.how({v:'hand'}));await ov('hand');
  const box=await p.locator('#hc').boundingBox();await p.mouse.move(box.x+20,box.y+20);await p.mouse.down();await p.mouse.move(box.x+120,box.y+60);await p.mouse.move(box.x+200,box.y+30);await p.mouse.up();
  const strokes=await p.evaluate(()=>__SQ.T.strokes.length);await p.screenshot({path:'/home/claude/sq/shot/inp_hand_'+tag+'.png'});
+ /* v0.4.2：公開版の手書きも「文字にする」を押してから、キーボードで直す */await p.evaluate(()=>__SQ.ACT.read());await p.waitForFunction(()=>__SQ.T.read&&!__SQ.T.busy);await p.evaluate(()=>__SQ.ACT.clr({}));
  await p.click('[data-a=hwfull]');const full=await p.evaluate(()=>!!document.querySelector('.hw.full'));await p.click('[data-a=hwfull]');
  await p.click('[data-a=clr]');for(const c of 'is milo big'){await p.click('.kb [data-a=key][data-v="'+c+'"]');}await p.click('[data-a=txtok]');const ph3=await p.evaluate(()=>__SQ.S.phase+'/'+__SQ.S.log.slice(-1)[0].how);
  await p.click('[data-a=next]');for(let i=0;i<10;i++){const sc=await p.evaluate(()=>__SQ.S.scr);if(sc==='map')break;await p.click('[data-a=next]');}
