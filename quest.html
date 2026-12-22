@@ -160,7 +160,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.4.3";
+var VERSION="v0.4.4";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -254,12 +254,13 @@ function drawAv(ctx,a,ox,oy,sc,back){
  var sk=SKIN[a.skin]||SKIN[0],hc=HAIR[a.hc]||HAIR[0],sh=CLOTH[a.shirt]||CLOTH[0],bc=CLOTH[a.bc]||CLOTH[9],bg=CLOTH[a.bagc]||CLOTH[0];
  var chair=a.move==="chair",dy=chair?2:0,met="#9aa3b8",dk="#2a3044";
  /* 車いす：後ろの背もたれと大きい車輪 */
- if(chair){P(7,13+dy,10,9,dk);P(2,17,4,14,dk);P(3,18,2,12,met);P(18,17,4,14,dk);P(19,18,2,12,met);P(3,23,2,2,dk);P(19,23,2,2,dk);}
+ if(chair&&!back){P(7,13+dy,10,9,dk);P(2,17,4,14,dk);P(3,18,2,12,met);P(18,17,4,14,dk);P(19,18,2,12,met);P(3,23,2,2,dk);P(19,23,2,2,dk);}
  /* 長い髪（体の後ろ） */
  if(a.hair===3&&!back)P(7,5+dy,10,12,hc);
  if(a.hair===4&&!back)P(16,5+dy,3,8,hc);
  /* 足 */
- if(chair){P(8,22+dy,8,3,bc);P(8,25+dy,3,3,a.bot==="skirt"?sk:bc);P(13,25+dy,3,3,a.bot==="skirt"?sk:bc);P(7,28+dy,4,2,dk);P(13,28+dy,4,2,dk);P(6,30,12,1,met);}
+ if(chair&&back){/* 後ろからは、足は車いすのかげで見えない（下の「後ろ姿の車いす」で描く） */}
+ else if(chair){P(8,22+dy,8,3,bc);P(8,25+dy,3,3,a.bot==="skirt"?sk:bc);P(13,25+dy,3,3,a.bot==="skirt"?sk:bc);P(7,28+dy,4,2,dk);P(13,28+dy,4,2,dk);P(6,30,12,1,met);}
  else if(a.bot==="skirt"){P(7,20,10,4,bc);P(9,24,2,5,sk);P(13,24,2,5,sk);P(8,29,4,2,dk);P(12,29,4,2,dk);}
  else{P(8,20,8,3,bc);P(8,23,3,6,bc);P(13,23,3,6,bc);P(7,29,4,2,dk);P(13,29,4,2,dk);}
  /* 体とうで */
@@ -294,10 +295,21 @@ function drawAv(ctx,a,ox,oy,sc,back){
  }
  /* 補聴器（耳にかける小さい器具） */
  if(has(a,"aid")){var ha="#ff8fd0";P(16,6.25+dy,.75,2,ha);P(15.5,8+dy,.75,.5,ha);if(back)P(15.75,6+dy,.5,.5,ha);}
+ /* v0.4.4 後ろ姿の車いす：体の手前に、背もたれ・押し手・車輪（後ろから見ると細い）・下のフレームが見える */
+ if(chair&&back){var cu="#3f5f96",cl="#5f82bd",me2="#c3cad8";
+  if(a.bag==="cross"){var s0=shade(bg,.7),q;for(q=0;q<3;q++)P(8+q,14+q,2,1,s0);}
+  P(5,14,2,4,sh);P(17,14,2,4,sh);P(5,18,1,4,sk);P(18,18,1,4,sk);/* 両わきのうで */
+  P(2,17,3,14,dk);P(19,17,3,14,dk);P(1,19,1,10,me2);P(22,19,1,10,me2);P(3,18,1,12,met);P(20,18,1,12,met);/* 大きい車輪とハンドリム */
+  P(5,24,2,1,me2);P(17,24,2,1,me2);/* 車軸 */
+  P(7,16,10,9,cu);P(7,16,10,1,cl);P(8,20,8,1,shade(cu,.8));P(7,24,10,1,shade(cu,.7));/* 背もたれの布 */
+  P(6,14,1,13,me2);P(17,14,1,13,me2);P(4,13,3,2,dk);P(17,13,3,2,dk);P(4,13,3,.5,met);P(17,13,3,.5,met);/* 支柱と押し手 */
+  P(7,25,10,1,dk);P(7,26,10,1,me2);P(8,27,2,1,met);P(14,27,2,1,met);P(10,28,4,1,met);P(8,29,2,1,met);P(14,29,2,1,met);/* 座面の下の、交差するフレーム */
+  P(7,30,2,2,dk);P(15,30,2,2,dk);}/* 前の小さい車輪 */
  /* かばん */
- if(a.bag==="pack"){if(back){P(8,12+dy,8,8,bg);P(10,15+dy,4,3,shade(bg,.75));P(9,12+dy,6,1,shade(bg,1.25));}else{P(9,12+dy,1,6,bg);P(14,12+dy,1,6,bg);}}
+ if(a.bag==="cross"&&chair&&back){P(15,19,4,4,bg);P(15,19,4,1,shade(bg,1.25));}
+ else if(a.bag==="pack"){if(back){P(8,12+dy,8,8,bg);P(10,15+dy,4,3,shade(bg,.75));P(9,12+dy,6,1,shade(bg,1.25));}else{P(9,12+dy,1,6,bg);P(14,12+dy,1,6,bg);}}
  if(a.bag==="knap"){if(back){P(9,13+dy,6,7,bg);P(9,13+dy,6,1,shade(bg,.7));P(9,12+dy,1,2,"#f3f3f3");P(14,12+dy,1,2,"#f3f3f3");}else{P(9,12+dy,1,5,"#f3f3f3");P(14,12+dy,1,5,"#f3f3f3");}}
- if(a.bag==="cross"){var st=shade(bg,.7),i;if(back){for(i=0;i<7;i++)P(8+i,12+dy+i,2,1,st);P(13,17+dy,5,4,bg);P(13,17+dy,5,1,shade(bg,1.25));}else{for(i=0;i<7;i++)P(14-i,12+dy+i,2,1,st);P(6,17+dy,5,4,bg);P(6,17+dy,5,1,shade(bg,1.25));}}
+ if(a.bag==="cross"&&!(chair&&back)){var st=shade(bg,.7),i;if(back){for(i=0;i<7;i++)P(8+i,12+dy+i,2,1,st);P(13,17+dy,5,4,bg);P(13,17+dy,5,1,shade(bg,1.25));}else{for(i=0;i<7;i++)P(14-i,12+dy+i,2,1,st);P(6,17+dy,5,4,bg);P(6,17+dy,5,1,shade(bg,1.25));}}
  if(a.bag==="chairbag"&&chair){if(back){P(8,16+dy,8,6,bg);P(8,16+dy,8,2,shade(bg,.75));P(11,18+dy,2,1,"#f3f3f3");}else{P(17,15+dy,1,4,bg);}}
  /* 車いすのひじ置きと前の小さい車輪 */
  if(chair&&!back){P(6,19+dy,2,1,dk);P(16,19+dy,2,1,dk);P(7,30,2,2,dk);P(15,30,2,2,dk);}
