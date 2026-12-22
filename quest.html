@@ -47,6 +47,7 @@ rt{font-size:.55em;color:inherit;opacity:.85;font-weight:400}
 .keybox{background:var(--key);border:2px solid var(--acc);border-radius:.9rem;padding:.7rem .8rem;margin:.5rem 0}
 .keybox .lab{display:inline-block;background:var(--acc);color:#221a00;font-weight:700;border-radius:.3rem;padding:0 .45rem;font-size:.8rem}
 input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border-radius:.6rem;border:2px solid var(--line);background:#0a1020;color:var(--ink);min-height:2.9rem}
+.pm{color:var(--acc);font-size:1.25em;line-height:1;margin-left:.05em}
 .tiles{display:flex;flex-wrap:wrap;gap:.45rem;min-height:3.2rem;align-items:center}
 .tile{background:#28396a;border:2px solid #4d64a6;border-radius:.6rem;padding:.45rem .7rem;min-height:2.8rem;font-weight:700;font-size:1.05rem}
 .ans{background:#0a1020;border:2px dashed var(--line);border-radius:.7rem;padding:.4rem;margin:.4rem 0}
@@ -159,7 +160,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.4";
+var VERSION="v0.4.1";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -745,7 +746,8 @@ function keyHtml(sc){var k=sc.key,how=S.how;
  if(how==="hand")body=hwBox(k)+((T.read||!canOcr())?readBox():"");
  if(how==="photo")body='<div class="sm">'+(canOcr()?J("① {紙|かみ}に{大|おお}きく{書|か}く　② {写真|しゃしん}を{撮|と}る　③ 「{文字|もじ}にする」を{押|お}す　④ {文|ぶん}を{確|たし}かめて OK"):J("① {紙|かみ}に{書|か}く　② {写真|しゃしん}を{撮|と}る　③ {下|した}のキーボードで{同|おな}じ{文|ぶん}を{入|い}れる"))+'</div><label class="b go" style="display:inline-flex;align-items:center">📷 '+J("{写真|しゃしん}を{撮|と}る・{選|えら}ぶ")+'<input id="ph" type="file" accept="image/*" capture="environment" style="display:none"></label>'+
   (T.img?'<img class="photo" src="'+T.img+'" alt="撮った写真">'+(canOcr()?'<button class="b go hwgo" style="width:100%;min-height:3rem" data-a="read"'+(T.busy?" disabled":"")+'>'+(T.busy?J("{読|よ}み{取|と}っています…"):"▶ "+J("{写真|しゃしん}の{字|じ}を{文字|もじ}にする"))+'</button>':""):"")+((T.read||(T.img&&!canOcr()))?readBox():"");
- if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+'</button>';}).join("")+'<b>'+h(k.end)+'</b></div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
+ var pm=how==="tile"?tilePm(k):[];
+ if(how==="tile")body='<div class="ans"><div class="tiles" aria-label="答え">'+T.put.map(function(i,n){return '<button class="tile" data-a="unput" data-v="'+i+'">'+EN(T.pool[i])+(pm[n]?'<b class="pm">'+h(pm[n])+'</b>':"")+'</button>';}).join("")+'</div></div><div class="tiles">'+T.pool.map(function(w,i){return T.put.indexOf(i)>=0?"":'<button class="tile" data-a="put" data-v="'+i+'">'+EN(w)+'</button>';}).join("")+'</div>'+
   '<div class="row" style="margin-top:.4rem"><button class="b go" data-a="tileok"'+(T.put.length?"":" disabled")+'>OK</button><button class="b" data-a="tileclr">'+J("やり{直|なお}す")+'</button></div>';
  var ctl='<div class="row" style="margin:.4rem 0"><button class="b" data-a="model">🔊 '+J("お{手本|てほん}を{聞|き}く")+'</button><button class="b" data-a="peek">'+(T.peek?J("{英語|えいご}をかくす"):J("{英語|えいご}を{見|み}る"))+'</button></div>';
  var msg=(T.msg?'<div class="'+(T.good?"ok":"ng")+'" role="status" style="margin-top:.4rem">'+J(T.msg)+'</div>':"");
@@ -1135,6 +1137,10 @@ var T={peek:false,txt:"",msg:"",good:false,pool:[],put:[],heard:"",rec:false,res
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,REC=null;
 if(EMB)SR=null;/* Sunlit Path の中（GAS の画面）では「押して話す」が使えない。キーボードのマイクで入れる「声で」は使える */
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* v0.4.1：並べている途中でも、そこまでの順番が正しければ、コンマ・ピリオド・? ・! を言葉の後ろに付ける（文の終わりの印は、全部正しく並んだとき） */
+function tilePm(k){var tk=k.en.split(" "),o=[],n;if(tk.length!==k.tiles.length)return o;
+ for(n=0;n<T.put.length;n++){if(n>=k.tiles.length||T.pool[T.put[n]]!==k.tiles[n]){if(n>=k.tiles.length)o[k.tiles.length-1]="";break;}o[n]=tk[n].slice(k.tiles[n].length);}
+ return o;}
 function keyStart(){var k=cur().key;T.peek=false;T.miss=0;T.txt="";T.msg="";T.good=false;T.heard="";T.put=[];T.caps=false;T.strokes=[];T.full=false;T.img="";T.read=false;T.busy=false;T.ocr=false;T.pool=shuffle(k.tiles.concat(k.ex));if(T.pool.join(" ")===k.tiles.concat(k.ex).join(" ")&&T.pool.length>1)T.pool.reverse();}
 function lcs(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[0];for(j=1;j<=b.length;j++)m[i][j]=i===0?0:(a[i-1]===b[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1]));}return m[a.length][b.length];}
 function voiceOk(k,n){/* 声は聞き取りのゆれがある。手本と同じ順に7割合い、最初の言葉が同じで、否定の言葉が入っていなければよい */
@@ -1198,7 +1204,7 @@ var ACT={
  callsay:function(){S.call++;store();render();},
  callend:function(){startEp();},
  next:function(){advance();},
- gram:function(d){try{var P=parent.__WP;store();P.S.view="gram";P.S.gfList=true;P.render();var bt=parent.document.querySelector('[data-a="gitem"][data-v="'+d.v+'"]');P.questClose();if(bt)bt.click();}catch(e){}},
+ gram:function(d){try{var P=parent.__WP;store();P.S.view="gram";P.S.gfList=true;P.S.gfBack=null;P.render();var bt=parent.document.querySelector('[data-a="gitem"][data-v="'+d.v+'"]');if(P.questHide)P.questHide();else P.questClose();/* v0.4.1：閉じずにかくす。「冒険にもどる」でこの場面にもどる */bt=parent.document.querySelector('[data-a="gitem"][data-v="'+d.v+'"]')||bt;if(bt)bt.click();}catch(e){}},
  lv:function(d){if(S.set.lv===d.v)return;S.set.lv=d.v;if(S.sc&&(S.phase!=="done")){S.phase="pre";S.li=0;T.pool=[];}store();render();},
  hear:function(){speakLine();},
  hearq:function(){var l=askLine();if(l&&l[0]!=="n")say(fill(l[1]),NPC[l[0]].v);},
