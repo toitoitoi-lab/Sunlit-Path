@@ -254,6 +254,7 @@ hr.sep{border:0;border-top:2px dashed var(--line);margin:.8rem 0}
 .tripdirs{margin-top:.5rem;display:grid;gap:.25rem}
 .tripgm{width:100%;height:20rem;border:0;border-radius:.6rem;margin-top:.4rem}
 .hbp{min-width:0;max-width:100%}.hbp .lab{white-space:normal;max-width:100%;box-sizing:border-box}
+.nml{margin-top:.5rem;display:grid;gap:.4rem}.nmr{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;border:2px solid var(--line);border-radius:.6rem;padding:.4rem .6rem}.nmr.on{border-color:var(--go)}.nmi{flex:1 1 12rem;overflow-wrap:anywhere}.nme{flex:1 1 100%;display:grid;gap:.5rem}.nme input{display:block;width:100%;max-width:22rem;box-sizing:border-box;min-height:44px}.nmm{color:var(--ink);border-left:5px solid var(--go);padding:.2rem .6rem}.nmd{border:2px solid var(--go);border-radius:.5rem;padding:.4rem .6rem;margin-top:.4rem}
 .qret{display:flex;align-items:center;gap:.7rem;padding:.35rem .6rem;background:var(--panel);border-bottom:2px solid var(--go);flex:none}.qret .b{white-space:nowrap;flex:none}.qret span{font-size:.9rem;line-height:1.4}
 .syl{margin:.7rem 0 .2rem;font-size:.9rem;line-height:1.6}.syl:empty{display:none}
 </style>
@@ -266,7 +267,7 @@ var MODE="<?= mode ?>";
 (function(){
 "use strict";
 var GAS=(MODE==="private")&&typeof google!=="undefined"&&google.script&&google.script.run;
-var VERSION="v0.53.1";
+var VERSION="v0.54";
 /* ---------- CEFR 辞書（A1〜A2）---------- */
 /* [番号, 見出し語, レベル, 品詞, 意味, 例文, 例文の訳, 別の書き方]
    語彙とレベル：CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫）／意味：EJDict-hand（パブリックドメイン）をもとに作成／例文：Sunlit Path オリジナル */
@@ -7019,13 +7020,25 @@ function vRec(){
   return rows?'<div class="card"><b>'+(i+1)+"　"+h(Tm.ja)+'</b><div class="route" style="margin-top:.4rem">'+rows+'</div></div>':"";}).join("");
  return bar(L("h_rec"),"")+'<div class="main"><div class="route">'+(out||'<div class="dim">まだ記録がありません。テーマを1つ選んで始めよう。</div>')+'</div></div>';
 }
+/* v0.54 先生だけ：生徒の名前（本名で登録していたとき）を直す。サーバー（nameserver.gs）でも、先生かどうかを確かめる */
+function nmCard(){var N=S.nmz;if(!N||!N.open)return "";
+ var b=N.none?'<div>nameserver.gs がまだ入っていません。手順書のとおりに足すと、ここで直せます。</div>':!N.list?'<div class="dim">読み込み中…</div>':!N.list.length?'<div class="dim">まだ登録した人がいません。</div>':
+  '<div class="nml">'+N.list.map(function(r,i){var on=N.ed===i;
+   return '<div class="nmr'+(on?" on":"")+'"><div class="nmi"><span class="dim">'+h(r.cls)+'</span> <b>'+h(r.nick)+'</b>'+(r.quest?'<span class="dim">　冒険の名前：'+h(r.quest)+'</span>':"")+'</div>'+
+    (on?'<div class="nme"><label>新しいニックネーム<input type="text" id="nmn" maxlength="12" autocomplete="off" value="'+h(N.v1)+'"></label>'+
+     (r.quest?'<label>冒険の名前（ひらがな・カタカナ・ローマ字）<input type="text" id="nmq" maxlength="12" autocomplete="off" value="'+h(N.v2)+'"></label>':"")+
+     '<div class="row"><button class="b" data-a="nmno"'+(N.busy?" disabled":"")+'>やめる</button><button class="b go" data-a="nmok"'+(N.busy?" disabled":"")+'>'+(N.busy?"保存しています…":"保存する")+'</button></div>'+(N.msg?'<div role="alert" class="nmm">'+h(N.msg)+'</div>':"")+'</div>'
+     :'<button class="b" data-a="nmed" data-v="'+i+'" aria-label="'+h(r.cls+" "+r.nick)+' の名前を直す"'+(N.busy?" disabled":"")+'>直す</button>')+'</div>';}).join("")+'</div>';
+ return '<div class="card"><div class="row"><b>生徒の名前を直す</b><div class="sp"></div><button class="b" data-a="nmopen">閉じる</button></div>'+
+  '<div class="dim">本名で登録していたら、ニックネームに直します。前の記録の名前も、いっしょに変わります。</div>'+(N.done?'<div role="status" class="nmd">✔ '+h(N.done)+'</div>':"")+b+'</div>';}
+function nmLoad(){var N=S.nmz;N.list=null;N.ed=-1;syCall("getNames",null,function(r){if(!r){N.open=false;toast("先生のアカウントで開いてください");}N.list=r||[];render();},function(e){if(e&&e.none)N.none=true;else{N.list=[];N.open=false;toast("サーバーに接続できませんでした");}render();});}
 function vTeacher(){
  var t=S.tlist;
  var body=!t?'<div class="dim">読み込み中…</div>':(!t.length?'<div class="dim">まだ記録がありません。</div>':
   '<table><tr><th>日時</th><th>クラス</th><th>ニックネーム</th><th>手順</th><th>言い方</th><th>答え方</th><th>文</th><th>型</th><th>点検</th><th>画像</th></tr>'+t.map(function(r){
    return '<tr><td>'+h(r.time)+'</td><td>'+h(r.cls)+'</td><td>'+h(r.nick)+'</td><td>'+h(r.step)+'</td><td>'+h(r.lv!==""&&r.lv!=null&&TIER4[r.lv]?TIER4[r.lv][0]:"")+'</td><td>'+h(METHODS[r.method]||r.method)+'</td><td class="en">'+h(r.text)+'</td><td>'+(r.ok?"◎":"―")+'</td><td style="font-size:.8rem">'+h(r.score||"")+'</td><td>'+
     (r.fileId?(S.imgs[r.fileId]?'<img class="photo" src="'+S.imgs[r.fileId]+'" alt="">':'<button class="b sm" data-a="img" data-v="'+h(r.fileId)+'">見る</button>'):"")+'</td></tr>';}).join("")+'</table>');
- return bar(L("h_teacher"),"新しい順に200件")+'<div class="main"><div class="row"><button class="b go" data-a="build">集計する（学んだ日・成績素点・学びの記録）</button><span class="dim">毎晩も自動で集計します。結果はスプレッドシートの grades・grades_detail・days に入ります。重みや期間は settings で変えられます。</span></div><div class="row"><button class="b" data-a="treload">'+L("reload")+'</button><span class="dim">画面に出るのはクラスとニックネームだけです。手順の「t4-2」はテーマ4の手順2。生徒のノート（Google ドキュメント）はドライブの Sunlit_Path_records にあります。</span></div>'+body+'</div>';
+ return bar(L("h_teacher"),"新しい順に200件")+'<div class="main"><div class="row"><button class="b go" data-a="build">集計する（学んだ日・成績素点・学びの記録）</button><span class="dim">毎晩も自動で集計します。結果はスプレッドシートの grades・grades_detail・days に入ります。重みや期間は settings で変えられます。</span></div><div class="row"><button class="b" data-a="treload">'+L("reload")+'</button>'+(GAS&&S.teacher&&!(S.nmz&&S.nmz.open)?'<button class="b" data-a="nmopen">✏ 生徒の名前を直す</button>':"")+'<span class="dim">画面に出るのはクラスとニックネームだけです。手順の「t4-2」はテーマ4の手順2。生徒のノート（Google ドキュメント）はドライブの Sunlit_Path_records にあります。</span></div>'+nmCard()+body+'</div>';
 }
 var RG_ROLES=["校外生","支援者","保護者","教員"];
 function rgLabel(R){return R.g===9?"ゲスト（"+RG_ROLES[R.r-1]+"）":R.g+"年"+R.c+"組"+R.n+"番";}
@@ -7979,6 +7992,16 @@ var ACT={
  wclose:function(){S.words=null;renderOv();return false;},
  img:function(d){toast("読み込み中…");run("getImage",d.v,function(r){if(r){S.imgs[d.v]=r;render();}});return false;},
  build:function(){toast("集計しています…");run("buildNow",null,function(r){toast(r&&r.ok?"集計しました（"+r.students+"人・期間 "+r.period+"・記録を書いた日 "+r.docs+"）":"集計できませんでした");});return false;},
+ nmopen:function(){if(!GAS||!S.teacher)return false;var N=S.nmz||(S.nmz={});N.open=!N.open;N.done=N.msg="";if(N.open)nmLoad();},
+ nmed:function(d){var N=S.nmz;N.ed=+d.v;N.v1="";N.v2="";N.msg=N.done="";setTimeout(function(){var e=$("nmn");if(e)e.focus();},50);},
+ nmno:function(){S.nmz.ed=-1;S.nmz.msg="";},
+ nmok:function(){var N=S.nmz,r=N.list[N.ed],a=$("nmn"),q=$("nmq");if(N.busy)return false;N.v1=String(a?a.value:"").trim();N.v2=String(q?q.value:"").trim();
+  if(!N.v1&&!N.v2){N.msg="新しい名前を入れてください。";return;}
+  if(N.v2&&!/^[ぁ-ゖァ-ヶーA-Za-z .'-]+$/.test(N.v2)){N.msg="冒険の名前は、ひらがな・カタカナ・ローマ字で入れてください。";return;}
+  var nk=N.v1||r.nick;N.busy=true;N.msg="";
+  syCall("setName",{key:r.key,nick:nk,quest:N.v2},function(x){N.busy=false;if(x&&x.ok){r.nick=nk;if(N.v2)r.quest=N.v2;N.ed=-1;if(x.self)S.nick=nk;S.tlist=null;run("teacherList",null,function(t){S.tlist=t||[];render();});
+    N.done=r.cls+" の名前を「"+nk+"」に直しました（記録 "+x.rows+" 行、ファイル "+x.files+" こ）。"+(x.rest?"ファイルの名前が "+x.rest+" こ残りました。":"")+(x.left&&x.left.length?"直せなかったシート："+x.left.join("、")+"。":"");}
+    else N.msg=(x&&x.msg)||"直せませんでした。";render();},function(){N.busy=false;N.msg="サーバーに接続できませんでした。もう一度押してください。";render();});},
  treload:function(){S.tlist=null;run("teacherList",null,function(r){S.tlist=r||[];render();});},
  rgsel:function(d){var R=S.rg||(S.rg={});var el=$("rn");if(el)R.nick=el.value;R[d.v.charAt(0)]=+d.v.slice(1);},
  reg:function(){

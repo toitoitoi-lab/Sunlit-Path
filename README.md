@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.53.1 public
+- Version: v0.54 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -14,6 +14,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.32: The grammar focus and "Build it" now follow the display switch (kanji / furigana / English labels). Word tiles are also an answer method when you write sentences in a theme (Express, Talk and My sentence stages).
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
+- v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
 - v0.53.1 / Sunlit Quest v0.4.2: handwriting is now read inside the browser too (no upload), so it also works in the public version. Letter reading uses millirec 0.2.0 (MIT License, Copyright (c) 2026 Robert Wilcox). It was tested with UJI Pen Characters (UCI Machine Learning Repository); that data is not included here.
 - v0.53 (school version): progress in Sunlit Path, Sunlit Quest and Sunlit Sounds is saved to the signed-in account (tools/saveserver.gs), so learners can go on from any device. A "Back to the quest" button returns from a grammar unit to the same quest scene. Sunlit Quest v0.4.1 adds commas and end marks while word tiles are being arranged in the right order.
 - Sunlit Quest v0.4: Episode 1 is now a walk-around town seen from above. Your own character walks with one button ("go to ..."), a tap on the town, on-screen arrows or the keyboard; any one of them is enough to finish, with no time limits or enemies. A world map opens up as you clear episodes. English text uses Andika.
