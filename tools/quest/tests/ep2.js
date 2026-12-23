@@ -100,7 +100,7 @@ async function play(p,tag,how,ans){let guard=0,keys=0;
   const m=mapSeen.map(x=>(x.lock5?'L':'o')+(x.lock?'L':'o')+x.c.replace(/\s/g,'')+(x.fin?'F':'')+(x.toast?'T':'')).join(' ');
   if(mapSeen.length!==4||!mapSeen[0].lock||!mapSeen[0].lock5||mapSeen[1].lock5||!mapSeen[1].toast||!mapSeen[1].lock||mapSeen[2].lock||!mapSeen[2].toast||!mapSeen[3].fin||!/3 \/ 3/.test(mapSeen[3].c)||mapSeen.some(x=>x.dis))ng('(c) ep2 map '+m);
   const e2=await p.evaluate(k=>{const o=JSON.parse(localStorage.getItem(k));return {scr:__SQ.S.scr,sub:document.querySelector('.sub').textContent,h1:document.querySelector('h1').textContent,fin2:__SQ.S.fin[2],ended:o.ended,eps:[...new Set(o.log.map(e=>e.ep))].join(','),n2:o.log.filter(e=>e.ep===2).length,keys:Object.keys(o.log[o.log.length-1]).join(','),words:o.words.length,epgo:!!document.querySelector('[data-a=epgo]')};},KEY);
-  if(k2!==6||e2.sub!=='EPISODE 2 CLEAR'||e2.h1!=='The Morning Market'||!e2.fin2||e2.ended!==true||e2.eps!=='1,2'||e2.n2!==7||e2.keys!=='t,ep,lv,sc,en,said,how'||e2.words!==14||e2.epgo)ng('(c) ep2 end '+JSON.stringify(e2)+' keys='+k2);
+  if(k2!==6||e2.sub!=='EPISODE 2 CLEAR'||e2.h1!=='The Morning Market'||!e2.fin2||e2.ended!==true||e2.eps!=='1,2'||e2.n2!==7||e2.keys!=='t,ep,lv,sc,en,said,how'||e2.words!==14||!e2.epgo)ng('(c) ep2 end '+JSON.stringify(e2)+' keys='+k2);
   await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:SHOT+'phone_end_ep2.png'});
   // もう一度、第2話を遊ぶ：第2話だけが最初にもどる。ended（第1話）は変わらない
   await p.click('[data-a=again]');const ag=await p.evaluate(()=>({ep:__SQ.S.ep,sc:__SQ.S.sc,done:Object.keys(__SQ.S.done).length,ended:__SQ.S.ended,p1:Object.keys(__SQ.S.park[1].done).length}));

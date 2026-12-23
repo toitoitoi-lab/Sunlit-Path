@@ -70,7 +70,7 @@ const toMapOrNext=async p=>{for(let i=0;i<12;i++){const s=await p.evaluate(()=>_
   await p.click('[data-a=tchask]');await p.click('[data-a=tchyes]');
   const t0=await p.evaluate(()=>({on:__SQ.tchOn(),scr:__SQ.S.scr,bar:(document.querySelector('.tchbar')||{}).textContent||'',open2:__SQ.epOpen(2),sel:document.querySelectorAll('[data-a=epsel]').length,lock:document.querySelectorAll('[data-a=eplock]').length,newg:[...document.querySelectorAll('[data-a=newgame]')].filter(e=>e.offsetParent).length,cont:[...document.querySelectorAll('[data-a=cont]')].filter(e=>e.offsetParent).length,
    barC:(()=>{const e=document.querySelector('.tchbar'),cs=getComputedStyle(e);const L=c=>{const m=c.match(/\d+/g).map(Number).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*m[0]+0.7152*m[1]+0.0722*m[2];};const a=L(cs.color),bb=L(cs.backgroundColor);return Math.round((Math.max(a,bb)+0.05)/(Math.min(a,bb)+0.05)*10)/10;})(),offH:Math.round(document.querySelector('.tchbar [data-a=tchoff]').getBoundingClientRect().height)}));
-  if(!t0.on||t0.scr!=='title'||!/先生用モード/.test(t0.bar)||!t0.open2||t0.sel!==2||t0.lock||t0.newg||t0.cont!==1||t0.barC<4.5||t0.offH<40)ng(tag+' teacher on '+JSON.stringify(t0));
+  if(!t0.on||t0.scr!=='title'||!/先生用モード/.test(t0.bar)||!t0.open2||t0.sel!==5||t0.lock||t0.newg||t0.cont!==1||t0.barC<4.5||t0.offH<40)ng(tag+' teacher on '+JSON.stringify(t0));
   if(await over(p))ng(tag+' overflow teacher title');
   if(tag==='phone'){await p.screenshot({path:SHOT+'phone_teacher_title.png'});}
   // 第2話を開く → 場面を前後に動く
@@ -100,7 +100,7 @@ const toMapOrNext=async p=>{for(let i=0;i<12;i++){const s=await p.evaluate(()=>_
   await p.click('.tchbar [data-a=tchoff]');
   const after=await rec(p),saidAfter=await said(p);
   const t1=await p.evaluate(()=>({on:__SQ.tchOn(),bar:!!document.querySelector('.tchbar'),open2:__SQ.epOpen(2),lock:document.querySelectorAll('[data-a=eplock]').length,n1:document.querySelectorAll('.ep')[0].querySelector('.eps2').textContent,tch:JSON.parse(localStorage.getItem('sunlit_quest_01')).tch}));
-  if(after!==before||saidAfter!==saidBefore||t1.on||t1.bar||t1.open2||t1.lock!==1||!/4 \/ 7/.test(t1.n1)||t1.tch!==null)ng(tag+' teacher off: before='+before+' after='+after+' '+JSON.stringify(t1));
+  if(after!==before||saidAfter!==saidBefore||t1.on||t1.bar||t1.open2||t1.lock!==4||!/4 \/ 7/.test(t1.n1)||t1.tch!==null)ng(tag+' teacher off: before='+before+' after='+after+' '+JSON.stringify(t1));
   await p.click('[data-a=cont]:visible');await p.click('[data-a=rcall]');await p.click('[data-a=rcgo]');const back=await p.evaluate(()=>__SQ.S.ep+'/'+__SQ.S.scr+'/'+document.querySelectorAll('[data-a=place][data-lock]').length);if(back!=='1/map/1')ng(tag+' after off resume '+back);
   await p.context().close();
   // キャラクターを作る前の人が、タイトルから先生用モードにする → オフにすると、元（キャラクターなし）にもどる
