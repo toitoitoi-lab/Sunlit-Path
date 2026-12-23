@@ -4,7 +4,7 @@ const URL='file:///home/claude/sunlit-path/quest.html',KEY='sunlit_quest_01',SHO
 const AV={hair:2,hc:0,skin:0,shirt:7,bot:"skirt",bc:5,move:"walk",bag:"cross",bagc:3,acc:["aid","glass"]},errs=[];
 (async()=>{const b=await chromium.launch();
 const V=[[360,640,'small'],[390,844,'phone'],[820,1180,'ipadP'],[1180,820,'ipadL'],[844,390,'phoneL'],[1366,768,'pc']];let vi=0;
-for(const ep of [3,4,5])for(const lv of ['a1','a2']){const [w,h,tag]=V[vi++%6];
+for(const ep of [2,3,4,5])for(const lv of ['a1','a2']){const [w,h,tag]=V[vi++%6];
  const p=await (await b.newContext({viewport:{width:w,height:h}})).newPage();const T=tag+ep+lv;p.on('pageerror',e=>errs.push(T+' '+e.message));
  await p.goto(URL);await p.evaluate(([K,av,lv,ep])=>{const fin={};for(let i=1;i<ep;i++)fin[i]=true;localStorage.setItem(K,JSON.stringify({scr:"title",at:"",name:"Sora",av,ep,fin,how:"type",set:{rate:.85,ja:true,furi:true,kana:false,fs:1,lv,walk:true}}));},[KEY,AV,lv,ep]);
  await p.reload();await p.click('[data-a=cont]:visible');let n=0,shot={},log=[];
@@ -26,7 +26,7 @@ for(const ep of [3,4,5])for(const lv of ['a1','a2']){const [w,h,tag]=V[vi++%6];
   errs.push(T+' ? '+s.scr);break;}
  console.log(T,n,log.join(' '));if(log[log.length-1]!=='END')errs.push(T+' no end');
  // 宝物・調べる物に、全部行けるか（終わったあとの町）
- const r=await p.evaluate(()=>{const S=__SQ.S,F=__SQ.FIELD[S.ep],o=[];S.scr='walk';F.ents.forEach(e=>{if(e.on&&!e.on())return;const z=F.zones.find(z=>e.x>=z[0]&&e.x<z[0]+z[2]&&e.y>=z[1]&&e.y<z[1]+z[3]);const st=F.ents.filter(d=>Array.isArray(d.to)&&d.to[0]>=z[0]&&d.to[0]<z[0]+z[2]&&d.to[1]>=z[1]&&d.to[1]<z[1]+z[3])[0];const f=st?st.to:F.start;S.w={ep:S.ep,x:f[0],y:f[1],d:'u'};if(!__SQ.wkFree(f[0],f[1]))o.push('start '+e.id+f);const q=e.k==='door'?__SQ.wkPath(e.x,e.y+1,false):__SQ.wkPath(e.x,e.y,true);if(!q)o.push(e.id);});return o;});
+ const r=await p.evaluate(()=>{const S=__SQ.S,F=__SQ.FIELD[S.ep],o=[];S.scr='walk';F.ents.forEach(e=>{if(e.on&&!e.on())return;const z=!F.zones?[0,0,F.w,F.h]:F.zones.find(z=>e.x>=z[0]&&e.x<z[0]+z[2]&&e.y>=z[1]&&e.y<z[1]+z[3]);const st=F.ents.filter(d=>Array.isArray(d.to)&&d.to[0]>=z[0]&&d.to[0]<z[0]+z[2]&&d.to[1]>=z[1]&&d.to[1]<z[1]+z[3])[0];const f=st?st.to:F.start;S.w={ep:S.ep,x:f[0],y:f[1],d:'u'};if(!__SQ.wkFree(f[0],f[1]))o.push('start '+e.id+f);const q=e.k==='door'?__SQ.wkPath(e.x,e.y+1,false):__SQ.wkPath(e.x,e.y,true);if(!q)o.push(e.id);});return o;});
  if(r.length)errs.push(T+' reach '+r);await p.close();}
 // 判定：手本・よく出る言い方が通り、ちがう文は通らない
 const p=await b.newPage();await p.goto(URL);const c=await p.evaluate(()=>{const o=[],S=__SQ.S;[3,4,5].forEach(ep=>['a1','a2'].forEach(lv=>{const E=__SQ.EPD[ep],sc=E.d.scenes;Object.keys(sc).forEach(id=>{const k=((lv==='a2'?E.a2[id]:null)||sc[id]).key,n=__SQ.norm(k.en),q=ep+lv+id;if(!k.ok.test(n))o.push(q+' ok '+n);if(k.must&&!k.must.test(n))o.push(q+' must');if(k.tiles.join(' ').toLowerCase()!==k.en.replace(/[.,!?]/g,'').toLowerCase())o.push(q+' tiles');if(k.ok.test(k.tiles.concat(k.ex).join(' ').toLowerCase()))o.push(q+' ex');const bad=k.tiles.slice();bad.splice(1,1);if(k.ok.test(__SQ.norm(bad.join(' '))))o.push(q+' loose '+bad.join(' '));});}));return o;});errs.push(...c);
