@@ -135,6 +135,7 @@ textarea{font:inherit;width:100%;min-height:4.5rem;padding:.6rem .7rem;border-ra
 button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-align:left;min-height:44px;cursor:pointer}button.ep.on{border-color:#8ea2d8}button.ep.sel{border-color:var(--acc);background:var(--panel2);box-shadow:0 0 0 2px var(--acc) inset}button.ep:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .epsl{color:var(--acc);font-weight:700;font-size:.85em}.eplk{font-size:.85em}button.ep.lk{opacity:.8}
 /* v0.3：「まだ入れない」のお知らせ（ボタンとちがう見た目：暗い地、点線の緑の枠） */
+.nnote{background:var(--key);border:2px solid var(--acc);border-radius:.7rem;padding:.5rem .7rem;margin:.1rem 0 .6rem;line-height:1.6}.nnote b{color:var(--acc)}
 .gatebox{background:var(--key);color:var(--ink);border:2px dashed var(--acc2);border-radius:.7rem;padding:.55rem .8rem;margin:.5rem 0}.gatebox b{color:var(--acc2)}
 .place.gated{border-style:dashed;border-color:#8ea2d8}
 /* v0.3：先生用モード */
@@ -160,7 +161,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.4.4";
+var VERSION="v0.4.5";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -622,7 +623,7 @@ function nameEn(raw){var t=String(raw||"");try{t=t.normalize("NFKC");}catch(e){}
 function spNick(){try{return EMB&&parent.__WP&&parent.__WP.S&&parent.__WP.S.nick?String(parent.__WP.S.nick).slice(0,12):"";}catch(e){return "";}}
 function nm(){return nameEn(S.name)||"Sora";}
 function nameNote(){var raw=String(S.name||"").trim(),en=nameEn(raw);
- if(!raw)return J("{名前|なまえ}を{入|い}れないと、「Sora」と{呼|よ}ばれます。");
+ if(!raw)return J("ニックネームを{入|い}れないと、「Sora」と{呼|よ}ばれます。");
  if(!en)return "⚠ "+J("{漢字|かんじ}は{読|よ}めません。ひらがなか、ローマ{字|じ}で{入|い}れてください。");
  return J("{英語|えいご}では「")+h(en)+J("」と{呼|よ}ばれます。");}
 function fill(t){return String(t).replace(/\{name\}/g,nm());}
@@ -669,7 +670,7 @@ function qbar(){var i=qri(),fs=S.set.fs||1,fi=0;QFS.forEach(function(o,k){if(o[0
   '<button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+!!S.set.furi+'" aria-label="漢字にふりがなを付ける">ふりがな</button>'+
   '<button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+!!S.set.ja+'" aria-label="日本語を出す">日本語</button></div>';}
 /* 名前の欄（タイトルとキャラクター作りで同じ部品）。入れるとすぐ保存する */
-function nameCard(){return '<div class="card"><h2>'+J("{名前|なまえ}（ひらがな・ローマ{字|じ}。ニックネームで）")+'</h2><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora ／ そら" autocomplete="off" aria-label="名前"><div id="nmn" style="margin-top:.3rem;font-weight:700;color:var(--acc)">'+nameNote()+'</div><div class="dim sm">'+J("{本名|ほんみょう}でなくてかまいません。Kai たちが、この{名前|なまえ}で{呼|よ}びます。")+'</div></div>';}
+function nameCard(){return '<div class="card"><h2>'+J("ニックネーム（ひらがな・ローマ{字|じ}）")+'</h2><div class="nnote" id="nnote"><b>🔒 '+J("{本当|ほんとう}の{名前|なまえ}は{入|い}れません。")+'</b><br>'+J("ニックネームで{登録|とうろく}しましょう。")+'</div><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora ／ そら" autocomplete="off" aria-label="ニックネーム" aria-describedby="nnote"><div id="nmn" style="margin-top:.3rem;font-weight:700;color:var(--acc)">'+nameNote()+'</div><div class="dim sm">'+J("Kai たちが、このニックネームで{呼|よ}びます。もう{本当|ほんとう}の{名前|なまえ}を{入|い}れた{人|ひと}は、ここで{書|か}き{直|なお}しましょう。")+'</div></div>';}
 /* 設定（タイトルと ⚙ で同じ部品） */
 function setCards(){var r=S.set.rate,fs=S.set.fs||1;
  return '<div class="card"><h2>'+J("レベル（{英語|えいご}の{難|むずか}しさ）")+'</h2><div class="row">'+LEVELS.map(function(o){var off=o[0]==="b1"||o[0]==="b2";return '<button class="b'+(S.set.lv===o[0]?" on":"")+'" data-a="lv" data-v="'+o[0]+'" aria-pressed="'+(S.set.lv===o[0])+'"'+(off?" disabled":"")+' style="text-align:left"><b>'+J(o[1])+'</b><br><span class="sm">'+J(o[2])+'</span></button>';}).join("")+'</div><div class="dim sm" style="margin-top:.3rem">'+J("{同|おな}じ{話|はなし}のまま、{相手|あいて}のせりふと、{言|い}う{英語|えいご}が{変|か}わります。")+'</div></div>'+

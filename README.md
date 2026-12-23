@@ -15,6 +15,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
+- v0.54.1 / Sunlit Quest v0.4.5: clear notices ask learners to use a nickname and never enter their real name.
 - Sunlit Quest v0.4.4: the wheelchair is now drawn properly from behind (backrest, push handles, wheels).
 - Sunlit Quest v0.4.3: the title picture is now a sunrise over the lake town, and your own character stands in front of it.
 - v0.53.1 / Sunlit Quest v0.4.2: handwriting is now read inside the browser too (no upload), so it also works in the public version. Letter reading uses millirec 0.2.0 (MIT License, Copyright (c) 2026 Robert Wilcox). It was tested with UJI Pen Characters (UCI Machine Learning Repository); that data is not included here.
