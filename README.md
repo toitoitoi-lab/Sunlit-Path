@@ -16,6 +16,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
 - Sunlit Quest v0.6.2: The review before "Continue" now shows katakana readings and Japanese translations, with buttons to hide them. The same buttons are on the walking conversations.
+- Sunlit Quest v0.7: Round touch pad (pull further to walk faster), tap to walk, and "Listen and go" for players who cannot see the screen well: places are read aloud and you answer yes or no.
 - v0.67: Redesigned for phones in portrait: a one-line top bar, folded sections, and practice screens that use the whole height.
 - v0.66: The map is now written for learners ("Learning map"), and all four entrances on the home screen show their version.
 - v0.65: Learning map: what you learn at each stage (grade 5 to senior high) and where to find it in Sunlit Path — grammar steps, scenes, quest episodes and sounds — by grade or on one page.
