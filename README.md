@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.67.1 share
+- Version: v0.68 share
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -19,6 +19,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - Sunlit Quest v0.8: "Continue" now replays the story so far as a quick spoken chat, then lists the grammar you used; tap only what you want to practise. Faster playback (up to x1.5).
 - Sunlit Sounds v0.6: One-line top bar and a one-screen overview on tablets.
 - Sunlit Quest v0.7.1: Round touch pad (pull further to walk faster), tap to walk, and "Listen and go" for players who cannot see the screen well: places are read aloud in English (with Japanese if you like, at the speed you choose) and you answer yes or no.
+- v0.68 / Sunlit Quest v0.9: Katakana readings now have three steps: off, word by word, and linked (an apple → ア ナップル, meet you → ミー チュー), with a small arc where sounds join. Word readings were rebuilt from the CMU Pronouncing Dictionary.
 - v0.67: Redesigned for phones in portrait: a one-line top bar, folded sections, and practice screens that use the whole height.
 - v0.66: The map is now written for learners ("Learning map"), and all four entrances on the home screen show their version.
 - v0.65: Learning map: what you learn at each stage (grade 5 to senior high) and where to find it in Sunlit Path — grammar steps, scenes, quest episodes and sounds — by grade or on one page.
