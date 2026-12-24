@@ -1,4 +1,4 @@
-/* v0.65 別葉の元表。学年 → その学年で教えること → Sunlit Path のどこに入っているか。
+/* v0.65 別葉の元表。学年 → そのころ学ぶこと → Sunlit Path のどこに入っているか。
    行：[項目, 例文, 学習指導要領での場所, [文法の id:使い方の番号（c＝くらべる）], 場面・冒険の英文をさがす形, 教科書によるちがいのメモ, 音と文字なら 1]
    学年：小5・小6 は東京書籍・光村図書の小学校の指導計画（令和6年度版）、中1〜中3 は東京書籍（1年）・光村図書（1〜3年）の指導計画（令和7年度版）。高校は学習指導要領「英語コミュニケーションⅠ」の項目。
    場面と冒険の所は build_betsu.js が、いま入っている英文から数えて作る（手で書かない） */
@@ -16,7 +16,7 @@ module.exports=[
 {g:"小6",t:"小学校6年",en:"Elementary, grade 6",r:[
  ["よく使う過去の言い方（went・ate・was）","I went to the sea. It was fun.","小：文 f",["past1:0","past1:1","past1:2"],/\b(i|we|it|he|she) (went|ate|saw|was|enjoyed|came|had|bought)\b/i],
  ["将来の夢を言う（want to be ～）","I want to be a vet.","小：決まった言い方",["inf:0"],/\bwant to be\b|\bmy dream is\b/i],
- ["～することが好き（like ～ing）","I like playing tennis.","小：文 f",["ing1:0"],/\b(like|love|enjoy) \w+ing\b/i,"小5の教科書もある"],
+ ["～することが好き（like ～ing）","I like playing tennis.","小：文 f",["ing1:0"],/\b(like|love|enjoy) \w+ing\b/i,"小5で習う教科書もある"],
  ["いつもすること（usually・always）","I usually get up at seven.","小：単文",["gv:0"],/\b(usually|always|sometimes|often)\b/i]]},
 {g:"中1",t:"中学校1年",en:"Junior high, year 1",r:[
  ["発音とつづりの関係","ship・rain・book","中：音声、文字",[],null,"",1],
@@ -32,9 +32,9 @@ module.exports=[
  ["感嘆文 ★","What a nice day! How cute!","中：文 c",["excl:0","excl:1","excl:2"],/^(what an? \w+ \w+!|how \w+!)/i],
  ["前置詞（in・on・under・at）","It's under the desk.","中：文法事項 d",["there:2"],/\b(under|near|behind|by the|next to|in the|on the|at the)\b/i],
  ["過去進行形","I was sleeping then.","中：文法事項 e",["pastprog:0","pastprog:1","pastprog:2"],/\b(was|were) (?!exciting|interesting|amazing|boring|surprising|relaxing|missing|morning|evening|nothing|something|anything)\w+ing\b/i],
- ["There is / are","There is a park near here.","中：文構造 e",["there:0","there:1"],/\bthere('s| is| are)\b|\bis there\b/i,"中2の教科書もある"]]},
+ ["There is / are","There is a park near here.","中：文構造 e",["there:0","there:1"],/\bthere('s| is| are)\b|\bis there\b/i,"中2で習う教科書もある"]]},
 {g:"中2",t:"中学校2年",en:"Junior high, year 2",r:[
- ["文の形 look ～（～に見える）","You look happy.","中：文構造 a",["svo:0"],/\b(looks?|looked|sounds?|feel|becomes?) (?!at|for|like|down)(so |very |a little )?(\w+y|good|great|tired|sad|better|wrong|like|happy)\b/i,"中1の教科書もある"],
+ ["文の形 look ～（～に見える）","You look happy.","中：文構造 a",["svo:0"],/\b(looks?|looked|sounds?|feel|becomes?) (?!at|for|like|down)(so |very |a little )?(\w+y|good|great|tired|sad|better|wrong|like|happy)\b/i,"中1で習う教科書もある"],
  ["接続詞（when・if・because・that）","If it rains, I'll stay home.","中：文 a、文構造 b、文法事項 b",["conj:0","conj:1","conj:2"],/\b(when i|when he|when you|because|(?<!wondering )(?<!ok )if (i|we|you|it|there))\b|\bi (think|believe) |\bi hope (?!to)/i],
  ["動名詞（～ing ＝ ～すること）","Cooking is fun.","中：文法事項 h、文構造 b",["ger:0","ger:1","ger:2"],/\b(enjoy|finish|stop|for|by|about|of) (?!something|anything|nothing)\w+ing\b/i],
  ["to不定詞（～すること・～するために・～するための）","I came here to see you.","中：文法事項 g、文構造 b",["inf:0","inf:1","inf:2","inf:3"],/\b(want|need|like|try|here|money|decided|something|places|time|plan|hope) to \w+/i],
@@ -43,17 +43,17 @@ module.exports=[
  ["ていねいなお願い（May I ～?・Could you ～?）","Could you help me?","中：文 b、文法事項 c",["modal:1"],/\b(may i|could you|can i|could i|could we)\b/i],
  ["人に物を（give・show）","Kai gave me a book.","中：文構造 c",["svo:1"],/\b(give|gave|show|buy|get|tell|brought) (me|you|him|her|us|them) (a |an |the |some |that |five )/i],
  ["It is … to ～","It's important to rest.","中：文構造 e",["inf:c"],/\b(it's|it is) (?!too |time |up )(\w+ ){1,3}(for \w+ )?to \w+/i],
- ["how to ～（～のしかた）","I know how to cook.","中：文構造 b・c",["inf:4"],/\b(how|what|where|when) to \w+/i,"中3の教科書もある"],
+ ["how to ～（～のしかた）","I know how to cook.","中：文構造 b・c",["inf:4"],/\b(how|what|where|when) to \w+/i,"中3で習う教科書もある"],
  ["be動詞＋形容詞＋that ★","I'm glad that you came.","中：文構造 e",["conj:3"],/\b(i'm|i am) (so |really )?(glad|happy|sure|sorry|afraid) (that |i |we |you )/i],
  ["比較（～より・いちばん・同じくらい）","taller than・the tallest","中：文法事項 f",["cmp:0","cmp:1","cmp:2"],/\b(\w+er|more \w+|better|less) than\b|\bthe (most|best|\w+est)\b|\bas \w+ as\b/i],
  ["A を B と呼ぶ・A を B にする","We call him Ken. It makes me happy.","中：文構造 d",["svo:2"],/\b(makes?|made|keep) (me|him|her|us|them|it) (?!in |on |with |to |for )\w+|\bcall (him|her|it|us|them) [A-Z]/],
- ["want・ask＋人＋to ～","I want you to come.","中：文構造 e",["tov:0"],/\b(want|ask|tell|told|asked) (you|me|him|her|them|people) (not )?to\b/i,"中3の教科書もある"],
- ["受け身","It was made in Japan.","中：文法事項 j",["pas:0","pas:1","pas:2","pas:3","pas:4"],/\b(is|are|was|were|be) (made|written|called|known|used|included|broken|loved|taken|said|designed|based)\b/i,"中3の教科書もある"]]},
+ ["want・ask＋人＋to ～","I want you to come.","中：文構造 e",["tov:0"],/\b(want|ask|tell|told|asked) (you|me|him|her|them|people) (not )?to\b/i,"中3で習う教科書もある"],
+ ["受け身","It was made in Japan.","中：文法事項 j",["pas:0","pas:1","pas:2","pas:3","pas:4"],/\b(is|are|was|were|be) (made|written|called|known|used|included|broken|loved|taken|said|designed|based)\b/i,"中3で習う教科書もある"]]},
 {g:"中3",t:"中学校3年",en:"Junior high, year 3",r:[
  ["let・help・make＋人＋動詞 ★","Help me carry this.","中：文構造 d",["tov:1","tov:2"],/\b(let|help|helps|make|makes|made) (me|you|us|him|her|them) (feel|think|cry|laugh|buy|get|fix|clean|make|do|study|relax|find|share|keep|carry|see|tell|help|try|realize)\b/i],
  ["人に「～ということ」を伝える ★","He told me that he was busy.","中：文構造 c",["emph:1"],/\b(told|tell|showed|taught) (me|us|you|him|her) (that|he|she)\b/i],
- ["現在完了（完了・経験・継続）","Have you ever been there?","中：文法事項 e",["pp:0","pp:1","pp:2"],/\b(have|has|i've|we've|haven't|hasn't) (you |already |just |never |ever )?(been|seen|had|lost|finished|decided|felt|eaten|visited|heard|wanted|loved|liked|come|tried|made)\b/i,"中2の教科書もある"],
- ["現在完了進行形 ★","I've been waiting for an hour.","中：文法事項 e",["ppc:0","ppc:1"],/\bbeen \w+ing\b/i,"中2の教科書もある"],
+ ["現在完了（完了・経験・継続）","Have you ever been there?","中：文法事項 e",["pp:0","pp:1","pp:2"],/\b(have|has|i've|we've|haven't|hasn't) (you |already |just |never |ever )?(been|seen|had|lost|finished|decided|felt|eaten|visited|heard|wanted|loved|liked|come|tried|made)\b/i,"中2で習う教科書もある"],
+ ["現在完了進行形 ★","I've been waiting for an hour.","中：文法事項 e",["ppc:0","ppc:1"],/\bbeen \w+ing\b/i,"中2で習う教科書もある"],
  ["関係代名詞（who・which・that）","a boy who plays rugby","中：文法事項 a",["rel:0","rel:1","rel:2"],/\b(someone|people|person|story|stories|movie|friend|place|thing|things|dish|boy|girl|book|app|anime|game) (who|that|which) \w+/i],
  ["分詞で名詞を説明する","the boy playing the guitar","中：文法事項 i",["ptc:0","ptc:1","ptc:2","ptc:3","ptc:4"],/\b(boy|girl|man|woman|people|someone|bag|phone|picture|book) \w+ing\b|\b(made|written|called|broken) (in|by)\b|\bi was (surprised|excited|relieved)/i],
  ["間接疑問（I know what ～）","Do you know where he lives?","中：文構造 b・c",["indq:0","indq:1","indq:2"],/\b(know|tell me|wondering|remember|check) (what|where|when|how|who|why|if) (time |much |often )?(the |i |he |she |it |you |this |to my |people |should)/i],
