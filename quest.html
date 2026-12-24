@@ -176,7 +176,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.6";
+var VERSION="v0.6.1";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -234,13 +234,25 @@ try{if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickV
 var lastSay=0,ACX=null,sayTm=0;
 function audioWake(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ACX)ACX=new C();if(ACX.state==="suspended")ACX.resume();var b=ACX.createBuffer(1,Math.floor(ACX.sampleRate*0.35),ACX.sampleRate),sr=ACX.createBufferSource();sr.buffer=b;sr.connect(ACX.destination);sr.start(0);}catch(e){}}
 /* who："K"＝男性寄りの声（Kai・おじいさん）、"Y"＝女性寄りの声（そのほか・お手本） */
+/* v0.57：読み上げる直前に、声に出さない印（かっこの空き・絵文字・日本語・記号）を取り、同じつづりで音が変わる語を直す。
+   read は、過去のこと・完了・受け身の時は「レッド」と読む。声によっては「リード」になるため、同じ音の red に置きかえて渡す（画面の文字は変えない）。 */
+function ttsFix(t){
+ t=String(t).replace(/\(\s*\)/g," ").replace(/[（(][^）)]*[ぁ-んァ-ヶ一-龥][^）)]*[）)]/g," ").replace(/[ぁ-んァ-ヶー一-龥々「」『』、。・◎○×→＋]+/g," ").replace(/[\u2190-\u2BFF\uFE0F\u200D]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g," ");
+ t=t.replace(/[()（）]/g," ").replace(/\s*[＝=]\s*/g,". ").replace(/！/g,"!").replace(/？/g,"?").replace(/\bMt\.\s*Fuji/g,"Mount Fuji").replace(/\be\.g\./g,"for example");
+ if(/\bread\b/i.test(t)){
+  t=t.replace(/\b((?:have|has|had|haven't|hasn't|hadn't|I've|you've|we've|they've|he's|she's|was|were|been|being)(?: (?:just|already|never|ever|not|also|once|I|you|he|she|we|they))* )read\b/gi,"$1red");
+  t=t.replace(/\bread (?=an interesting article|a short lyric|our books silently|a book written|a book blank by|it twice|some shocking|about the (?:clock|bell))/gi,"red ").replace(/((?:book|books|story)(?: that| who)? I|when he|story Kai) read(?=\s*[.,?!]|\s*$| it\b)/gi,"$1 red").replace(/\b(books? (?:that )?I|he|she|Kai|Aya|Ken) read(?= (?:yesterday|last))/gi,"$1 red");
+  if(/\b(yesterday|last (?:night|week|month|year|summer|winter|Sunday)|ago)\b/i.test(t)&&!/\b(did|didn't|to|can|could|will|would|should) (?:\w+ )?read\b/i.test(t))t=t.replace(/\bread\b/gi,"red");
+  t=t.replace(/\b(he|she|Kai|Aya|Ken) read\b/g,function(m,a,i,all){return /\b(does|did|can|could|will|would|should|let|help|helps|helped|make|makes|made|must|may)\b[^.?!]*$/i.test(all.slice(0,i))?m:a+" red";});
+ }
+ return t.replace(/\s+([,.?!])/g,"$1").replace(/\s+/g," ").trim();}
 function say(text,who){
  var sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;
  var idle=Date.now()-lastSay>4000,busy=false;
  try{busy=sy.speaking||sy.pending;sy.cancel();}catch(e){}
  if(idle)audioWake();
  if(!VY)pickVoice();
- var u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=S.set.rate;u.pitch=1;
+ var u=new SpeechSynthesisUtterance(ttsFix(text));u.lang="en-US";u.rate=S.set.rate;u.pitch=1;
  var v=who==="K"?VK:VY;if(v)u.voice=v;
  u.onstart=function(){lastSay=Date.now();};u.onend=function(){lastSay=Date.now();};
  lastSay=Date.now();
@@ -1840,10 +1852,10 @@ var EP5_A2={
   key:{g:["be going to（～するつもり）","modal"],en:"We're going to make a big sign.",ja:"{大|おお}きな{看板|かんばん}を{作|つく}るつもりです。",must:/\bgoing to\b|\bwill\b/,ok:/^(we are|we're|i am|i'm) going to make (a|the)( big| large)? sign( for nora| today)?$|^(we will|we'll) make a( big)? sign( for nora)?$/,tiles:["We're","going","to","make","a","big","sign"],ex:["made"],end:"."},
   post:[["nb","What a nice idea! You need cloth, paint and a ribbon.","なんてすてきな{考|かんが}え！ {布|ぬの}と、{絵|え}の{具|ぐ}と、リボンがいるわね。"],["nb","The people at the festival may help you.","{祭|まつ}りの{人|ひと}たちが{助|たす}けてくれるかもしれないわ。"],["n","{布|ぬの}・{絵|え}の{具|ぐ}・リボン。どこから{探|さが}してもいい。{人|ひと}によっては、{何|なに}かと{交換|こうかん}になるかもしれない。"]]},
  s2:{pre:[["baker","Hi, {name}! I have apple pies, meat pies and fish pies.","やあ、{name}！ りんごのパイ、ミートパイ、{魚|さかな}のパイがあるよ。"],["baker","They are free for helpers today!","{今日|きょう}は、{手伝|てつだ}ってくれる{人|ひと}にはただだよ！"],["n","{絵|え}の{具|ぐ}を{持|も}っている Emma は、おなかがすいているらしい。どのパイがいいだろう。どれがいちばん{人気|にんき}か、{聞|き}いてみよう。"]],
-  key:{g:["{比較|ひかく}（{最上級|さいじょうきゅう} the most ～）"],en:"Which is the most popular?",ja:"どれがいちばん{人気|にんき}ですか。",must:/\bmost\b/,ok:/^(which|what) (one |pie )?is the most popular( pie| one)?( here)?$/,tiles:["Which","is","the","most","popular"],ex:["more"],end:"?"},
+  key:{g:["{比較|ひかく}（{最上級|さいじょうきゅう} the most ～）","cmp"],en:"Which is the most popular?",ja:"どれがいちばん{人気|にんき}ですか。",must:/\bmost\b/,ok:/^(which|what) (one |pie )?is the most popular( pie| one)?( here)?$/,tiles:["Which","is","the","most","popular"],ex:["more"],end:"?"},
   post:[["baker","The meat pie is the most popular. But Emma doesn't eat meat or fish.","ミートパイがいちばん{人気|にんき}だよ。でも、Emma は{肉|にく}も{魚|さかな}も{食|た}べないんだ。"]]},
  s3:{pre:[["reed","Hello! Which ribbon do you want for your sign?","やあ！ {看板|かんばん}には、どのリボンがほしい？"],["reed","The red one is short. The blue one is long.","{赤|あか}いのは{短|みじか}い。{青|あお}いのは{長|なが}いよ。"],["n","{大|おお}きな{看板|かんばん}には、{長|なが}いリボンがいる。{青|あお}いほうが{赤|あか}いほうより{長|なが}い、と{言|い}おう。"]],
-  key:{g:["{比較|ひかく}（{比較|ひかく}{級|きゅう} longer than）"],en:"The blue one is longer than the red one.",ja:"{青|あお}いほうが、{赤|あか}いほうより{長|なが}いです。",must:/\bblue\b.*\blonger\b/,ok:/^(the )?blue( one| ribbon)? is longer than (the )?red( one| ribbon)?$|^(the )?blue( one| ribbon)? is longer$/,tiles:["The","blue","one","is","longer","than","the","red","one"],ex:["long"],end:"."},
+  key:{g:["{比較|ひかく}（{比較|ひかく}{級|きゅう} longer than）","cmp"],en:"The blue one is longer than the red one.",ja:"{青|あお}いほうが、{赤|あか}いほうより{長|なが}いです。",must:/\bblue\b.*\blonger\b/,ok:/^(the )?blue( one| ribbon)? is longer than (the )?red( one| ribbon)?$|^(the )?blue( one| ribbon)? is longer$/,tiles:["The","blue","one","is","longer","than","the","red","one"],ex:["long"],end:"."},
   post:[["reed","You're right! You can get it in the ring game.","そのとおり！ {輪投|わな}げで{取|と}れるよ。"]]},
  s4:{pre:[["n","{小|ちい}さな{男|おとこ}の{子|こ}が、{大人|おとな}{用|よう}のぼうしを{持|も}って、{泣|な}きそうな{顔|かお}で{立|た}っている。"],["sam","I can't find my mother. Should I look for her?","お{母|はは}さんが{見|み}つからないんだ。{探|さが}しに{行|い}ったほうがいい？"],["n","{迷子|まいご}のときは、{動|うご}かないほうがいい。ここで{待|ま}つようにすすめよう。"]],
   key:{g:["{助|じょ}{動詞|どうし} should（～したほうがいい）","modal"],en:"No, you should wait here.",ja:"いいえ、ここで{待|ま}つほうがいいです。",must:/\bshould\b/,ok:/^(no )?you should (wait|stay)( right)? here( with (us|me))?$/,tiles:["No","you","should","wait","here"],ex:["waiting"],end:"."},
@@ -1852,10 +1864,10 @@ var EP5_A2={
   key:{g:["{助|じょ}{動詞|どうし} may（～かもしれない）","modal"],en:"She may be near the stage.",ja:"ステージの{近|ちか}くにいるかもしれません。",must:/\b(may|might|maybe)\b/,ok:/^(she|nora) (may|might) be (near|by|at|around|close to|next to) the stage$|^maybe (she is|she's|nora is) (near|by|at|close to|next to) the stage$/,tiles:["She","may","be","near","the","stage"],ex:["is"],end:"."},
   post:[["gp","The stage! Of course! There is music there.","ステージか！ そうだ！ あそこには{音楽|おんがく}がある。"],["gp","Please go and look for her.","{行|い}って、{探|さが}してくれないか。"]]},
  s6:{pre:[["nora","Oh, {name}! You found me again.","まあ、{name}！ また{見|み}つけてくれたのね。"],["nora","Look at your sign! I saw it from the boat.","あなたたちの{看板|かんばん}！ {船|ふね}から{見|み}えたわ。"],["n","Nora の{緑|みどり}の{服|ふく}は、とてもきれいだ。きれいな{服|ふく}ですね、とほめよう。"]],
-  key:{g:["{感嘆|かんたん}{文|ぶん}（What a ～!）"],en:"What a beautiful dress!",ja:"なんてきれいな{服|ふく}でしょう！",must:/\bwhat a\b/,ok:/^what a (very )?(beautiful|nice|lovely|pretty|cute|wonderful) (green )?dress( you have| it is)?$/,tiles:["What","a","beautiful","dress"],ex:["how"],end:"!"},
+  key:{g:["{感嘆|かんたん}{文|ぶん}（What a ～!）","excl"],en:"What a beautiful dress!",ja:"なんてきれいな{服|ふく}でしょう！",must:/\bwhat a\b/,ok:/^what a (very )?(beautiful|nice|lovely|pretty|cute|wonderful) (green )?dress( you have| it is)?$/,tiles:["What","a","beautiful","dress"],ex:["how"],end:"!"},
   post:[["nora","Oh, my hat! Thank you.","まあ、わたしのぼうし！ ありがとう。"],["nora","Thank you! Green was George's favorite color.","ありがとう！ {緑|みどり}は George の{好|す}きな{色|いろ}だったの。"],["nora","I'll go to him now. Please go to the clock tower.","{今|いま}から George の{所|ところ}へ{行|い}くわ。あなたは{時計台|とけいだい}へ{行|い}って。"],["nora","Play my music box, and ring the bells!","オルゴールを{鳴|な}らして、{鐘|かね}を{鳴|な}らしてね！"]]},
  s7:{pre:[["n","エレベーターで、おじいさんと Nora が{上|あ}がってきた。{今度|こんど}は{2人|ふたり}がいっしょにひもを{引|ひ}く。{鐘|かね}の{音|おと}が、{町|まち}じゅうにひびいた。{2人|ふたり}は{顔|かお}を{見合|みあ}わせて、うれしそうに{笑|わら}っている。"],["kai","The town looks beautiful tonight. How do you feel?","{今夜|こんや}の{町|まち}はきれいだね。どんな{気持|きも}ち？"]],
-  key:{g:["{比較|ひかく}（{最上級|さいじょうきゅう} the best）"],en:"This is the best day of my trip.",ja:"{旅|たび}の{中|なか}で、いちばんいい{日|ひ}です。",must:/\bbest\b/,ok:/^(this is|it is|it's|today is|this was|it was|today was) the best day (of|in|on) (my|the|our|this) (trip|life|journey)$|^(this|today) is the best day$/,tiles:["This","is","the","best","day","of","my","trip"],ex:["good"],end:"."},
+  key:{g:["{比較|ひかく}（{最上級|さいじょうきゅう} the best）","cmp"],en:"This is the best day of my trip.",ja:"{旅|たび}の{中|なか}で、いちばんいい{日|ひ}です。",must:/\bbest\b/,ok:/^(this is|it is|it's|today is|this was|it was|today was) the best day (of|in|on) (my|the|our|this) (trip|life|journey)$|^(this|today) is the best day$/,tiles:["This","is","the","best","day","of","my","trip"],ex:["good"],end:"."},
   post:[["nora","For me, too. It's the best day in sixty years.","わたしもよ。60{年|ねん}でいちばんいい{日|ひ}。"],["gp","You are late, Nora!","おそかったじゃないか、Nora！"],["n","{2人|ふたり}は{大|おお}きな{声|こえ}で{笑|わら}った。{広場|ひろば}では、みんなが{歌|うた}い{始|はじ}めた。"],["nora","{name}, this is for you. It's a train ticket. Our map has one more page.","{name}、これはあなたに。{列車|れっしゃ}の{切符|きっぷ}よ。わたしたちの{地図|ちず}には、もう1ページあるの。"]]}
 };
 EP5.map={title:"",label:"",items:[],places:[],gates:{},toasts:{},fin:"s7",finLabel:""};

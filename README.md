@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.56 public
+- Version: v0.57 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -15,6 +15,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
+- v0.57 / Sunlit Sounds v0.5: all junior-high-level grammar is now in place (30 units; new: which/whose/or, exclamations, want/help/let + person, comparison, relative pronouns, indirect questions, basic subjunctive), and all 42 letter sounds in Sunlit Sounds (synthetic sounds for now).
 - v0.56 / Sunlit Quest v0.6: a short review before you continue ("How do you say it about your brother, your sister, or the person next door?"), one-point notes for all 23 grammar units and the 12 new themes, a walkable market in Episode 2, and a mystery that sends you back to earlier towns.
 - v0.55: 12 new speaking themes. B1 grows from 6 to 17 themes and B2 from 6 to 10; topics that sit between two levels (A2–B1, B1–B2) appear in both, and each theme links to related topics at other levels.
 - Sunlit Quest v0.5: Episodes 3–5 (The Old Map, The Letter, The Festival). Explore rooms, collect items and clues, make choices, and solve puzzles in English.

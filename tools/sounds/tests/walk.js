@@ -11,10 +11,10 @@ for(const [nm,w,hh] of [["S",390,844],["S360",360,740],["Sland",844,390],["L",11
   chk("home");
   for(const disp of ["kana","furi","kanji"]){X.S.disp=disp;X.render();chk("home-"+disp);}
   for(const id of X.ORDER){
-   if(!click('[data-a="snd"][data-v="'+id+'"]')){log.push("locked:"+id);X.S.open=true;X.render();click('[data-a="snd"][data-v="'+id+'"]');}
+   if(!click('[data-a="snd"][data-v="'+id+'"]')){log.push("locked:"+id);X.S.scr='home';X.S.open=true;X.render();click('[data-a="snd"][data-v="'+id+'"]');}
    for(let st=1;st<=8;st++){click('[data-a="step"][data-v="'+st+'"]');await sl(20);chk(id+st);
     if(!X.hasStep(id,st))continue;
-    if(st===1){while(click('[data-a="rvnext"]')){chk(id+"1r");}}
+    if(st===1){let _g=0;while(click('[data-a="rvnext"]')){chk(id+"1r");}}
     if(st===2||st===3||st===8){click('[data-a="tdone"]');chk(id+st+"d");}
     if(st===4){const nl=X.letters(id).length;for(let li=0;li<nl;li++){if(nl>1){if(!click('[data-a="let"][data-v="'+li+'"]'))log.push("NOlet:"+id);await sl(20);chk(id+"4let"+li);}for(const m of ["see","trace","copy","free"]){click('[data-a="mode"][data-v="'+m+'"]');await sl(20);chk(id+"4"+m);}}
       click('[data-a="mouth"]');chk(id+"4mouth");click('[data-a="air"]');await sl(30);chk(id+"4air");click('.air [data-a="air"]');click('[data-a="wdone"]');chk(id+"4d");}
@@ -24,8 +24,8 @@ for(const [nm,w,hh] of [["S",390,844],["S360",360,740],["Sland",844,390],["L",11
     if(st===6){let g=0;while(X.T.i<X.READ[id].length&&g++<40){click('[data-a="dot"][data-v="0"]');click('[data-a="bja"]');chk(id+"6");click('[data-a="bok"]');}chk(id+"6d");}
     if(st===7){let g=0;while(X.T.i<X.WRITE[id].length&&g++<40){const it=X.WRITE[id][X.T.i];
        // わざとまちがえる → 正しく入れる
-       const wrong=X.tiles(id).find(c=>X.phKey(c)!==X.phKey(it[1][0]));it[1].forEach((c,k)=>click('[data-a="tile"][data-v="'+(k===0&&wrong?wrong:c)+'"]'));click('[data-a="schk"]');chk(id+"7wrong");
-       while(X.T.put.length)click('[data-a="sdel"]');it[1].forEach(c=>click('[data-a="tile"][data-v="'+c+'"]'));click('[data-a="schk"]');chk(id+"7ok");click('[data-a="snext"]');}
+       const wrong=X.tiles(id).find(c=>X.phKey(c)!==X.phKey(X.lab(it[1][0])));it[1].forEach((c,k)=>click('[data-a="tile"][data-v="'+(k===0&&wrong?wrong:X.lab(c))+'"]'));click('[data-a="schk"]');chk(id+"7wrong");
+       while(X.T.put.length)click('[data-a="sdel"]');it[1].forEach(c=>click('[data-a="tile"][data-v="'+X.lab(c)+'"]'));click('[data-a="schk"]');chk(id+"7ok");click('[data-a="snext"]');}
       chk(id+"7d");click('[data-a="again"]');click('[data-a="how"][data-v="hand"]');await sl(20);chk(id+"7hand");click('[data-a="show"]');chk(id+"7show");click('[data-a="shok"]');}
    }
    log.push(id+":"+(X.allDone(id)?"done":"NOT"));click('[data-a="home"]');chk("home2");
