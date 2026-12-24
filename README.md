@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.61 public
+- Version: v0.62 public
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -15,6 +15,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.33: The settings bar (text size, speed, colors, labels, kana) and the step strip can be folded with the ⚙ Settings button. On short screens (such as a phone held sideways) they start folded.
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
+- v0.62: All 42 grammar units are now in place. The last eight focus on everyday conversation (used to, not as ... as, Would you mind ...?, I had my hair cut, It would be great if you could ...) and also suit adults returning to English.
 - v0.61: Conversations rewritten in everyday spoken English ("I like fishing!" instead of "I'm a fan of fishing").
 - v0.60: Choose your favorites (fishing, drawing, games, music and 10 more, or add your own). Every grammar unit then has a conversation about each favorite.
 - v0.59: "Keep talking" is now in all 34 grammar units (60 new conversations for the junior-high units), and about 40 "Your own sentence" prompts now ask about anime, games, songs and AI.

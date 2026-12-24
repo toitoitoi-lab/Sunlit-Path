@@ -1,4 +1,4 @@
-# 好きなもの用の会話の型（v0.61。ふだんの話し言葉だけで書き直し）。{ } に likes.txt の言葉が入る。{ING}＝大文字で始める
+# 好きなもの用の会話の型（v0.62。42の文法。ふだんの話し言葉だけで書き直し）。{ } に likes.txt の言葉が入る。{ING}＝大文字で始める
 # 決まり：文法に合わせるために、ふだん言わない文を作らない。迷ったら、友達に本当にそう言うかで決める
 @be
 K What's your favorite thing?|いちばん好きなことは何？
@@ -272,3 +272,67 @@ R できれば幸せと言う|I'm happy as long as I can {do}!|{do}ことがで�
 M 「～だけれど」を使って言おう。|Even though ～, I ～.;～ is so ～ that ～.|Even though I'm busy, I still {do} a lot.|いそがしいけれど、それでもよく{st}ます。
 Q What do you do even when you're tired?|つかれていてもすることは、何かある？|I walk Milo even when I'm tired.|つかれていても、Milo の散歩はするよ。
 Q Is it OK to use AI for homework?|宿題に AI を使ってもいいかな？|It's OK as long as you think first.|先に自分で考えるなら、いいと思うよ。
+@inf2
+K You seem to love {n}!|{n}が大好きみたいだね！
+R うれしく答える|I do! It's never too late to start, you know!|大好き！ 始めるのに、おそすぎることはないよ！|Ha ha! You're so right!|ははは！ 本当に、そうだね！
+R やりすぎると言う|Yes! I'm trying not to think about it all day.|うん！ 1日中考えないように、気をつけているよ。|Ha ha! That must be hard!|ははは！ それは大変だね！
+R 今はできないと言う|I do, but I'm too busy to {do} these days.|大好きだけれど、最近はいそがしすぎて、{do}ことができないの。|Oh no! I hope you get some free time soon.|あらら！ 早く、時間ができるといいね。
+M できない時のことや、気をつけていることを言おう。|I'm too ～ to ～.;I try not to ～.|I'm too tired to {do} tonight.|今夜は、つかれすぎて、{do}ことができません。
+Q Is there anything you're supposed to do today?|今日、することになっていることはある？|Yes! I'm supposed to make dinner.|うん！ 夕ごはんを作ることになっているよ。
+Q What do you try not to do?|しないように気をつけていることは？|I try not to eat snacks at night.|夜は、おかしを食べないようにしているよ。
+@subj2
+K I {vd} last weekend!|先週末、{vd}んだ！
+R うらやましがる|Wow! I wish I had done that, too!|わあ！ 私もしたかったな！|Maybe you can someday! It was so fun.|いつか、できるといいね！ すごく楽しかったよ。
+R 残念がる|Really? If I had known, I would have asked you all about it!|本当？ 知っていたら、いろいろ聞いたのに！|Sorry! I'll tell you everything now!|ごめん！ 今、全部話すよ！
+R ていねいにたのむ|Cool! It would be great if you could tell me more.|いいね！ もっと聞かせてもらえると、うれしいな。|Of course! Where should I start?|もちろん！ どこから話そうかな？
+M 「～すればよかった」と思うことを言おう。|I wish I had ～.;If I had ～, I would have ～.|I wish I had learned about {n} earlier.|もっと早く、{n}のことを知ればよかったです。
+Q Is there anything you wish you had done?|「しておけばよかった」と思うことはある？|Yes! I wish I had taken more photos.|うん！ もっと写真をとればよかったな。
+Q Would it be OK if I asked you some more questions?|もう少し、質問してもいい？|Sure! That would be great.|もちろん！ うれしいな。
+@cmp2
+K Are you getting better at your hobby?|趣味は、上手になっている？
+R どんどん好きになると言う|I don't know, but the more I {do}, the more I like it!|分からないけれど、{ba}{do}ほど、好きになるよ！|That's the most important thing!|それが、いちばん大事だよね！
+R 思ったほどではないと言う|A little! It's not as hard as I thought.|少しね！ 思ったほど、むずかしくないよ。|Nice! Just keep going!|いいね！ その調子！
+R 最高だと言う|Maybe! But it's the best hobby I've ever had!|たぶんね！ でも、今までで最高の趣味だよ！|Wow! I'm so happy for you!|わあ！ ぼくもうれしいよ！
+M 「～すればするほど」「今までで、いちばん～」を使って言おう。|The more I ～, the more I ～.;～ is one of the best ～ I've ever ～.|The more I learn about {n}, the more fun it gets.|{n}のことを知れば知るほど、楽しくなります。
+Q What's the best thing you've ever cooked?|今まで作った中で、いちばんおいしかった物は？|My chocolate cake! It was gone in five minutes.|チョコレートケーキ！ 5分でなくなったよ。
+Q Is rugby as hard as it looks?|ラグビーは、見た目と同じくらい大変？|It's twice as hard! But it's so much fun.|見た目の2倍、大変だよ！ でも、すごく楽しいんだ。
+@ten2
+K What did you use to do when you were little?|小さいころは、よく何をしていた？
+R 昔からと言う|I used to {do} a lot. I still do!|昔は、よく{te}いたよ。今もだよ！|Wow! So you've always loved it!|わあ！ ずっと好きなんだね！
+R 昔は知らなかったと言う|I used to watch TV all day. I hadn't got into {n} yet!|昔は、1日中テレビを見ていたよ。まだ、{n}の楽しさを知らなかったんだ！|Ha ha! And now you love {n}!|ははは！ そして今は、{n}が大好きなんだね！
+R 外で遊んだと言う|I used to play outside with my friends every day.|昔は、毎日、友達と外で遊んでいたよ。|Me, too! I miss those days.|ぼくも！ あのころが、なつかしいな。
+M 昔と今で、変わったことを言おう。|I used to ～, but now I ～.;I'm used to ～.|I used to play all day, but now I'm busy.|昔は1日中遊んでいましたが、今はいそがしいです。
+Q What will you be doing this weekend?|週末は、何をしているの？|I'll be cooking for my family.|家族に料理を作っているよ。
+Q Did you use to play rugby when you were little?|小さいころから、ラグビーをしていたの？|No! I had never played before I was ten.|ううん！ 10歳になるまで、したことがなかったよ。
+@ger2
+K Thanks for telling me about {n}! It was so interesting.|{n}のことを教えてくれて、ありがとう！ すごくおもしろかったよ。
+R お礼を返す|Thank you for listening!|聞いてくれて、ありがとう！|Any time! I love listening to you.|いつでも！ あなたの話を聞くのは、大好きだよ。
+R つい話すと言う|Sorry! I can't help talking about {n}.|ごめんね！ つい、{n}の話をしちゃうんだ。|Don't be sorry! I don't mind at all.|あやまらないで！ 全然かまわないよ。
+R 楽しみだと言う|I'm looking forward to talking about it again!|また話すのを、楽しみにしているよ！|Me, too! Don't forget to tell me what's new!|ぼくも！ 忘れずに、新しい話を聞かせてね！
+M 忘れられないことや、楽しみなことを言おう。|I'm looking forward to ～ing.;I'll never forget ～ing.|I'm looking forward to {ing} again.|また{do}のを、楽しみにしています。
+Q What do you remember doing when you were little?|小さいころにしたことで、覚えていることは？|I remember making bread with my mom.|母とパンを作ったのを、覚えているよ。
+Q Would you mind teaching me a rugby word?|ラグビーの言葉を、1つ教えてくれる？|Not at all! "Try" is like a goal in soccer.|いいよ！「トライ」は、サッカーのゴールみたいなものだよ。
+@pas2
+K I got invited to an event about {n}!|{n}のイベントに、さそわれたんだ！
+R おどろく|Wow! How did you get invited?|わあ！ どうして、さそわれたの？|My friend got two tickets!|友達が、チケットを2枚もらったんだ！
+R うらやましがる|Lucky you! Is it sold out already?|いいなあ！ もう売り切れたの？|I think so. All the tickets were sold in one day.|そうだと思う。1日で、全部売れたんだって。
+R 注意してあげる|Nice! Don't get lost on the way!|いいね！ 途中で、迷わないでね！|Ha ha! I always get lost!|ははは！ ぼくは、いつも迷うんだ！
+M してもらったこと、してもらいたいことを言おう。|I had my ～ ～.;I want to get my ～ ～.|I want to get my old camera fixed.|古いカメラを、直してもらいたいです。
+Q Did you have your hair cut for the event?|イベントのために、かみを切ってもらったの？|Yes! Do I look good?|うん！ 似合っているかな？
+Q Is anything new being built near you?|近くに、何か新しい物が建てられている？|Yes! A new sports park is being built.|うん！ 新しいスポーツ公園ができるところだよ。
+@ptc2
+K Speaking of hobbies, are you still enjoying {n}?|趣味と言えば、{n}は、今も楽しんでいる？
+R 楽しんでいると言う|Yes! I spent all Sunday {ing}!|うん！ 日曜日は、ずっと{te}すごしたんだ！|All Sunday? That sounds like a perfect day!|日曜日ずっと？ 最高の1日だね！
+R いそがしかったと言う|I've been busy studying, so I just watch videos.|勉強でいそがしくて、動画を見るだけだよ。|I see. Watching videos is fun, too!|そうか。動画を見るのも、楽しいよね！
+R 苦労したと言う|Yes, but I had trouble finding time last week.|うん。でも先週は、時間を見つけるのに苦労したな。|I know. We're all so busy!|分かるよ。みんな、いそがしいよね！
+M 「～しながら」「～してすごした」を使って言おう。|I spent ～ ～ing.;I ～ while ～ing.|I watched videos about {n} while eating lunch.|昼ごはんを食べながら、{n}の動画を見ました。
+Q What do you do while cooking?|料理をしながら、何をするの？|I sing! My brother always laughs at me.|歌うよ！ 兄弟に、いつも笑われるんだ。
+Q Speaking of food, what did you have today?|食べ物と言えば、今日は何を食べた？|I had fish and chips, sitting by the lake.|湖のそばに座って、フィッシュ・アンド・チップスを食べたよ。
+@emph
+K My friend said {n} can be really fun. Is that true?|{n}はすごく楽しいって、友達が言っていたよ。本当？
+R 強く賛成する|Yes! It really is! {ING} makes me so happy.|うん！ 本当だよ！ {do}と、すごくうれしくなるんだ。|You do look happy!|本当に、うれしそうだね！
+R 好きな所を強める|It is! It's {good} that I love the most.|本当だよ！ いちばん好きなのは、{good}なんだ。|I see! That's what my friend said, too!|なるほど！ 友達も、そう言っていたよ！
+R きっかけを言う|It is! It was my friend who told me about {n}.|本当だよ！ 教えてくれたのは、友達なんだ。|You have a great friend!|すてきな友達だね！
+M 物を主語にして、気持ちや思い出を言おう。|～ makes me ～.;～ reminds me of ～.|{ING} makes me forget my worries.|{do}と、心配なことを忘れられます。
+Q What reminds you of your family?|家族を思い出させてくれる物は何？|The smell of curry! It was my mom who taught me to cook.|カレーのにおい！ 料理を教えてくれたのは、母なんだ。
+Q What did your brother say about your cooking?|兄弟は、あなたの料理を何と言っていた？|He said it was good, but he wanted more meat!|おいしいけれど、肉がもっとほしいって！
