@@ -1,0 +1,309 @@
+# 好きなもの（v0.60）。@id 絵文字 名前（日|英）。左＝英語、右＝日本語。会話の型は likes_talk.txt
+@fish 🎣 釣り|Fishing
+n fishing|釣り
+do fish|釣りをする
+does fishes|
+did fished|釣りをした
+done fished|
+ing fishing|釣りをしている
+ing1 fishing|
+te |釣りをして
+st |釣りをし
+ba |釣りをすれば
+its fish names|魚の名前
+v catch a big fish|大きな魚を釣る
+vd caught a big fish|大きな魚を釣った
+vp caught a big fish|
+good the quiet time|静かな時間
+star a famous angler|有名な釣り人
+place by the river|川で
+a the sea|海
+b the river|川
+hard waiting|待つこと
+ai find fish in the sea|海の魚を見つける
+@draw 🎨 イラスト|Drawing
+n drawing|イラスト
+do draw pictures|絵をかく
+does draws pictures|
+did drew pictures|絵をかいた
+done drawn pictures|
+ing drawing pictures|絵をかいている
+ing1 drawing a picture|
+te |絵をかいて
+st |絵をかき
+ba |絵をかけば
+its artists|画家
+v draw a big picture|大きな絵をかく
+vd drew a big picture|大きな絵をかいた
+vp drawn a big picture|
+good choosing the colors|色を選ぶこと
+star a young artist|若いアーティスト
+place in my room|部屋で
+a pencils|えんぴつ
+b tablets|タブレット
+hard drawing hands|手をかくこと
+ai draw pictures|絵をかく
+@game 🎮 ゲーム|Games
+n games|ゲーム
+do play games|ゲームをする
+does plays games|
+did played games|ゲームをした
+done played games|
+ing playing games|ゲームをしている
+ing1 playing a game|
+te |ゲームをして
+st |ゲームをし
+ba |ゲームをすれば
+its games|ゲーム
+v play an old game|昔のゲームをする
+vd played an old game|昔のゲームをした
+vp played an old game|
+good playing with friends|友達とすること
+star a game creator|ゲームクリエイター
+place at home|家で
+a old games|昔のゲーム
+b new games|新しいゲーム
+hard beating the final boss|最後のボスをたおすこと
+ai make game characters|ゲームのキャラクターを作る
+@anime 📺 アニメ・マンガ|Anime
+n anime|アニメ
+do watch anime|アニメを見る
+does watches anime|
+did watched anime|アニメを見た
+done watched anime|
+ing watching anime|アニメを見ている
+ing1 watching anime|
+te |アニメを見て
+st |アニメを見
+ba |アニメを見れば
+its anime characters|アニメのキャラクター
+v watch an anime movie|アニメ映画を見る
+vd watched an anime movie|アニメ映画を見た
+vp watched an anime movie|
+good the story|ストーリー
+star a voice actor|声優
+place at home|家で
+a funny stories|おもしろい話
+b sad stories|悲しい話
+hard waiting for the next episode|次の話を待つこと
+ai add color to anime|アニメに色を付ける
+@music 🎵 音楽|Music
+n music|音楽
+do listen to music|音楽を聞く
+does listens to music|
+did listened to music|音楽を聞いた
+done listened to music|
+ing listening to music|音楽を聞いている
+ing1 listening to music|
+te |音楽を聞いて
+st |音楽を聞き
+ba |音楽を聞けば
+its songs|歌
+v go to a concert|コンサートへ行く
+vd went to a concert|コンサートへ行った
+vp been to a concert|
+good the rhythm|リズム
+star a famous singer|有名な歌手
+place on the bus|バスの中で
+a fast songs|速い歌
+b slow songs|ゆっくりした歌
+hard remembering the words|歌詞を覚えること
+ai write songs|歌を作る
+@cook 🍳 料理|Cooking
+n cooking|料理
+do cook|料理をする
+does cooks|
+did cooked|料理をした
+done cooked|
+ing cooking|料理をしている
+ing1 cooking|
+te |料理をして
+st |料理をし
+ba |料理をすれば
+its recipes|レシピ
+v make a big cake|大きなケーキを作る
+vd made a big cake|大きなケーキを作った
+vp made a big cake|
+good the good smell|いいにおい
+star a famous chef|有名なシェフ
+place in the kitchen|台所で
+a sweet food|あまい物
+b spicy food|からい物
+hard cutting onions|玉ねぎを切ること
+ai make new recipes|新しいレシピを作る
+@animal 🐾 動物|Animals
+n animals|動物
+do watch animals|動物を見る
+does watches animals|
+did watched animals|動物を見た
+done watched animals|
+ing watching animals|動物を見ている
+ing1 watching animals|
+te |動物を見て
+st |動物を見
+ba |動物を見れば
+its animals|動物
+v see a baby panda|パンダの赤ちゃんを見る
+vd saw a baby panda|パンダの赤ちゃんを見た
+vp seen a baby panda|
+good watching them eat|食べるところを見ること
+star an animal doctor|動物のお医者さん
+place at the zoo|動物園で
+a big animals|大きな動物
+b small animals|小さな動物
+hard taking good photos of them|上手に写真をとること
+ai count wild animals|野生の動物を数える
+@train 🚃 電車|Trains
+n trains|電車
+do ride trains|電車に乗る
+does rides trains|
+did rode trains|電車に乗った
+done ridden trains|
+ing riding trains|電車に乗っている
+ing1 riding a train|
+te |電車に乗って
+st |電車に乗り
+ba |電車に乗れば
+its train names|電車の名前
+v ride an old train|古い電車に乗る
+vd rode an old train|古い電車に乗った
+vp ridden an old train|
+good the sound|走る音
+star a train driver|電車の運転士
+place near my town|町の近くで
+a old trains|古い電車
+b new trains|新しい電車
+hard remembering all the names|名前を全部覚えること
+ai check train tracks|線路を点検する
+@sport ⚽ スポーツ|Sports
+n sports|スポーツ
+do watch sports|スポーツを見る
+does watches sports|
+did watched sports|スポーツを見た
+done watched sports|
+ing watching sports|スポーツを見ている
+ing1 watching sports|
+te |スポーツを見て
+st |スポーツを見
+ba |スポーツを見れば
+its players|選手
+v see a big game|大きな試合を見る
+vd saw a big game|大きな試合を見た
+vp seen a big game|
+good the teamwork|チームワーク
+star a famous player|有名な選手
+place at home|家で
+a soccer|サッカー
+b baseball|野球
+hard understanding all the rules|ルールを全部理解すること
+ai study the players' moves|選手の動きを調べる
+@camp ⛺ キャンプ|Camping
+n camping|キャンプ
+do camp|キャンプをする
+does camps|
+did camped|キャンプをした
+done camped|
+ing camping|キャンプをしている
+ing1 camping|
+te |キャンプをして
+st |キャンプをし
+ba |キャンプをすれば
+its camping places|キャンプの場所
+v sleep under the stars|星空の下でねる
+vd slept under the stars|星空の下でねた
+vp slept under the stars|
+good the fresh air|きれいな空気
+star a camping guide|キャンプのガイド
+place in the mountains|山で
+a the mountains|山
+b the lake|湖
+hard making a fire|火をおこすこと
+ai check the weather in the mountains|山の天気を調べる
+@book 📚 本・物語|Books
+n books|本
+do read books|本を読む
+does reads books|
+did read books|本を読んだ
+done read books|
+ing reading books|本を読んでいる
+ing1 reading a book|
+te |本を読んで
+st |本を読み
+ba |本を読めば
+its stories|物語
+v read a long story|長い物語を読む
+vd read a long story|長い物語を読んだ
+vp read a long story|
+good the surprising ending|驚く終わり方
+star a famous writer|有名な作家
+place in the library|図書館で
+a funny books|おもしろい本
+b scary books|こわい本
+hard reading long books|長い本を読むこと
+ai read books aloud|本を声に出して読む
+@make 💻 プログラミング|Programming
+n programming|プログラミング
+do make apps|アプリを作る
+does makes apps|
+did made apps|アプリを作った
+done made apps|
+ing making apps|アプリを作っている
+ing1 making an app|
+te |アプリを作って
+st |アプリを作り
+ba |アプリを作れば
+its apps|アプリ
+v make a small game|小さなゲームを作る
+vd made a small game|小さなゲームを作った
+vp made a small game|
+good solving problems|問題を解くこと
+star a young engineer|若いエンジニア
+place at school|学校で
+a making games|ゲームを作ること
+b making useful apps|便利なアプリを作ること
+hard finding mistakes|まちがいを見つけること
+ai write programs|プログラムを書く
+@photo 📷 写真|Photography
+n photography|写真
+do take photos|写真をとる
+does takes photos|
+did took photos|写真をとった
+done taken photos|
+ing taking photos|写真をとっている
+ing1 taking photos|
+te |写真をとって
+st |写真をとり
+ba |写真をとれば
+its photographers|写真家
+v take a photo of the stars|星の写真をとる
+vd took a photo of the stars|星の写真をとった
+vp taken a photo of the stars|
+good the light|光
+star a famous photographer|有名な写真家
+place in the park|公園で
+a photos of people|人の写真
+b photos of the sky|空の写真
+hard waiting for the best light|いちばんいい光を待つこと
+ai make old photos clear|古い写真をきれいにする
+@trip 🧳 旅行・おでかけ|Traveling
+n traveling|旅行
+do visit different places|いろいろな場所へ行く
+does visits different places|
+did visited different places|いろいろな場所へ行った
+done visited different places|
+ing visiting different places|いろいろな場所へ行っている
+ing1 looking at travel photos|旅行の写真を見ている
+te |いろいろな場所へ行って
+st |いろいろな場所へ行き
+ba |いろいろな場所へ行けば
+its beautiful places|きれいな場所
+v visit an old town|古い町へ行く
+vd visited an old town|古い町へ行った
+vp visited an old town|
+good the local food|その土地の食べ物
+star a travel writer|旅行の作家
+place near my town|町の近くで
+a the sea|海
+b the mountains|山
+hard making a plan|計画を立てること
+ai make travel plans|旅行の計画を立てる
