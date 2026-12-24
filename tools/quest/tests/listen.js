@@ -11,7 +11,7 @@ const AV={hair:2,hc:0,skin:0,shirt:7,bot:"skirt",bc:5,move:"cane",bag:"cross",ba
   if(s.scr==='walk'&&!s.talk){if(s.go){await p.waitForTimeout(120);continue;}
    if(g===3)await p.screenshot({path:SHOT+'listen'+ep+'.png'});
    // 次にすることがあれば「はい」。なければ「いいえ」で順に聞き、まだ行っていない所へ
-   const o=await p.evaluate(()=>{const l=__SQ.lsOpts(),i=(__SQ.T.lsi||0)%l.length;return {goal:!!l[i].g,k:l[i].e.k+l[i].e.id,n:l.length};});const key=s.q+JSON.stringify(await p.evaluate(()=>[__SQ.S.done,__SQ.S.clue]));
+   const o=await p.evaluate(()=>{const l=__SQ.lsOpts(),i=(__SQ.T.lsi||0)%l.length;return {goal:!!l[i].g,k:l[i].e.k+l[i].e.id,n:l.length};});const enl=await p.evaluate(()=>{const o=__SQ.lsOpts(),q=o[(__SQ.T.lsi||0)%o.length],e=__SQ.lsEn(q,0,(__SQ.FIELD[__SQ.S.ep].zones?document.querySelector('.wkhead b').innerHTML.replace(/<rt>.*?<\/rt>|<[^>]+>/g,''):__SQ.FIELD[__SQ.S.ep].ja),false);return e;});if(/here\.$/.test(enl[0])||/that place|undefined/.test(enl.join(' '))||!enl[1]&&o.goal)errs.push(ep+' 英語 '+enl);const key=s.q+JSON.stringify(await p.evaluate(()=>[__SQ.S.done,__SQ.S.clue]));
    if(o.goal||(!asked.has(key)&&o.k!=='busbus')){asked.add(key);if(o.goal&&(same=last2===key?same+1:0)>6){errs.push(ep+' 進まない '+s.q);break;}var last2=key;await p.keyboard.press('y');}
    else if(no++>o.n){no=0;const hint=await p.$('[data-a=wkhint]');if(hint)await hint.click();else {errs.push(ep+' 行く所がない');break;}}else await p.keyboard.press('n');
    await p.waitForTimeout(60);continue;}no=0;
