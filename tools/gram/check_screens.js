@@ -10,9 +10,10 @@ for(const id of ids){const r=await p.evaluate(async([id,ui,vw])=>{const W=window
  const look=async tag=>{W.render();n++;if(document.documentElement.scrollWidth>innerWidth+2)over.push(tag);
   const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;while(t=tw.nextNode()){if(/[A-Za-z]/.test(t.data)&&t.parentElement&&!/^(SCRIPT|STYLE)$/.test(t.parentElement.tagName)){const f=getComputedStyle(t.parentElement).fontFamily;if(!/^"?Andika/.test(f)&&!bad.some(x=>x[0]===f))bad.push([f,t.data.slice(0,30),tag]);}}
   if(ui==="ja"&&vw===1180){document.querySelectorAll('[data-a=say]').forEach(e=>W.segs(e.dataset.t,'Y').forEach(s=>{if(s.t)window.__U.push(W.ttsFix(s.t));}));}};
- S.gf.g=gi;const st=3+g.parts.length+1;
+ S.gf.g=gi;const st=3+g.parts.length+1+(g.talk?1:0);
  const RS=()=>{Object.assign(S.gf,{pt:0,bi:0,cur:-1,mk:"order",mi:0,built:[],pi:0,pp:{},ki:0,kp:{},kf:{},ks:0,oi:0,own:null,q:0,sp:{},sf:{},ct:0,ci:0,cp:{},ti:0,ta:{}});S.inp=null;};
  for(let k=0;k<st;k++){RS();S.gf.step=k;const isP=k>=1&&k<=g.parts.length;
+  if(g.talk&&k===g.parts.length+1){for(let c=0;c<g.talk.length;c++)for(const [s,r,q] of [[0,-1,-1],[1,0,-1],[1,1,-1],[1,2,-1],[2,0,-1],[3,1,0],[3,2,1]]){S.gf.tk={c,s,r,q};await look(k+'/talk'+c+s);}continue;}
   if(!isP){if(k===0)await look(k);
    else for(let i=0;i<10;i++){S.gf.q=i;S.gf.ti=i;S.gf.ct=i%g.comps.length;S.gf.ci=i%3;try{await look(k+"/"+i);}catch(e){}}
   }else for(let pt=0;pt<5;pt++){S.gf.pt=pt;for(let i=0;i<(pt===0?1:4);i++){S.gf.bi=i;S.gf.mi=i%3;S.gf.pi=i;S.gf.ki=i;S.gf.oi=i%2;if(pt===2)S.gf.mk=i%2?"pick":"order";await look(k+"/"+pt+"/"+i);}}
