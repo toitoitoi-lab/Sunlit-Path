@@ -81,6 +81,13 @@ ruby rt{font-size:.55em}
 .sumrow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin:.2rem 0 .6rem}.sumbar{flex:1 1 100%;height:.55rem;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.sumbar i{display:block;height:100%;background:#ffc94d;border-radius:999px}
 .r2s{display:none}
 @media (max-width:520px){.bar .r2{display:none}.r2s{display:block}.bar{padding-top:3px;padding-bottom:3px}.mnote{font-size:13px;padding:.25rem .5rem;margin:.2rem 0;line-height:1.45}.wrap .card{padding:.4rem .6rem;margin:.4rem 0}.wrap .card h3{margin:.1rem 0 .3rem}.sumrow{margin:.2rem 0}}
+/* v0.6 帯は、どの大きさでも1行。広い画面では、横に並べて、下に送らずに見わたせるようにする */
+.r.one{flex-wrap:nowrap}.r.one .r2{flex-wrap:nowrap;flex:none}.r.one .b{white-space:nowrap;flex:none}.ver{font-size:13px;font-weight:400;opacity:.85;margin-left:.5em;font-family:inherit}.tts{font-size:26px;line-height:1.2}.pth{background:var(--acc);color:#221a00;border-color:var(--acc)}
+@media (max-width:640px){.pth span{display:none}.bar.ls .pth{display:none}}
+@media (max-width:520px){.hw .gps .card{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:0 .3rem;align-items:center;padding:.3rem .5rem;margin:.3rem 0}.hw .gps h3{margin:0;color:var(--dim)}.hw .gps .gw{display:none}.hw .gps .dim,.hw .gps .aftc{grid-column:1/-1}.hw .gps .snd{min-height:48px;font-size:21px}.hw .gps .aftc h3{grid-column:1/-1}.hw .gps .aftc{display:block!important}.hw .ct{display:flex;align-items:center;gap:.5rem}.hw .ct h3{display:none}.hw .ct .r{flex:1}.after{gap:.25rem}.aft{padding:.15rem .6rem;font-size:.9rem}}@media (max-width:760px){.r.one .r2>.dim:first-child{display:none}}
+@media (min-width:820px){.bar .steps{display:none}}
+@media (min-width:760px){.bar{padding:4px 8px}.wrap{max-width:1500px}.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem .8rem;align-items:center;padding-top:6px}.hw>*{margin:0}.hw .gps,.hw>.dim:last-child{grid-column:1/-1}.hw .mnote{grid-column:1;grid-row:1}.hw .sumrow{grid-column:1;grid-row:2}.hw .ct{grid-column:2;grid-row:1/span 2;padding:.4rem .7rem;display:flex;align-items:center;gap:.8rem}.ct h3{margin:0;white-space:nowrap}.ct .r{flex:1}.gps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .8rem}.gps .card{margin:0;padding:.4rem .7rem .5rem}.gps h3{margin:0 0 .2rem;font-size:.95rem}.gps .snd{min-height:52px}.after{gap:.25rem}.aft{padding:.15rem .7rem}}
+@media (min-width:1000px){.gps{grid-template-columns:repeat(3,minmax(0,1fr))}.gps .grid6{gap:4px}}
 </style>
 </head>
 <body>
@@ -91,7 +98,7 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.5.2";
+var VERSION="v0.6";
 /* 印（school／share）は、中で開いている Sunlit Path のものを出す */
 var EDITION="share";try{if(parent!==window&&parent.EDITION)EDITION=parent.EDITION;}catch(e){}
 var KEY="sunlit_sounds_01";
@@ -524,13 +531,16 @@ resetT();
 /* ---------- 部品 ---------- */
 var RATES=[0.5,0.6,0.7,0.85,1,1.1],FSS=[[0.9,"小"],[1,"中"],[1.15,"大"],[1.3,"特大"]];
 /* v0.5.2 速さ・文字・表示の行。スマホの縦画面では帯に出さず、⚙ の中に出す（画面を広く使う） */
-function barCtl(dn,fi,c){return '<div class="r '+c+'" style="margin-top:6px"><span class="dim">'+J("{速|はや}さ")+'</span><button class="b sm" data-a="rdn" aria-label="読み上げを遅く">−</button><span class="dim" style="min-width:2.6em;text-align:center">×'+S.rate.toFixed(2)+'</span><button class="b sm" data-a="rup" aria-label="読み上げを速く">＋</button>'+
+function barCtl(dn,fi,c){return '<div class="r '+c+'"><span class="dim">'+J("{速|はや}さ")+'</span><button class="b sm" data-a="rdn" aria-label="読み上げを遅く">−</button><span class="dim" style="min-width:2.6em;text-align:center">×'+S.rate.toFixed(2)+'</span><button class="b sm" data-a="rup" aria-label="読み上げを速く">＋</button>'+
   '<button class="b sm" data-a="fs">'+J("{文字|もじ}")+'：'+FSS[fi][1]+'</button><button class="b sm" data-a="disp">'+dn+'</button></div>';}
 function barNow(){var fi=0,dn="漢字";FSS.forEach(function(x,i){if(Math.abs(x[0]-S.fs)<0.01)fi=i;});DISP.forEach(function(x){if(x[0]===S.disp)dn=x[1];});return barCtl(dn,fi,"");}
+/* Sunlit Path の中で開いた時：もどるボタンを、このアプリの一番上の行に入れ、外側の帯（もどる・題）はかくす。上に2段積まないため */
+function inPath(){try{return EMB&&!!(parent.__WP&&parent.__WP.questClose&&window.frameElement);}catch(e){return false;}}
+function pathBtn(c){return inPath()?'<button class="b '+(c||"")+' pth" data-a="topath" aria-label="Sunlit Path にもどる">◀ <span>Sunlit Path</span></button>':"";}
+if(inPath())try{window.frameElement.previousElementSibling.style.display="none";}catch(e){}
 function bar(title,back){var fi=0;FSS.forEach(function(x,i){if(Math.abs(x[0]-S.fs)<0.01)fi=i;});var dn="漢字";DISP.forEach(function(x){if(x[0]===S.disp)dn=x[1];});
- return '<div class="bar"><div class="r">'+(back?'<button class="b sm" data-a="home">◀ '+J("{音|おと}をえらぶ")+'</button>':'<span class="b sm" style="border:0;background:none" aria-hidden="true">🔤</span>')+
-  '<span class="ttl'+(back?" ltr":"")+'" style="'+(back?"text-align:center;font-size:26px":"")+'">'+title+(EMB?"":'<small style="font-size:13px;font-weight:400;opacity:.85;margin-left:.5em;font-family:inherit">'+VERSION+' '+EDITION+'</small>')+'</span><button class="b sm" data-a="set" aria-label="設定">⚙</button></div>'+
-  barCtl(dn,fi,"r2")+
+ return '<div class="bar'+(back?" ls":"")+'"><div class="r one">'+pathBtn("sm")+(back?'<button class="b sm" data-a="home" aria-label="音をえらぶ">◀ <span class="bl">'+J("{音|おと}をえらぶ")+'</span></button>':"")+
+  '<span class="ttl'+(back?" ltr tts":"")+'">'+title+'<small class="ver">'+(back?"":VERSION+' '+EDITION)+'</small></span>'+barCtl(dn,fi,"r2")+'<button class="b sm" data-a="set" aria-label="設定">⚙</button></div>'+
   (back?stepsBar():"")+'</div>';}
 function stClass(id,n){return (hasStep(id,n)?"":" x")+(stepDone(id,n)?" done":"")+(S.step===n?" now":"");}
 function stepsBar(){var id=S.id,o='<div class="steps" role="tablist" aria-label="レッスンの流れ">';for(var n=1;n<=8;n++)o+='<button class="st'+stClass(id,n)+'" data-a="step" data-v="'+n+'" aria-label="'+n+'">'+(hasStep(id,n)?n:"×")+'</button>';return o+'</div>';}
@@ -543,18 +553,18 @@ function doneMsg(id,n,txt){return '<div class="msg ok">◎ '+J(txt)+'</div>'+nex
 
 /* ---------- 画面：音をえらぶ ---------- */
 function vHome(){var cont="";for(var i=0;i<ORDER.length;i++){if(!allDone(ORDER[i])&&unlocked(ORDER[i])){cont=ORDER[i];break;}}
- var o=bar("Sunlit Sounds",false)+'<div class="wrap"><div class="mnote" role="note">🔊 '+J("{文字|もじ}の{音|おと}は、{現在|げんざい}は{機械音|きかいおん}ですが、{肉声|にくせい}の{音|おと}に、{順次|じゅんじ}{変更|へんこう}していきます。")+'</div>';
+ var o=bar("Sunlit Sounds",false)+'<div class="wrap hw"><div class="mnote" role="note">🔊 '+J("{文字|もじ}の{音|おと}は、{現在|げんざい}は{機械音|きかいおん}ですが、{肉声|にくせい}の{音|おと}に、{順次|じゅんじ}{変更|へんこう}していきます。")+'</div>';
  var sm=sumProg();o+='<div class="sumrow" aria-label="どこまでできたか"><span class="sumbar" aria-hidden="true"><i style="width:'+Math.round(sm.done/sm.total*100)+'%"></i></span><b>🌸 '+J("{終|お}わった{音|おと}")+'　'+sm.done+' / '+sm.total+'</b>'+(sm.started?'<span class="dim">🌱 '+J("{始|はじ}めた{音|おと}")+' '+sm.started+'</span>':"")+'</div>';
- if(cont){var n=firstTodo(cont);o+='<div class="card"><h3>▶ '+J(started(cont)?"{続|つづ}きから":"ここから{始|はじ}める")+'</h3><div class="r"><span class="snd cur ltr" style="width:54px">'+h(lab(cont))+'</span><div style="flex:1;min-width:0"><b>'+nameH(cont)+' '+J("の")+'「'+n+' '+J(STEPN[n-1])+'」</b></div><button class="b go" data-a="snd" data-v="'+cont+'">'+J("{始|はじ}める")+'</button></div></div>';}
- GROUPS.forEach(function(g,gi){var has=gi<NGRP;
-  o+='<div class="card"><h3>'+J("グループ")+' '+(gi+1)+(has?"":' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span>')+'</h3><div class="grid6">'+g.map(function(s){
+ if(cont){var n=firstTodo(cont);o+='<div class="card ct"><h3>▶ '+J(started(cont)?"{続|つづ}きから":"ここから{始|はじ}める")+'</h3><div class="r"><span class="snd cur ltr" style="width:54px">'+h(lab(cont))+'</span><div style="flex:1;min-width:0"><b>'+nameH(cont)+' '+J("の")+'「'+n+' '+J(STEPN[n-1])+'」</b></div><button class="b go" data-a="snd" data-v="'+cont+'">'+J("{始|はじ}める")+'</button></div></div>';}
+ o+='<div class="gps">';GROUPS.forEach(function(g,gi){var has=gi<NGRP;
+  o+='<div class="card"><h3><span class="gw">'+J("グループ")+' </span>'+(gi+1)+(has?"":' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span>')+'</h3><div class="grid6">'+g.map(function(s){
    if(!has)return '<span class="snd lock ltr" aria-hidden="true">'+h(s)+'</span>';
    var ul=unlocked(s);return '<button class="snd ltr'+(ul?"":" lock")+(s===cont?" cur":"")+'" data-a="snd" data-v="'+s+'"'+(ul?"":" disabled")+' aria-label="'+h(lab(s))+(SUBL[s]?" "+SUBL[s].replace(/\{([^|]+)\|[^}]+\}/g,"$1"):"")+'">'+h(lab(s))+(SUBL[s]?'<span class="subl">'+J(SUBL[s])+'</span>':"")+'<small>'+(ul?mark(s):"🔒")+'</small></button>';}).join("")+'</div>'+
    (gi===NGRP-1?'<div class="dim" style="margin-top:.4rem">・'+J("まだ")+'　🌱 '+J("{始|はじ}めた")+'　🌸 '+J("8つの{段|だん}が{終|お}わった")+'　🔒 '+J(CFG.limit?"{先生|せんせい}が{開|ひら}くまで{待|ま}ちます":"{前|まえ}の{音|おと}が{終|お}わると{開|ひら}きます")+'</div>':"")+'</div>';});
  /* v0.3.2 42音のあとに学ぶこと（枠だけ） */
- o+='<div class="card"><h3>'+J("42の{音|おと}のあと")+' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span></h3><div class="after">'+
+ o+='<div class="card aftc"><h3>'+J("42の{音|おと}のあと")+' <span class="dim">'+J("{準備中|じゅんびちゅう}")+'</span></h3><div class="after">'+
   [["ai  ay  a_e","{同|おな}じ{音|おと}の、ちがうつづり"],["the  was  to","ひっかけ{単語|たんご}（{音|おと}のとおりに{読|よ}めない{単語|たんご}）"],["A a  B b","{大文字|おおもじ}と、{文字|もじ}の{名前|なまえ}"],["It is a cat.","{短|みじか}い{文|ぶん}を{読|よ}む・{書|か}く"]].map(function(x){
-   return '<div class="aft" aria-disabled="true"><span class="ltr aftl">'+h(x[0])+'</span><span>'+J(x[1])+'</span><span class="aftk">🔒</span></div>';}).join("")+'</div></div>';
+   return '<div class="aft" aria-disabled="true"><span class="ltr aftl">'+h(x[0])+'</span><span>'+J(x[1])+'</span><span class="aftk">🔒</span></div>';}).join("")+'</div></div></div>';
  o+='<div class="dim">Sunlit Sounds '+VERSION+'</div></div>';
  return o;}
 
@@ -705,6 +715,7 @@ function setDone(n,ok,of){P(S.id).d[n]=true;store();logStep(S.id,n,ok==null?1:ok
 function lit(i){T.lit=i;var w=$("#word");if(!w)return;[].forEach.call(w.children,function(c,k){c.classList.toggle("lit",k===i);});}
 function curList(){return S.step===5?LISTEN[S.id]:(S.step===6?READ[S.id]:WRITE[S.id]);}
 var ACT={
+ topath:function(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}parent.__WP.questClose();return false;},
  home:function(){S.scr="home";resetT();},
  snd:function(d){if(!unlocked(d.v))return;S.id=d.v;S.scr="sound";S.step=firstTodo(d.v);if(!hasStep(d.v,S.step))S.step=2;resetT();window.scrollTo(0,0);},
  step:function(d){S.step=+d.v;resetT();if(S.step===4)T.mode="see";window.scrollTo(0,0);},
