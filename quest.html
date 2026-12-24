@@ -29,7 +29,7 @@ h2{font-size:1.1rem;margin:.2rem 0 .4rem}
 rt{font-size:.55em;color:inherit;opacity:.85;font-weight:400}
 .en rt,.tile rt{font-size:.5em;color:var(--acc2);opacity:1}
 .qbar{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding:0 0 .35rem;border-bottom:1px solid var(--line);margin-bottom:.3rem}@media (max-width:480px){.hud .bar{display:none}}
-.qbar{font-size:14px}.qbar .b{padding:4px 9px;min-height:36px;min-width:36px;font-size:14px;white-space:nowrap}.qg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.qv{min-width:44px;text-align:center;font-size:14px}
+.qmini .b{min-height:40px!important}.qmini{justify-content:flex-end;border-bottom:0;margin:0;padding:0 0 .2rem}.qbar{font-size:14px}.qbar .b{padding:4px 9px;min-height:36px;min-width:36px;font-size:14px;white-space:nowrap}.qg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.qv{min-width:44px;text-align:center;font-size:14px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;row-gap:.2rem;padding:.3rem 0}.hud .b{white-space:nowrap;font-size:15px;padding:5px 10px;min-height:40px}
 .hud canvas{width:2.6rem;height:2.6rem;border-radius:.5rem;background:#2a3a66;border:2px solid var(--line);image-rendering:pixelated}
 .hud .nm{font-weight:700;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -176,7 +176,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.6.1";
+var VERSION="v0.6.2";
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -624,11 +624,11 @@ var CALL=[
  ["あなたなら{大丈夫|だいじょうぶ}。Kai くんによろしくね。",["{楽|たの}しんでくるよ。じゃあね！"]]];
 
 /* ---------- 英語の読みがな（カタカナ） ---------- */
-var QK={a:"ア",am:"アム",and:"アンド",are:"アー",at:"アット",bakery:"ベイカリー",beautiful:"ビューティフル",big:"ビッグ",bread:"ブレッド",brown:"ブラウン",bus:"バス",can:"キャン","do":"ドゥ",dog:"ドッグ",episode:"エピソード","for":"フォー",friend:"フレンド",friends:"フレンズ",from:"フロム",gate:"ゲイト",glad:"グラッド",go:"ゴー",good:"グッド",grandfather:"グランドファーザー",he:"ヒー",hello:"ハロー",here:"ヒア",hi:"ハイ",house:"ハウス",hungry:"ハングリー",i:"アイ","i'll":"アイル","i'm":"アイム","in":"イン",is:"イズ","isn't":"イズント","it's":"イッツ",japan:"ジャパン",kai:"カイ","kai's":"カイズ",know:"ノウ",lake:"レイク","let's":"レッツ",library:"ライブラリー",like:"ライク",likes:"ライクス",look:"ルック",market:"マーケット",maybe:"メイビー",meet:"ミート",milo:"マイロ",morning:"モーニング",my:"マイ",nice:"ナイス",no:"ノー",not:"ノット",oh:"オー",open:"オープン",road:"ロード",school:"スクール",see:"シー",small:"スモール",stop:"ストップ",sunset:"サンセット",thank:"サンク",the:"ザ",there:"ゼア",think:"シンク","this":"ディス",to:"トゥ",today:"トゥデイ",town:"タウン",we:"ウィー",welcome:"ウェルカム",where:"ウェア",window:"ウィンドウ",yes:"イエス",you:"ユー",your:"ユア",ms:"ミズ",emma:"エマ",grandpa:"グランパ",baker:"ベイカー",near:"ニア",far:"ファー",came:"ケイム",when:"ウェン",did:"ディッド",come:"カム","new":"ニュー",zealand:"ジーランド",what:"ワット",color:"カラー",run:"ラン",fast:"ファスト",yesterday:"イエスタデイ",ate:"エイト",some:"サム","didn't":"ディドント",but:"バット",right:"ライト",behind:"ビハインド",by:"バイ",water:"ウォーター",help:"ヘルプ",under:"アンダー",that:"ザット",tree:"ツリー",how:"ハウ",was:"ワズ",first:"ファースト",day:"デイ",fun:"ファン",many:"メニー",places:"プレイシズ",tomorrow:"トゥモロー",it:"イット",our:"アワー",of:"オブ",
+var QK={comed:"カムド",cames:"ケイムズ",sleeped:"スリープト",wills:"ウィルズ",goed:"ゴウド",shoulds:"シュッズ",buyed:"バイド",glads:"グラッズ",popularest:"ポピュラレスト",mays:"メイズ",goodest:"グッデスト",gooder:"グッダー",a:"ア",am:"アム",and:"アンド",are:"アー",at:"アット",bakery:"ベイカリー",beautiful:"ビューティフル",big:"ビッグ",bread:"ブレッド",brown:"ブラウン",bus:"バス",can:"キャン","do":"ドゥ",dog:"ドッグ",episode:"エピソード","for":"フォー",friend:"フレンド",friends:"フレンズ",from:"フロム",gate:"ゲイト",glad:"グラッド",go:"ゴー",good:"グッド",grandfather:"グランドファーザー",he:"ヒー",hello:"ハロー",here:"ヒア",hi:"ハイ",house:"ハウス",hungry:"ハングリー",i:"アイ","i'll":"アイル","i'm":"アイム","in":"イン",is:"イズ","isn't":"イズント","it's":"イッツ",japan:"ジャパン",kai:"カイ","kai's":"カイズ",know:"ノウ",lake:"レイク","let's":"レッツ",library:"ライブラリー",like:"ライク",likes:"ライクス",look:"ルック",market:"マーケット",maybe:"メイビー",meet:"ミート",milo:"マイロ",morning:"モーニング",my:"マイ",nice:"ナイス",no:"ノー",not:"ノット",oh:"オー",open:"オープン",road:"ロード",school:"スクール",see:"シー",small:"スモール",stop:"ストップ",sunset:"サンセット",thank:"サンク",the:"ザ",there:"ゼア",think:"シンク","this":"ディス",to:"トゥ",today:"トゥデイ",town:"タウン",we:"ウィー",welcome:"ウェルカム",where:"ウェア",window:"ウィンドウ",yes:"イエス",you:"ユー",your:"ユア",ms:"ミズ",emma:"エマ",grandpa:"グランパ",baker:"ベイカー",near:"ニア",far:"ファー",came:"ケイム",when:"ウェン",did:"ディッド",come:"カム","new":"ニュー",zealand:"ジーランド",what:"ワット",color:"カラー",run:"ラン",fast:"ファスト",yesterday:"イエスタデイ",ate:"エイト",some:"サム","didn't":"ディドント",but:"バット",right:"ライト",behind:"ビハインド",by:"バイ",water:"ウォーター",help:"ヘルプ",under:"アンダー",that:"ザット",tree:"ツリー",how:"ハウ",was:"ワズ",first:"ファースト",day:"デイ",fun:"ファン",many:"メニー",places:"プレイシズ",tomorrow:"トゥモロー",it:"イット",our:"アワー",of:"オブ",
  /* v0.3：第2話の言葉 */
  again:"アゲン",ah:"アー",all:"オール",always:"オールウェイズ",ask:"アスク",bought:"ボート",bring:"ブリング",brings:"ブリングズ",brought:"ブロート",busy:"ビジー",buy:"バイ","can't":"キャント",carrots:"キャロッツ",cook:"クック",course:"コース",curry:"カリー",dinner:"ディナー",doing:"ドゥーイング",excuse:"エクスキューズ",find:"ファインド",fish:"フィッシュ",found:"ファウンド",four:"フォー",fresh:"フレッシュ",get:"ゲット",have:"ハブ",helping:"ヘルピング",hill:"ヒル",hmm:"フーム",idea:"アイディア",job:"ジョブ",kitchen:"キッチン",last:"ラスト",list:"リスト",looking:"ルッキング",make:"メイク",may:"メイ",me:"ミー",mr:"ミスター",need:"ニード",next:"ネクスト",night:"ナイト",on:"オン",onions:"アニオンズ",people:"ピープル",please:"プリーズ",potatoes:"ポテイトウズ",problem:"プロブレム",ready:"レディ",reed:"リード",remember:"リメンバー",rice:"ライス",rolls:"ロールズ",saw:"ソー",say:"セイ",shop:"ショップ",shopkeepers:"ショップキーパーズ",shopping:"ショッピング",shops:"ショップス",should:"シュッド",sleep:"スリープ",sleeping:"スリーピング",slept:"スレプト",smells:"スメルズ",square:"スクエア",stall:"ストール",sunday:"サンデイ",sundays:"サンデイズ",sure:"シュア",take:"テイク","that's":"ザッツ",them:"ゼム",three:"スリー",too:"トゥー",took:"トゥック",two:"トゥー",us:"アス",vegetable:"ベジタブル",vegetables:"ベジタブルズ",very:"ベリー",want:"ウォント",well:"ウェル",went:"ウェント",were:"ワー",white:"ワイト",will:"ウィル","with":"ウィズ",wonderful:"ワンダフル",wow:"ワウ",wrote:"ロウト"};
 /* 英語を出す。設定「英語にカタカナ」が ON なら、単語の上にカタカナを付ける */
-function EN(t){t=String(t);if(!S.set.kana)return h(t);
+function EN(t){t=String(t);if(!kanaOn())return h(t);
  return t.split(/(\s+)/).map(function(w){if(!w||/^\s+$/.test(w))return w;var k=w.toLowerCase().replace(/[’]/g,"'").replace(/^[^a-zé]+|[^a-zé']+$/g,"").replace(/'+$/,""),r=QK[k];return r?"<ruby>"+h(w)+"<rt>"+r+"</rt></ruby>":h(w);}).join("");}
 
 /* ---------- 進み具合 ---------- */
@@ -669,14 +669,14 @@ function pauseHtml(){return '<div class="pov" role="dialog" aria-modal="true" ar
 /* 思い出す：言えた文を、場面ごとに「相手 → 自分 → 相手の返事」の吹き出しで並べる */
 function recallList(ep){ep=ep||S.ep;var idx={},out=[],sc=epd(ep).d.scenes;(S.log||[]).forEach(function(e){if(e.ep!==ep||!sc[e.sc])return;if(idx[e.sc]==null){idx[e.sc]=out.length;out.push(e);}else out[idx[e.sc]]=e;});return out;}
 function vRecall(){var list=recallList(),n=0,me=h(nm());
- var bub=function(cls,who,en,ja,v){n++;return '<button class="rb '+cls+'" data-a="rsay" data-t="'+h(en)+'" data-w="'+v+'" data-i="'+n+'"><span class="rbw">'+who+'</span><span class="en">'+EN(en)+'</span>'+(S.set.ja&&ja?'<span class="ja">'+J(ja)+'</span>':"")+'</button>';};
+ var bub=function(cls,who,en,ja,v){n++;return '<button class="rb '+cls+'" data-a="rsay" data-t="'+h(en)+'" data-w="'+v+'" data-i="'+n+'"><span class="rbw">'+who+'</span><span class="en">'+EN(en)+'</span>'+(jaOn()&&ja?'<span class="ja">'+J(ja)+'</span>':"")+'</button>';};
  var body=list.map(function(e){var sc=scn(e.sc),q=null,a=null;(sc.pre||[]).forEach(function(l){if(l[0]!=="n")q=l;});(sc.post||[]).some(function(l){if(l[0]!=="n"){a=l;return true;}return false;});
   n++;var o='<div class="rbp" data-i="'+n+'"><span class="tag">'+h(sc.tag)+'</span> '+h(sc.place)+' ― '+J(sc.pj)+'</div>';
   if(q)o+=bub("l",h(NPC[q[0]].name),fill(q[1]),fill(q[2]),NPC[q[0]].v);
   o+=bub("r",me,fill(sc.key.en),fill(sc.key.ja),"Y");
   if(a)o+=bub("l",h(NPC[a[0]].name),fill(a[1]),fill(a[2]),NPC[a[0]].v);
   return o;}).join("");
- return '<div class="rchead"><h1>💭 '+J("これまでの{話|はなし}")+'</h1><div class="sm"><b>'+J("{第|だい}"+S.ep+"{話|わ}")+'</b> '+h(epd().d.title)+' ― '+J(epd().d.ja)+'</div><div class="dim sm">'+J("{吹|ふ}き{出|だ}しを{押|お}すと、{英語|えいご}が{聞|き}けます。")+'</div></div>'+
+ return qbar()+'<div class="rchead"><h1>💭 '+J("これまでの{話|はなし}")+'</h1><div class="sm"><b>'+J("{第|だい}"+S.ep+"{話|わ}")+'</b> '+h(epd().d.title)+' ― '+J(epd().d.ja)+'</div><div class="dim sm">'+J("{吹|ふ}き{出|だ}しを{押|お}すと、{英語|えいご}が{聞|き}けます。")+'</div></div>'+
   '<div class="rcl" id="rcl">'+(body||'<div class="dim">'+J("まだ、{話|はな}した{文|ぶん}はありません。")+'</div>')+'</div>'+
   '<div class="ttbot rcbot"><div class="row" style="justify-content:center"><button class="b" data-a="rcall" id="rcall">'+J("{全部|ぜんぶ}{出|だ}す")+'</button><button class="b go" data-a="rcgo">▶ '+J(T.rcFrom==="pause"?"{話|はなし}にもどる":"{続|つづ}きへ")+'</button></div></div>';}
 /* 吹き出しを、1つずつ順に出す（タタタ…）。さわったら、全部出す */
@@ -690,12 +690,19 @@ function rcStart(){rcStop();var els=[].slice.call(document.querySelectorAll("#rc
 /* v0.2.2：遊びを止めずに変えられる、小さい設定の帯（速さ・文字の大きさ・英語のカタカナ・ふりがな・日本語） */
 var QRATE=[0.5,0.6,0.7,0.85,1,1.1],QFS=[[0.9,"{小|しょう}"],[1,"{中|ちゅう}"],[1.2,"{大|だい}"],[1.4,"{特大|とくだい}"]];
 function qri(){var r=S.set.rate||0.85,k=0;QRATE.forEach(function(x,i){if(Math.abs(x-r)<Math.abs(QRATE[k]-r))k=i;});return k;}
+/* v0.6.2 復習（ふりかえり・これまでの話）は、読み方（カナ）と日本語の訳を出した状態で始める。消すと、復習だけの設定として覚える（rk・rj） */
+function rvScr(){return S.scr==="review"||S.scr==="recall";}
+function jaOn(){return rvScr()?S.set.rj!==false:!!S.set.ja;}
+function kanaOn(){return rvScr()?S.set.rk!==false:!!S.set.kana;}
+function q3(){return '<button class="b'+(kanaOn()?" on":"")+'" data-a="tkana" aria-pressed="'+kanaOn()+'" aria-label="英語にカタカナの読みを付ける">カナ</button>'+
+  '<button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+!!S.set.furi+'" aria-label="漢字にふりがなを付ける">ふりがな</button>'+
+  '<button class="b'+(jaOn()?" on":"")+'" data-a="tja" aria-pressed="'+jaOn()+'" aria-label="日本語を出す">日本語</button>';}
+/* 町を歩いている時の会話に付ける、小さい帯 */
+function qmini(){return '<div class="qbar qmini">'+q3()+'</div>';}
 function qbar(){var i=qri(),fs=S.set.fs||1,fi=0;QFS.forEach(function(o,k){if(o[0]===fs)fi=k;});
  return '<div class="qbar"><span class="qg"><span class="dim" style="font-size:13px">速さ</span><button class="b" data-a="qrdn" aria-label="読み上げをおそくする"'+(i<=0?" disabled":"")+'>−</button><span class="qv">×'+QRATE[i].toFixed(2)+'</span><button class="b" data-a="qrup" aria-label="読み上げを速くする"'+(i>=QRATE.length-1?" disabled":"")+'>＋</button></span>'+
   '<button class="b" data-a="qfs" aria-label="文字の大きさを変える">文字：'+["小","中","大","特大"][fi]+'</button>'+
-  '<button class="b'+(S.set.kana?" on":"")+'" data-a="tkana" aria-pressed="'+!!S.set.kana+'" aria-label="英語にカタカナの読みを付ける">カナ</button>'+
-  '<button class="b'+(S.set.furi?" on":"")+'" data-a="tfuri" aria-pressed="'+!!S.set.furi+'" aria-label="漢字にふりがなを付ける">ふりがな</button>'+
-  '<button class="b'+(S.set.ja?" on":"")+'" data-a="tja" aria-pressed="'+!!S.set.ja+'" aria-label="日本語を出す">日本語</button></div>';}
+  q3()+'</div>';}
 /* 名前の欄（タイトルとキャラクター作りで同じ部品）。入れるとすぐ保存する */
 function nameCard(){return '<div class="card"><h2>'+J("ニックネーム（ひらがな・ローマ{字|じ}）")+'</h2><div class="nnote" id="nnote"><b>🔒 '+J("{本当|ほんとう}の{名前|なまえ}は{入|い}れません。")+'</b><br>'+J("ニックネームで{登録|とうろく}しましょう。")+'</div><input type="text" id="nm" maxlength="12" value="'+h(S.name)+'" placeholder="Sora ／ そら" autocomplete="off" aria-label="ニックネーム" aria-describedby="nnote"><div id="nmn" style="margin-top:.3rem;font-weight:700;color:var(--acc)">'+nameNote()+'</div><div class="dim sm">'+J("Kai たちが、このニックネームで{呼|よ}びます。もう{本当|ほんとう}の{名前|なまえ}を{入|い}れた{人|ひと}は、ここで{書|か}き{直|なお}しましょう。")+'</div></div>';}
 /* 設定（タイトルと ⚙ で同じ部品） */
@@ -1488,7 +1495,7 @@ function adIt(k){var i=fld().items[k];return '<span class="adic" aria-hidden="tr
 function adNt(k){var n=fld().notes[k];return '<span class="adic" aria-hidden="true">'+(n[2]||"📝")+'</span><div><div class="en">'+EN(n[0])+'</div>'+(S.set.ja||T.peekw?'<div class="ja">'+J(n[1])+'</div>':"")+'</div>';}
 function adHtml(){var t=W.talk,l=t.l,b="",ja=S.set.ja||T.peekw;
  if(t.mode==="bag"){var it=adItems(),nt=adNotes();
-  return '<div class="card wktalk adbag"><h2>🎒 '+J("{持|も}ち{物|もの}")+'（'+it.length+'）</h2>'+(it.length?it.map(function(k){return '<div class="adrow">'+adIt(k)+'<button class="b" data-a="adsay" data-t="'+h(fld().items[k][1])+'" aria-label="きく">🔊</button></div>';}).join(""):'<div class="dim">'+J("まだ、ありません。")+'</div>')+
+  return '<div class="card wktalk adbag">'+qmini()+'<h2>🎒 '+J("{持|も}ち{物|もの}")+'（'+it.length+'）</h2>'+(it.length?it.map(function(k){return '<div class="adrow">'+adIt(k)+'<button class="b" data-a="adsay" data-t="'+h(fld().items[k][1])+'" aria-label="きく">🔊</button></div>';}).join(""):'<div class="dim">'+J("まだ、ありません。")+'</div>')+
    '<h2>📓 '+J("{手|て}がかりノート")+'（'+nt.length+'）</h2>'+(nt.length?nt.map(function(k){return '<div class="adrow">'+adNt(k)+'<button class="b" data-a="adsay" data-t="'+h(fld().notes[k][0])+'" aria-label="きく">🔊</button></div>';}).join(""):'<div class="dim">'+J("まだ、ありません。{町|まち}の{人|ひと}に{聞|き}いたり、{気|き}になる{物|もの}を{調|しら}べたりしよう。")+'</div>')+
    '<div class="row" style="justify-content:flex-end">'+(S.set.ja||T.peekw||!nt.length?"":'<button class="b" data-a="wkja">'+J("{日本語|にほんご}")+'</button>')+'<button class="b go" data-a="wkok">'+J("{閉|と}じる")+'</button></div></div>';}
  if(l){if(l[0]==="n")b='<div>'+J(fill(l[1]))+'</div>';
@@ -1497,14 +1504,14 @@ function adHtml(){var t=W.talk,l=t.l,b="",ja=S.set.ja||T.peekw;
   else if(l[0]==="nt")b='<div class="row"><span class="who">📓 '+J("{新|あたら}しい{手|て}がかり")+'</span></div><div class="adrow adget">'+adNt(l[1])+'</div>';
   else b='<div class="row"><span class="who">'+(l[0]==="me"?h(nm()):l[0]==="sg"?J("{書|か}いてあること"):h(NPC[l[0]].name))+'</span></div><div class="en">'+EN(fill(l[1]))+'</div>'+(ja?'<div class="ja">'+J(fill(l[2]))+'</div>':"");}
  var hear=l&&l[0]!=="n"?'<button class="b" data-a="wkhear" aria-label="もういちど きく">🔊</button>'+(ja||l[0]==="it"?"":'<button class="b" data-a="wkja">'+J("{日本語|にほんご}")+'</button>'):"";
- if(t.mode==="ask"){return '<div class="card wktalk">'+b+(hear?'<div class="row" style="margin:.3rem 0">'+hear+'</div>':"")+'<div class="adask"><div class="dim sm">'+J(t.ev.q||"{何|なん}と{言|い}う？　えらぼう")+'</div>'+t.ev.ask.map(function(o,i){return '<button class="b adopt" data-a="adopt" data-v="'+i+'">'+(o.ic?'<span class="adoi" aria-hidden="true">'+o.ic+'</span>':"")+'<span><span class="en">'+EN(o.en)+'</span>'+(ja&&o.ja?'<br><span class="ja">'+J(o.ja)+'</span>':"")+'</span></button>';}).join("")+'</div></div>';}
+ if(t.mode==="ask"){return '<div class="card wktalk">'+qmini()+b+(hear?'<div class="row" style="margin:.3rem 0">'+hear+'</div>':"")+'<div class="adask"><div class="dim sm">'+J(t.ev.q||"{何|なん}と{言|い}う？　えらぼう")+'</div>'+t.ev.ask.map(function(o,i){return '<button class="b adopt" data-a="adopt" data-v="'+i+'">'+(o.ic?'<span class="adoi" aria-hidden="true">'+o.ic+'</span>':"")+'<span><span class="en">'+EN(o.en)+'</span>'+(ja&&o.ja?'<br><span class="ja">'+J(o.ja)+'</span>':"")+'</span></button>';}).join("")+'</div></div>';}
  if(t.mode==="pz")return pzHtml(t.ev.pz);
- return '<div class="card wktalk" role="status">'+b+'<div class="row" style="margin-top:.5rem">'+hear+'<span style="flex:1"></span><button class="b go" data-a="wkok" id="wkok">'+(t.q.length||t.ev.ask||t.ev.pz?J("{次|つぎ}へ")+" ▶":"OK")+'</button></div></div>';}
+ return '<div class="card wktalk" role="status">'+qmini()+b+'<div class="row" style="margin-top:.5rem">'+hear+'<span style="flex:1"></span><button class="b go" data-a="wkok" id="wkok">'+(t.q.length||t.ev.ask||t.ev.pz?J("{次|つぎ}へ")+" ▶":"OK")+'</button></div></div>';}
 /* なぞ：code＝数字を合わせる、seq＝順番に押す */
 function pzHtml(p){var ja=S.set.ja||T.peekw,n=T.pzn||0,b="";
  if(p.type==="code")b='<div class="pzc">'+T.pzv.map(function(v,i){return '<div><button class="b" data-a="pzup" data-v="'+i+'" aria-label="'+(i+1)+'ばんめの すうじを ふやす">▲</button><b aria-live="polite">'+v+'</b><button class="b" data-a="pzdn" data-v="'+i+'" aria-label="'+(i+1)+'ばんめの すうじを へらす">▼</button></div>'+(p.sep===i?'<span class="pzs">:</span>':"");}).join("")+'</div>';
  else b='<div class="pzs2" aria-live="polite">'+p.ans.map(function(a,i){var v=T.pzv[i],o=v==null?null:p.bt.filter(function(q){return q[0]===v;})[0];return '<span class="pzd'+(o?" on":"")+'"'+(o?' style="background:'+o[3]+'"':"")+'>'+(i+1)+'</span>';}).join("")+'</div><div class="pzb">'+p.bt.map(function(o){return '<button class="b" data-a="pzseq" data-v="'+o[0]+'"><span class="pzk" style="background:'+o[3]+'" aria-hidden="true"></span><span class="en">'+EN(o[1])+'</span>'+(ja?'<span class="ja">'+J(o[2])+'</span>':"")+'</button>';}).join("")+'</div>';
- return '<div class="card wktalk"><div class="en">'+EN(p.en)+'</div>'+(ja?'<div class="ja">'+J(p.ja)+'</div>':"")+b+(T.pzm?'<div class="ng" role="status">'+J(T.pzm)+'</div>':"")+(n?'<div class="adhint">'+p.hints.slice(0,n).map(function(t){return '<div>💡 '+J(t)+'</div>';}).join("")+'</div>':"")+
+ return '<div class="card wktalk">'+qmini()+'<div class="en">'+EN(p.en)+'</div>'+(ja?'<div class="ja">'+J(p.ja)+'</div>':"")+b+(T.pzm?'<div class="ng" role="status">'+J(T.pzm)+'</div>':"")+(n?'<div class="adhint">'+p.hints.slice(0,n).map(function(t){return '<div>💡 '+J(t)+'</div>';}).join("")+'</div>':"")+
   '<div class="row" style="margin-top:.4rem"><button class="b" data-a="adsay" data-t="'+h(p.en)+'" aria-label="きく">🔊</button>'+(ja?"":'<button class="b" data-a="wkja">'+J("{日本語|にほんご}")+'</button>')+(n<p.hints.length?'<button class="b" data-a="pzhint">💡 '+J("ヒント")+'</button>':"")+'<button class="b" data-a="wkclose">'+J("あとで")+'</button><span style="flex:1"></span>'+(p.type==="code"?'<button class="b go" data-a="pzok">OK</button>':'<button class="b" data-a="pzclr">'+J("やり{直|なお}す")+'</button>')+(tchOn()?'<button class="b" data-a="pzpass">✔ '+J("{解|と}いたことにする")+'</button>':"")+'</div></div>';}
 function pzDone(good){var ev=W.talk.ev;if(good){T.pzm="";adFx(ev);return;}T.pzm=ev.pz.ng||"{動|うご}かない。もう{一度|いちど}やってみよう。";if(T.pzn<ev.pz.hints.length)T.pzn++;if(ev.pz.type==="seq")T.pzv=[];render();}
 var AC2=null;function tone(f,d){try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();if(AC2.resume)AC2.resume();var o=AC2.createOscillator(),g=AC2.createGain(),t=AC2.currentTime+(d||0);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(AC2.destination);o.start(t);o.stop(t+1.2);}catch(e){}}
@@ -1643,7 +1650,7 @@ function vWalk(){wkInit();var f=fld(),gs=wkGoals(),t=wkTre(),tk=W.talk,ct,zn=wkZ
  else if(tk){var l=tk.l,n=NPC[l[0]],body;
   if(l[0]==="n")body='<div>'+J(fill(l[1]))+'</div>';
   else body='<div class="row"><span class="who">'+(l[0]==="tr"?l[3]+" "+J("{宝物|たからもの}"):l[0]==="sg"?J("{看板|かんばん}"):h(n.name))+'</span></div><div class="en">'+EN(fill(l[1]))+'</div>'+(S.set.ja||T.peekw?'<div class="ja">'+J(fill(l[2]))+'</div>':"");
-  ct='<div class="card wktalk" role="status">'+body+'<div class="row" style="margin-top:.5rem">'+(l[0]!=="n"?'<button class="b" data-a="wkhear" aria-label="もう一度聞く">🔊</button>'+(S.set.ja||T.peekw?"":'<button class="b" data-a="wkja">'+J("{日本語|にほんご}")+'</button>'):"")+'<span style="flex:1"></span>'+
+  ct='<div class="card wktalk" role="status">'+qmini()+body+'<div class="row" style="margin-top:.5rem">'+(l[0]!=="n"?'<button class="b" data-a="wkhear" aria-label="もう一度聞く">🔊</button>'+(S.set.ja||T.peekw?"":'<button class="b" data-a="wkja">'+J("{日本語|にほんご}")+'</button>'):"")+'<span style="flex:1"></span>'+
    (tk.cb==="world"?'<button class="b" data-a="wkok">'+J("{町|まち}にもどる")+'</button><button class="b go" data-a="wkworld">🗺 '+J("{地図|ちず}を{見|み}る")+'</button>':'<button class="b go" data-a="wkok" id="wkok">OK</button>')+'</div></div>';}
  else ct='<div class="wkgoal"><div><b>🎯 '+J("つぎ")+'</b> '+J(gs[0]?gs[0][1]:"")+(S.done.s1?"":'<div class="dim sm">'+J("{町|まち}の{中|なか}を{押|お}しても、▲▼◀▶ でも{歩|ある}けます。{急|いそ}がなくて{大丈夫|だいじょうぶ}。")+'</div>')+'</div><div class="row">'+go.map(function(g){return '<button class="b go" data-a="wkgo" data-v="'+g[3]+'">🚶 '+J(g[2]+"へ{行|い}く")+'</button>';}).join("")+(hid?'<button class="b" data-a="wkhint">💡 '+J("ヒント")+'</button>':"")+'</div></div>'+
   '<div class="wkpad"><div class="dp" role="group" aria-label="歩く">'+[["u","▲","上へ歩く"],["l","◀","左へ歩く"],["r","▶","右へ歩く"],["d","▼","下へ歩く"]].map(function(o){return '<button class="b dp-'+o[0]+'" data-dir="'+o[0]+'" aria-label="'+o[2]+'">'+o[1]+'</button>';}).join("")+'</div>'+
@@ -2026,8 +2033,12 @@ function rvDue(){if(tchOn()||window.__NORV)return [];var seen={},a=[];S.log.slic
  var wk=a.filter(function(k){return S.weak[k];}),nw=a.slice(0,8).filter(function(k){return !S.rv[k]&&!S.weak[k];}),o=wk.slice(0,3);while(o.length<2&&nw.length)o.push(nw.shift());return o;}
 function rvKeyOf(k){var ep=+k.charAt(0),lv=k.slice(1,3),sc=k.slice(3),E=EPD[ep];return (lv==="a2"&&E.a2[sc]?E.a2[sc].key:null)||E.d.scenes[sc].key;}
 function rvSay(en){return '<button class="b rvs" data-a="adsay" data-t="'+h(en)+'" aria-label="きく">🔊</button>';}
-function rvPeople(k){return RVQ[k][1].map(function(v){return '<div class="adrow"><div><div class="rvw">'+J(v[0])+'…</div><div class="en">'+EN(v[1])+'</div><div class="ja">'+J(v[2])+'</div></div>'+rvSay(v[1])+'</div>';}).join("");}
-function rvPoint(k){var y=rvKeyOf(k);return '<div class="rvw">'+J(RVQ[k][0])+'</div><div class="adrow adget"><div><div class="en" style="font-size:1.25rem">'+EN(y.en)+'</div><div class="ja">'+J(y.ja)+'</div></div>'+rvSay(y.en)+'</div>';}
+function rvJa(t){return t&&(S.scr!=="review"||jaOn())?'<div class="ja">'+J(t)+'</div>':"";}
+var RVJ={"I'm from Japan.":"わたしは{日本|にほん}の{出身|しゅっしん}です。","Here are your glasses.":"はい、あなたのめがねです。"};
+/* チェックの答えの訳：問いの「…」、なければ同じ文の訳 */
+function rvAnsJa(k,q){var m=/「([^」]*[ぁ-ん][^」]*)」/.exec(q[0]),f=null;RVQ[k][1].forEach(function(v){if(v[1]===q[1])f=v[2];});return f||RVJ[q[1]]||(m?m[1]+(/[！？]$/.test(m[1])?"":"。"):"");}
+function rvPeople(k){return RVQ[k][1].map(function(v){return '<div class="adrow"><div><div class="rvw">'+J(v[0])+'…</div><div class="en">'+EN(v[1])+'</div>'+rvJa(v[2])+'</div>'+rvSay(v[1])+'</div>';}).join("");}
+function rvPoint(k){var y=rvKeyOf(k);return '<div class="rvw">'+J(RVQ[k][0])+'</div><div class="adrow adget"><div><div class="en" style="font-size:1.25rem">'+EN(y.en)+'</div>'+rvJa(y.ja)+'</div>'+rvSay(y.en)+'</div>';}
 /* 言えたあとの「ワンポイント」。お手本を見た時は、初めから開いておく */
 function onePoint(){var k=S.ep+S.set.lv+S.sc;if(!RVQ[k])return "";return '<details class="card onep"'+(S.weak[k]||T.opn?" open":"")+'><summary>💡 '+J("ワンポイント：{人|ひと}が{変|か}わったら、どう{言|い}う？")+'</summary>'+rvPoint(k)+rvPeople(k)+'</details>';}
 function rvOrd(){return shuffle([1,2,3]);}
@@ -2036,10 +2047,10 @@ function vReview(){var r=T.rvs;if(!r){return vTitle();}var k=r.l[r.i],y=rvKeyOf(
  var head='<h2>📓 '+J("{続|つづ}きの{前|まえ}に、ふりかえり")+'　'+(r.i+1)+' / '+r.l.length+'</h2>';
  var go=function(t,a){return '<div class="row" style="justify-content:flex-end;margin-top:.6rem"><button class="b go" data-a="'+(a||"rvnext")+'">'+J(t)+' ▶</button></div>';};
  if(r.st===0)b=kai(r.i?"{次|つぎ}は、この{言|い}い{方|かた}だよ。":"おかえり、"+n+"さん。{前|まえ}に{言|い}えた{文|ぶん}を、いっしょに{思|おも}い{出|だ}そう。")+'<div class="card"><div class="dim">'+J("こういう{時|とき}は、こう{言|い}うんだね。")+'</div>'+rvPoint(k)+gramRow(y)+'</div>'+go("{人|ひと}が{変|か}わったら？");
- else if(r.st===1)b=kai(n+"さん、{人|ひと}が{変|か}わったら、こうなるよ。どこが{変|か}わるか、{見|み}てみて。")+'<div class="card">'+'<div class="adrow adget"><div><div class="rvw">'+J("もとの{文|ぶん}")+'</div><div class="en">'+EN(y.en)+'</div></div>'+rvSay(y.en)+'</div>'+rvPeople(k)+'</div>'+go("チェックへ");
- else if(q)b=kai(r.st===2?"じゃあ、チェックだよ。":"もう1つ！")+'<div class="card"><div class="rvq">'+J(q[0])+'</div>'+(r.ok?'<div class="ok">✔ '+J("その{通|とお}り！")+'</div><div class="adrow adget"><div class="en">'+EN(q[1])+'</div>'+rvSay(q[1])+'</div><div>'+J(q[4])+'</div>':(r.msg?'<div class="adhint" role="status"><b>'+J("おしい！ ここを{見|み}てみよう。")+'</b><div>'+J(r.msg)+'</div></div>':"")+'<div class="adask">'+r.ord.map(function(i){return '<button class="b adopt" data-a="rvans" data-v="'+i+'"><span class="en">'+EN(q[i])+'</span></button>';}).join("")+'</div>')+'</div>'+(r.ok?go("{次|つぎ}へ"):'<div class="row"><button class="b" data-a="rvback">◀ '+J("もう{一度|いちど}、{言|い}い{方|かた}を{見|み}る")+'</button></div>');
- else b=kai("ばっちりだね、"+n+"さん！ さあ、{冒険|ぼうけん}の{続|つづ}きへ{行|い}こう。")+'<div class="card">'+r.l.map(function(x){var z=rvKeyOf(x);return '<div class="adrow"><div>✔ <span class="en">'+EN(z.en)+'</span><div class="ja">'+J(z.ja)+'</div></div></div>';}).join("")+'</div>'+go("{冒険|ぼうけん}の{続|つづ}きへ","rvgo");
- return hud(true)+'<div class="rvwrap">'+head+b+'</div>';}
+ else if(r.st===1)b=kai(n+"さん、{人|ひと}が{変|か}わったら、こうなるよ。どこが{変|か}わるか、{見|み}てみて。")+'<div class="card">'+'<div class="adrow adget"><div><div class="rvw">'+J("もとの{文|ぶん}")+'</div><div class="en">'+EN(y.en)+'</div>'+rvJa(y.ja)+'</div>'+rvSay(y.en)+'</div>'+rvPeople(k)+'</div>'+go("チェックへ");
+ else if(q)b=kai(r.st===2?"じゃあ、チェックだよ。":"もう1つ！")+'<div class="card"><div class="rvq">'+J(q[0])+'</div>'+(r.ok?'<div class="ok">✔ '+J("その{通|とお}り！")+'</div><div class="adrow adget"><div><div class="en">'+EN(q[1])+'</div>'+rvJa(rvAnsJa(k,q))+'</div>'+rvSay(q[1])+'</div><div>'+J(q[4])+'</div>':(r.msg?'<div class="adhint" role="status"><b>'+J("おしい！ ここを{見|み}てみよう。")+'</b><div>'+J(r.msg)+'</div></div>':"")+'<div class="adask">'+r.ord.map(function(i){return '<button class="b adopt" data-a="rvans" data-v="'+i+'"><span class="en">'+EN(q[i])+'</span></button>';}).join("")+'</div>')+'</div>'+(r.ok?go("{次|つぎ}へ"):'<div class="row"><button class="b" data-a="rvback">◀ '+J("もう{一度|いちど}、{言|い}い{方|かた}を{見|み}る")+'</button></div>');
+ else b=kai("ばっちりだね、"+n+"さん！ さあ、{冒険|ぼうけん}の{続|つづ}きへ{行|い}こう。")+'<div class="card">'+r.l.map(function(x){var z=rvKeyOf(x);return '<div class="adrow"><div>✔ <span class="en">'+EN(z.en)+'</span>'+rvJa(z.ja)+'</div>'+rvSay(z.en)+'</div>';}).join("")+'</div>'+go("{冒険|ぼうけん}の{続|つづ}きへ","rvgo");
+ return (hud()||qbar())+'<div class="rvwrap">'+head+b+'</div>';}
 
 /* ----- 地図の最後の1ページ（謎の回収） -----
    かけらは6枚。第1・2話に2枚ずつ、第3・4話に1枚ずつ。前に終えた話にも、あとからもどって探せる（S.roam）。
@@ -2366,7 +2377,7 @@ var ACT={
  rate:function(d){S.set.rate=+d.v;store();render();},
  qrdn:function(){var i=qri();if(i>0){S.set.rate=QRATE[i-1];store();render();}},qrup:function(){var i=qri();if(i<QRATE.length-1){S.set.rate=QRATE[i+1];store();render();}},
  qfs:function(){var fs=S.set.fs||1,k=0;QFS.forEach(function(o,j){if(o[0]===fs)k=j;});S.set.fs=QFS[(k+1)%QFS.length][0];applyLook();store();render();},ratetest:function(){say("Hello! Welcome to my town.");},
- tja:function(){S.set.ja=!S.set.ja;store();render();},tfuri:function(){S.set.furi=!S.set.furi;store();render();},tkana:function(){S.set.kana=!S.set.kana;store();render();},
+ tja:function(){if(rvScr()){S.set.rj=!jaOn();store();render();return;}S.set.ja=!S.set.ja;store();render();},tfuri:function(){S.set.furi=!S.set.furi;store();render();},tkana:function(){if(rvScr()){S.set.rk=!kanaOn();store();render();return;}S.set.kana=!S.set.kana;store();render();},
  fs:function(d){S.set.fs=+d.v;applyLook();store();render();},tbold:function(){S.set.bold=!S.set.bold;applyLook();store();render();},
  reset:function(){if(tchOn())return;if(!T.reset){T.reset=true;render();return;}var keep=S.set,nm0=S.name;S=JSON.parse(JSON.stringify(DEF));S.set=keep;S.name=nm0;T.reset=false;T.prev="title";T.selEp=null;store();render();},
  again:function(){S.done={};S.clue={};if(S.ep===1&&!tchOn())S.ended=false;startEp();}
@@ -2381,8 +2392,8 @@ function render(){var v={title:vTitle,maker:vMaker,call:vCall,scene:vScene,walk:
  var cv=$("#cv");if(cv){if(S.scr==="title"){paintCover(cv,epd(selEp()).d.cover);}else{var sc=cur();paint(cv,sc.bg,(S.phase==="post"&&S.li>=1&&sc.who2)?sc.who2:sc.who);}}
  if(S.scr==="maker"){var f=$("#pf"),b=$("#pb");[[f,false],[b,true]].forEach(function(p){var x=p[0].getContext("2d");x.imageSmoothingEnabled=false;x.clearRect(0,0,96,128);drawAv(x,S.av,0,0,4,p[1]);});
   document.querySelectorAll(".pv").forEach(function(c){var p=PRESET[+c.dataset.i],a=JSON.parse(JSON.stringify(S.av));["hair","hc","skin","shirt","bot","bc"].forEach(function(k){a[k]=p[k];});var x=c.getContext("2d");x.imageSmoothingEnabled=false;drawAv(x,a,0,0,2,false);});}
-  if(same){window.scrollTo(0,sy);if(fa&&(S.scr==="maker"||fa==="epsel"||fa==="eplock"||fa==="place")){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
- if(S.scr==='recall'&&LASTSCR!=='recall')rcStart();
+  if(same){window.scrollTo(0,sy);if(fa&&(S.scr==="maker"||/^(tja|tfuri|tkana|qfs|qrdn|qrup)$/.test(fa)||fa==="epsel"||fa==="eplock"||fa==="place")){var q='[data-a="'+fa+'"]'+(fv!=null?'[data-v="'+fv+'"]':""),fb=document.querySelector(q);if(fb)try{fb.focus({preventScroll:true});}catch(e){}}if(nmFocus){var ni=$("#nm");if(ni)try{ni.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);
+ if(S.scr==='recall'){if(LASTSCR!=='recall')rcStart();else rcShowAll();}
  LASTSCR=S.scr;
  if($("#hwc"))mountHW();
  if(S.scr==="walk")wkMount();
