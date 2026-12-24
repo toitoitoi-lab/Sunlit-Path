@@ -1,5 +1,5 @@
 # もとの Kai の言葉 >> 新しい Kai の言葉 | 日本語 | 型;型;型 | 例 | ask/say（なければ空）。at の番号が付く物は、その単元の中だけで差しかえる
-be|Are you a high school student? >> Are you a game fan?|ゲームは好きですか。|Yes, I am.;Yes, I'm a ～ fan.;No, I'm not. I'm a ～ fan.|Yes, I am. I'm a big game fan.|
+be|Are you a high school student? >> Are you good at games?|ゲームは得意ですか。|Yes, I am.;Yes, I am. I'm good at ～.;No, I'm not. But ～ is fun.|No, I'm not. But games are fun.|
 be|Tell me about your teacher. >> Tell me about your favorite character.|好きなキャラクターのことを教えて。|My favorite character is ～.;～ is my favorite. He is ～.;～ is my favorite. She is very ～.|My favorite character is a robot. He is very funny.|
 gv|Tell me one thing you don't do. >> Do you use your phone at night? Tell me one thing you don't do.|夜、スマホを使う？ 自分がしないことを1つ教えて。|I don't use ～ at night.;I don't watch ～.;I don't play ～.|I don't use my phone after 10 at night.|
 wh|Ask me a question with What. >> I like games and anime. Ask me a question with What.|Kai に、好きなゲームやアニメのことを、What を使って質問しよう。|What ～ do you like?;What do you ～?;What is your favorite ～?|What games do you play?|ask

@@ -1,0 +1,274 @@
+# 好きなもの用の会話の型（v0.61。ふだんの話し言葉だけで書き直し）。{ } に likes.txt の言葉が入る。{ING}＝大文字で始める
+# 決まり：文法に合わせるために、ふだん言わない文を作らない。迷ったら、友達に本当にそう言うかで決める
+@be
+K What's your favorite thing?|いちばん好きなことは何？
+R うれしく答える|{ING}! It's so fun!|{n}！ すごく楽しいんだ！|Nice! You're so happy!|いいね！ うれしそう！
+R 文で答える|My favorite thing is {ing}.|いちばん好きなのは、{n}だよ。|Really? That's cool!|本当？ いいね！
+R もちろんと言う|{ING}, of course!|もちろん、{n}！|Ha ha! Of course!|ははは！ だよね！
+M 楽しいことを言おう。|My favorite thing is ～.;～ is so fun.|{ING} is so fun!|{n}は、すごく楽しいです！
+Q Is rugby fun?|ラグビーは楽しい？|Yes! It's hard, but it's so fun.|うん！ 大変だけれど、すごく楽しいよ。
+Q Are you a good cook?|料理は上手？|Not yet! But my curry is good.|まだまだ！ でも、カレーはおいしいよ。
+@gv
+K What do you like?|何が好き？
+R 好きなことを言う|I like {n}!|{n}が好き！|Oh, nice! Tell me more.|おお、いいね！ もっと聞かせて。
+R くわしく言う|I love {n}! I {do} all the time.|{n}が大好き！ いつも{do}よ。|All the time? Wow!|いつも？ すごいね！
+R 聞き返す|I really like {n}. How about you?|{n}がすごく好き。あなたは？|I like rugby. I play every Saturday.|ラグビーが好き。毎週土曜日にするよ。
+M 好きなことと、いつするかを言おう。|I like ～.;I ～ on ～.|I like {n}. I {do} on weekends.|私は、{n}が好きです。週末に、{st}ます。
+Q Do you like {n}, too?|{n}、あなたも好き？|Yeah, I do! I want to know more.|うん、好きだよ！ もっと知りたいな。
+Q What do you do on weekends?|週末は何をするの？|I play rugby, and I cook dinner on Sundays.|ラグビーをするよ。日曜日には、夕ご飯を作るんだ。
+@wh
+K When do you {do}?|いつ{do}の？
+R 週末だと言う|On weekends!|週末だよ！|Nice! I love weekends.|いいね！ 週末って最高だよね。
+R 誰とするかを言う|On Sundays, with my family.|日曜日に、家族とだよ。|That's nice. Sundays are great.|すてきだね。日曜日はいいよね。
+R 聞き返す|On weekends. When do you play rugby?|週末だよ。あなたは、いつラグビーをするの？|On Saturdays. I'm so tired after that!|土曜日だよ。そのあとは、もうくたくた！
+M いつ、誰とするかを言おう。|I ～ on ～.;I ～ with ～.|I {do} with my friends on weekends.|週末に、友達と{st}ます。
+Q Who do you play rugby with?|誰とラグビーをするの？|My friends from school. We're a good team.|学校の友達だよ。いいチームなんだ。
+Q What's your favorite food?|いちばん好きな食べ物は何？|My mom's curry! It's the best.|母のカレー！ 最高なんだ。
+@imp
+K Tell me about {n}!|{n}のことを教えて！
+R 見せる|OK! Watch this video.|いいよ！ この動画を見て。|Wow! That's so cool!|わあ！ すごくかっこいいね！
+R 何でも聞いてと言う|Sure! Ask me anything!|いいよ！ 何でも聞いて！|Really? Thanks! Let me think.|本当？ ありがとう！ 何を聞こうかな。
+R ゆっくり話そうと言う|OK! Let's start with the easy stuff.|いいよ！ 簡単なことから始めよう。|Yes, please! Easy is good.|うん、お願い！ 簡単なのがいいな。
+M 始める人に、ひとこと言おう。|Don't ～.;Try ～.|Don't worry. Just have fun!|心配しないで。楽しんでね！
+Q Tell me about rugby!|ラグビーのことを教えて！|OK! Look, this is my ball.|いいよ！ 見て、これがぼくのボールだよ。
+Q Let's talk again on Sunday!|日曜日に、また話そう！|Sure! Don't forget!|いいよ！ 忘れないでね！
+@pron
+K Do you {do} with your friends?|友達と{do}？
+R 友達のことを言う|Yeah! I always have fun with them.|うん！ みんなといると、いつも楽しいよ。|Nice! They sound fun.|いいね！ 楽しい友達みたいだね。
+R 家族のことを言う|No, I {do} with my family. They love it!|ううん、家族と{do}よ。みんな大好きなんだ！|Nice! Your family sounds fun!|いいね！ 楽しそうな家族だね！
+R 一人が好きと言う|No, I like my alone time.|ううん。一人の時間が好きなんだ。|I get it. I like my alone time, too.|分かるよ。ぼくも、一人の時間が好き。
+M 友達や家族のことを言おう。|This is ～. He's / She's ～.;I like them.|My friends are great. I talk with them a lot.|私の友達は最高です。みんなと、よく話します。
+Q Do your friends like rugby?|友達は、ラグビーが好き？|Yeah! I play with them every Saturday.|うん！ 毎週土曜日に、みんなとするよ。
+Q Do you talk with your brother a lot?|お兄さんや弟さんと、よく話すの？|Yeah! He's so funny. I play rugby with him, too.|うん！ すごくおもしろいんだ。いっしょにラグビーもするよ。
+@he3
+K Does anyone in your class like {n}, too?|クラスに、{n}が好きな人はほかにもいる？
+R いると言う|Yeah! My friend {does} all the time.|うん！ 友達が、いつも{do}よ。|Wow, your friend really loves it!|わあ、友達は本当に好きなんだね！
+R 先生のことを言う|Not really. But my teacher likes {n}!|あまりいないかな。でも、先生は{n}が好きだよ！|Really? Your teacher sounds cool!|本当？ すてきな先生だね！
+R 家族のことを言う|I'm not sure, but my mom loves {n}!|よく分からないけれど、母は{n}が大好き！|Really? Your mom sounds cool!|本当？ すてきなお母さんだね！
+M 身近な人がすることを言おう。|My ～ likes ～.;My ～ doesn't ～.|My cousin {does} a lot.|いとこは、よく{st}ます。
+Q Does your brother like rugby?|お兄さんや弟さんは、ラグビーが好き？|Yes. He plays with me on Saturdays.|うん。土曜日に、ぼくといっしょにするよ。
+Q Does anyone in your class like {n}?|あなたのクラスに、{n}が好きな人はいる？|Yeah, my friend Leo does. He knows a lot!|うん、友達のレオだよ。とてもくわしいんだ！
+@noun
+K Do you have any cool photos on your phone?|スマホに、いい写真はある？
+R たくさんあると言う|Yeah! I have so many photos!|うん！ すごくたくさんあるよ！|Ha ha! Me, too. I have a lot of Milo photos.|ははは！ ぼくも。Milo の写真がたくさんあるよ。
+R 少しと言う|Yes, but just a few.|うん。でも、少しだけ。|A few is fine!|少しでも、いいよね！
+R ないと言う|No, I don't have any.|ううん、1枚もないよ。|That's OK! I have too many.|だいじょうぶ！ ぼくは、ありすぎるくらいだよ。
+M 数を表す言葉を入れて言おう。|I have ～ ～s.;I ～ a lot of ～.|I watch a lot of videos about {n}.|私は、{n}の動画をたくさん見ます。
+Q Do you have any pets?|ペットを飼っている？|Yes, I have one dog, Milo.|うん、Milo という犬を1匹飼っているよ。
+Q How many players are on a rugby team?|ラグビーのチームは、何人なの？|Fifteen! It's a big team.|15人だよ！ 大きなチームなんだ。
+@which
+K Quick question! Which do you like better, {a} or {b}?|ちょっと質問！ {a}と{b}と、どちらが好き？
+R 1つ目を選ぶ|I like {a} better.|{a}のほうが好き。|Nice! Me, too!|いいね！ ぼくもだよ！
+R 2つ目を選ぶ|I like {b} better.|{b}のほうが好き。|Oh, nice! My brother says that, too.|おお、いいね！ ぼくの兄弟も、そう言っているよ。
+R 迷う|I like both!|両方好き！|Of course! You love {n}.|だよね！ {n}が大好きだもんね。
+M どちらが好きかを、もう1つ言おう。|I like ～ better.;How about you?|I like summer better than winter. How about you?|私は、冬より夏のほうが好きです。あなたはどうですか。
+Q Which do you like better, dogs or cats?|犬とねこと、どちらが好き？|Dogs! I love Milo.|犬！ Milo が大好きなんだ。
+Q Which do you like better, rugby or cooking?|ラグビーと料理と、どちらが好き？|That's a hard one! I love both!|それはむずかしいな！ 両方大好き！
+@past1
+K How was your weekend?|週末はどうだった？
+R したことを言う|It was great! I {vd}!|最高だったよ！ {vd}んだ！|Wow! That's so cool.|わあ！ すごくいいね。
+R 誰としたかを言う|It was fun. I {did} with a friend.|楽しかったよ。友達と{did}んだ。|Nice! That sounds fun!|いいね！ 楽しそう！
+R 休んだと言う|I was tired. I just watched videos.|つかれていたんだ。動画を見ただけだよ。|That's a good weekend, too.|それも、いい週末だね。
+M したことと、気持ちを言おう。|I ～ed ～. It was ～.;I was ～.|I {did} the other day. It was fun.|この前、{did}んです。楽しかったです。
+Q How was your weekend?|あなたの週末はどうだった？|It was good! I made curry.|よかったよ！ カレーを作ったんだ。
+Q Were you busy yesterday?|きのうは、いそがしかった？|Yeah. I was so tired after rugby.|うん。ラグビーのあとは、くたくただったよ。
+@can
+K Can you tell me about {n}?|{n}のことを教えてくれる？
+R 話せると言う|Sure! I can talk about {n} all day!|もちろん！ 1日中、{n}の話ができるよ！|Ha ha! I can listen all day.|ははは！ ぼくは、1日中聞けるよ。
+R 見せられると言う|Sure! I can show you a video.|もちろん！ 動画を見せられるよ。|Cool! I can't wait!|いいね！ 待ちきれないな！
+R 自信がないと言う|I can try, but I can't explain it well.|やってみるけれど、うまく説明できないよ。|That's OK! We can take it slow.|だいじょうぶ！ ゆっくりでいいよ。
+M できることを言おう。|I can ～.;I can't ～, but I can ～.|I can tell you a lot about {n}.|{n}のことを、たくさん教えられます。
+Q Can you teach me rugby?|ラグビーを教えてくれる？|Sure! I can teach you the rules.|もちろん！ ルールを教えられるよ。
+Q Can AI {ai}?|AI は、{ai}ことができる？|Yes, it can. But it can't have fun!|うん、できるよ。でも、楽しむことはできないんだ！
+@prog
+K Hey! What are you doing?|やあ！ 何をしているの？
+R 今していることを言う|I'm watching a video about {n}.|{n}の動画を見ているよ。|Cool! Is it good?|いいね！ おもしろい？
+R 休んでいると言う|Nothing much. I'm just relaxing.|特に何も。のんびりしているだけだよ。|Me, too. I'm sitting on the sofa.|ぼくも。ソファーに座っているよ。
+R おもしろく答える|I'm talking to you!|あなたと話しているよ！|Ha ha, that's right!|ははは、その通りだね！
+M 最近していることを言おう。|I'm ～ing these days.;I'm learning ～.|I'm learning a lot about {n} these days.|最近、{n}のことをたくさん学んでいます。
+Q What is Milo doing?|Milo は何をしているの？|He's sleeping on my feet.|ぼくの足の上で、ねているよ。
+Q Are you cooking today?|今日は料理をするの？|Yes! I'm making soup tonight.|うん！ 今夜は、スープを作るよ。
+@modal
+K What are you going to do this weekend?|今週末は、何をする予定？
+R 予定を言う|I'm going to {do}.|{do}予定だよ。|Nice! That'll be fun!|いいね！ 楽しくなりそう！
+R 先にすることを言う|I have to study first. Then I'll {do}.|先に勉強しないといけないの。そのあと、{do}よ。|Good plan! You can do both.|いい計画！ 両方できるね。
+R まだ分からないと言う|I'm not sure yet. I might {do}.|まだ分からないよ。{do}かもしれないな。|You should! It'll be fun.|そうしなよ！ 楽しいよ。
+M いつかしたいことを、予定として言おう。|I'm going to ～.;I'll ～ someday.|I'll {v} someday!|いつか、{v}つもりです！
+Q What are you going to do this weekend?|あなたは、週末に何をする予定？|I'm going to cook dinner on Sunday.|日曜日に、夕ご飯を作る予定だよ。
+Q Will AI cook for us someday?|いつか、AI が料理をしてくれるかな？|Maybe. But I'll still cook for my family.|そうかも。でも、ぼくはやっぱり家族に料理を作るよ。
+@past2
+K Did you {do} yesterday?|きのう、{did}？
+R したと言う|Yes, I did! It was so fun.|うん！ すごく楽しかったよ。|Nice! I'm jealous!|いいね！ うらやましいな！
+R しなかったと言う|No, I didn't. I was too busy.|ううん。いそがしすぎたの。|I see. Maybe this weekend!|そうか。今週末にできるといいね！
+R 別の日にしたと言う|No, but I did on Sunday!|ううん。でも、日曜日には{did}よ！|Nice! Sundays are great for that.|いいね！ 日曜日にぴったりだよね。
+M したこと・しなかったことを言おう。|I ～ed ～, but I didn't ～.;I didn't ～.|I didn't {do} last night. I did my homework.|きのうの夜は{st}ませんでした。宿題をしました。
+Q What did you do yesterday?|あなたは、きのう何をしたの？|I played rugby and walked Milo.|ラグビーをして、Milo の散歩をしたよ。
+Q Did you watch anything good?|何かおもしろい物を見た？|Yes! I watched a funny dog video.|うん！ おもしろい犬の動画を見たよ。
+@pastprog
+K What were you doing last night?|きのうの夜は、何をしていた？
+R していたことを言う|I was watching a video about {n}.|{n}の動画を見ていたよ。|I knew it! You love {n}.|やっぱり！ {n}が大好きだもんね。
+R 話していたと言う|I was talking with my friend about {n}.|友達と、{n}の話をしていたよ。|That sounds fun.|楽しそうだね。
+R 考えていたと言う|I was studying, but I was thinking about {n}.|勉強していたけれど、{n}のことを考えていたの。|Ha ha! I do that, too.|ははは！ ぼくも、そうなることがあるよ。
+M ほかの時間にしていたことも言おう。|I was ～ing.;I was ～ing with ～.|I was having dinner at seven.|7時には、夕ご飯を食べていました。
+Q What were you doing last night?|あなたは、きのうの夜、何をしていたの？|I was watching rugby with my brother.|兄弟と、ラグビーを見ていたよ。
+Q Was Milo sleeping?|Milo はねていたの？|Yes! He was sleeping on my bed.|うん！ ぼくのベッドでねていたよ。
+@excl
+K Look! I found a video about {n}.|見て！ {n}の動画を見つけたよ。
+R ほめる|Wow! What a cool video!|わあ！ なんてかっこいい動画なの！|Right? I watched it twice.|だよね？ 2回見たよ。
+R 喜ぶ|How cool! I love it.|すごくかっこいい！ 大好き。|I'm glad you like it!|気に入ってくれて、よかった！
+R お礼を言う|Oh, how nice! Thank you.|わあ、すてき！ ありがとう。|You're welcome!|どういたしまして！
+M うれしかった日のことを、気持ちをこめて言おう。|What a ～!;How ～!|I {vd}! What a great day!|{vd}んです！ なんていい日でしょう！
+Q What a cute dog! Is that Milo?|なんてかわいい犬なの！ それは Milo？|Yes! He says hi!|うん！ 「こんにちは」だって！
+Q AI can {ai}. How cool!|AI は{ai}ことができるんだって。すごいね！|I know! What a world!|ほんとだね！ すごい世の中だよね！
+@there
+K Are there any good videos about {n}?|{n}の、いい動画はある？
+R たくさんあると言う|Yeah! There are so many!|うん！ すごくたくさんあるよ！|Cool! I want to watch them.|いいね！ 見てみたいな。
+R 1つすすめる|Yeah! There's a really funny one.|うん！ すごくおもしろいのがあるよ。|Nice! I love funny videos.|いいね！ おもしろい動画は大好き。
+R あまりないと言う|Not really. There aren't many good ones.|あまりないかな。いいのは少ないんだ。|Oh no! Maybe you should make one!|あらら！ あなたが作るといいかも！
+M 今度は、近くにある好きな場所を言おう。|There's ～ near ～.;There are ～.|There's a nice park near my house.|家の近くに、すてきな公園があります。
+Q Is there a lake near your house?|あなたの家の近くに、湖はある？|Yes! There's a big one. I love it.|うん！ 大きいのがあるよ。大好きなんだ。
+Q Is there an AI for {n}?|{n}に使える AI はある？|Yeah, there is! It can {ai}.|うん、あるよ！ {ai}ことができるんだ。
+@ing1
+K What do you like doing?|何をするのが好き？
+R 好きなことを言う|I like {ing}.|{do}のが好き。|Nice! That sounds fun!|いいね！ 楽しそう！
+R 友達とするのが好きと言う|I love {ing} with my friends.|友達と{do}のが大好き。|Yeah! Friends make it more fun.|だよね！ 友達がいると、もっと楽しいよね。
+R 話すのが好きと言う|I like talking about {n}!|{n}の話をするのが好き！|I like listening to you!|ぼくは、あなたの話を聞くのが好きだよ！
+M いつするのが好きかを言おう。|I like ～ing.;I enjoy ～ing.|I like {ing} on weekends.|週末に、{do}のが好きです。
+Q What are you good at?|あなたは、何が得意？|I'm good at making curry.|カレーを作るのが得意だよ。
+Q Do you like playing rugby in the rain?|雨の中でラグビーをするのは好き？|Ha ha, yes! It's cold, but it's fun.|ははは、好きだよ！ 寒いけれど、楽しいんだ。
+@inf
+K What do you want to do next?|次は、何をしたい？
+R したいことを言う|I want to {v}!|したいのは、{v}こと！|Nice! That sounds great!|いいね！ すごくよさそう！
+R 会いたい人を言う|I want to meet {star}!|{star}に会いたいな！|Wow! I hope you can!|わあ！ 会えるといいね！
+R 知りたいと言う|I want to learn more about {n}.|{n}のことを、もっと知りたいな。|Me, too! Teach me, please.|ぼくも！ 教えてね。
+M 英語でしたいことを言おう。|I want to ～.;I want to ～ in English.|I want to talk about {n} in English.|英語で、{n}の話をしたいです。
+Q What do you want to cook next?|次は、何を料理したい？|I want to learn how to make sushi.|すしの作り方を覚えたいな。
+Q Is it OK to use AI to learn English?|英語を学ぶのに、AI を使ってもいいかな？|Sure! But I want to talk to people, too.|もちろん！ でも、ぼくは人とも話したいな。
+@conj
+K Why do you like {n}?|どうして{n}が好きなの？
+R 理由を言う|Because I love {good}.|{good}が大好きだから。|I see! That's a good reason.|なるほど！ いい理由だね。
+R 気持ちを言う|Because I feel happy when I {do}.|{do}と、うれしい気持ちになるから。|I get it! I feel happy when I cook.|分かるよ！ ぼくは、料理をするとうれしくなるんだ。
+R 分からないと言う|I don't know why, but I love {n}!|理由は分からないけれど、{n}が大好き！|Ha ha! If it's fun, that's all you need!|ははは！ 楽しければ、それで十分だよね！
+M 時間がある時にすることを言おう。|I ～ when I ～.;I like ～ because ～.|I {do} when I have time.|時間がある時に、{st}ます。
+Q What do you do when you're tired?|つかれた時は、何をするの？|When I'm tired, I sit by the lake.|つかれた時は、湖のそばに座るよ。
+Q Do you think AI is fun?|AI はおもしろいと思う？|Yeah, but I think friends are more fun!|うん。でも、友達のほうが楽しいと思うな！
+@ger
+K Do you ever get tired of {ing}?|{n}に、あきることはある？
+R 喜びを言う|Never! {ING} makes me happy.|全然！ {do}と、うれしくなるよ。|I'm glad! Having fun is important.|よかった！ 楽しむのは大切だよね。
+R むずかしさを言う|Sometimes, because {hard} is hard.|時々ね。{hard}がむずかしいから。|I get it. But trying is fun, right?|分かるよ。でも、やってみるのは楽しいよね？
+R 夢中だと言う|No! I can't stop {ing}!|ううん！ {do}のが、やめられないの！|Ha ha! Don't forget to sleep!|ははは！ ねるのも忘れないでね！
+M 楽しいことを言おう。|～ing is the best.;I love ～ing.|{ING} on weekends is the best!|週末に{do}のは、最高です！
+Q Do you like cooking for your family?|家族に料理を作るのは好き？|Yeah! Cooking for them makes me happy.|うん！ 家族に作ると、うれしくなるよ。
+Q Do you like using AI?|AI を使うのは好き？|Yeah! I like asking it funny questions.|うん！ おもしろい質問をするのが好きだよ。
+@svo
+K What makes you happy?|何があると、うれしくなる？
+R 好きなことを言う|{ING} makes me happy.|{do}と、うれしくなるよ。|Nice! You look happy now!|いいね！ 今も、うれしそうだよ！
+R 話すことを言う|Talking about {n} makes me happy.|{n}の話をすると、うれしくなるよ。|Then tell me more!|じゃあ、もっと聞かせて！
+R 友達のことを言う|My friends make me happy.|友達がいると、うれしくなるよ。|Me, too! Friends are the best.|ぼくも！ 友達は最高だよね。
+M してもらったことを言おう。|～ gave me ～.;～ showed me ～.|My friend showed me a cool video about {n}.|友達が、{n}のかっこいい動画を見せてくれました。
+Q What makes you happy?|あなたは、何があるとうれしくなる？|Good food makes me happy!|おいしい食べ物があると、うれしくなるよ！
+Q Can you teach me a recipe?|料理の作り方を、1つ教えてくれる？|Sure! I'll teach you my mom's curry.|いいよ！ 母のカレーを教えてあげるね。
+@tov
+K I want to know more about {n}. Can you help me?|{n}のことを、もっと知りたいな。手伝ってくれる？
+R 見せると言う|Sure! Let me show you a video.|いいよ！ 動画を見せてあげるね。|Thanks! Let me sit down first.|ありがとう！ 先に座らせてね。
+R 楽しんでほしいと言う|Of course! I want you to have fun, too.|もちろん！ あなたにも楽しんでほしいな。|Thanks! You're so kind.|ありがとう！ とても親切だね。
+R 考えると言う|OK! Let me think.|いいよ！ ちょっと考えさせて。|Sure! Take your time.|もちろん！ ゆっくりでいいよ。
+M 誰かに、してほしいことを言おう。|I want ～ to ～.;Let me ～.|I want my friends to like {n}, too.|友達にも、{n}を好きになってほしいです。
+Q What do you want me to try?|あなたは、私に何を試してほしい？|I want you to try my curry!|ぼくのカレーを食べてみてほしいな！
+Q Does your mom ask you to cook?|お母さんに、料理をしてと頼まれるの？|Yes! She asks me to cook on Sundays.|うん！ 日曜日に作ってと頼まれるよ。
+@cmp
+K What's the best thing about {n}?|{n}の、いちばんいい所は何？
+R いちばんを言う|The best thing is {good}.|いちばんは、{good}だよ。|Oh, that sounds nice!|おお、すてきだね！
+R 全部と言う|Everything! {ING} is the best!|全部！ {n}は、最高だよ！|Wow! You really love it!|わあ！ 本当に好きなんだね！
+R おもしろく言う|{ING} is better than cake!|{n}は、ケーキよりもいいよ！|Better than cake? Wow!|ケーキよりも？ すごいね！
+M ほかのこととくらべて言おう。|～ is more fun than ～.;～ is the best.|{ING} is more fun than studying!|{n}は、勉強よりも楽しいです！
+Q Is rugby harder than cooking?|ラグビーは、料理より大変？|Yes! But cooking is as fun as rugby.|うん！ でも、料理もラグビーと同じくらい楽しいよ。
+Q Is AI smarter than us?|AI は、私たちよりかしこいのかな？|Maybe. But my grandpa's jokes are better than AI's!|そうかも。でも、じょうだんは AI より祖父のほうが上だよ！
+@pas
+K I found a cool video about {n}. It was made in Japan!|{n}のかっこいい動画を見つけたよ。日本で作られたんだって！
+R いつ作られたか聞く|Really? When was it made?|本当？ いつ作られたの？|Last year! It was made by a high school student!|去年だよ！ 高校生が作ったんだって！
+R AI かどうか聞く|Cool! Was it made by AI?|いいね！ AI が作ったの？|No! It was made by a real person.|ううん！ 本物の人が作ったんだよ。
+R 名前を聞く|Nice! What's it called?|いいね！ 何という名前の動画？|It's called "My Happy Day."|「My Happy Day」というんだ。
+M 持っている物のことを言おう。|～ was made in ～.;～ is called ～.|My bag was made in Japan. I love it.|私のかばんは、日本で作られました。大好きです。
+Q Is rugby popular in New Zealand?|ニュージーランドでは、ラグビーは人気なの？|Yeah! It's played everywhere.|うん！ どこでもされているよ。
+Q Are you allowed to use AI at school?|学校で、AI を使ってもいいの？|In some classes, yeah. But it's not allowed on tests!|うん、いくつかの授業ではね。でも、テストではだめだよ！
+@pp
+K How long have you liked {n}?|{n}は、いつから好き？
+R 長いと言う|Since I was little!|小さいころから！|Wow! That's a long time.|わあ！ 長いね。
+R 始めたばかりと言う|Not long. I've just started.|最近だよ。始めたばかりなの。|Nice! That's the fun part!|いいね！ 今がいちばん楽しい時だよ！
+R 経験を言う|For three years. I've learned a lot!|3年間だよ。たくさん学んだよ！|Three years? You're an expert!|3年も？ もう、くわしい人だね！
+M したことがあることを言おう。|I've ～ before.;I've never ～.|I've {vp} before.|前に、{vd}ことがあります。
+Q Have you ever been to Japan?|日本に来たことはある？|No, I haven't. But I've always wanted to go!|ううん、ないよ。でも、ずっと行ってみたいと思っているんだ！
+Q Have you ever used AI to study?|勉強に AI を使ったことはある？|Yeah! I've used it to study Japanese.|うん！ 日本語の勉強に使ったことがあるよ。
+@ppc
+K You look happy! What have you been doing?|うれしそうだね！ 何をしていたの？
+R 見ていたと言う|I've been watching videos about {n}.|{n}の動画を、ずっと見ていたの。|Nice! I've been watching videos, too.|いいね！ ぼくも、動画を見ていたよ。
+R 話していたと言う|I've been talking with my friend about {n}.|友達と、ずっと{n}の話をしていたの。|That sounds fun!|楽しそうだね！
+R 笑っていたと言う|I've been laughing at a funny video!|おもしろい動画を見て、ずっと笑っていたの！|Ha ha! Show me later!|ははは！ あとで見せて！
+M 続けていることを言おう。|I've been ～ing for ～.;I've been ～ing since ～.|I've been learning about {n} for two years.|2年間、{n}のことを学んでいます。
+Q What have you been doing today?|あなたは、今日は何をしていたの？|I've been cooking since this morning.|今朝から、ずっと料理をしているよ。
+Q Have you been studying Japanese?|日本語の勉強は続けているの？|Yes! I've been using an AI app, too.|うん！ AI のアプリも使っているよ。
+@ptc
+K What are you excited about these days?|最近、何にわくわくしている？
+R 週末のことを言う|The weekend! I'm so excited!|週末！ すごくわくわくしているよ！|Same! I'm excited about my rugby game.|ぼくも！ ラグビーの試合が楽しみなんだ。
+R 動画のことを言う|A new video made by {star}!|{star}が作った、新しい動画！|Cool! That sounds exciting.|いいね！ わくわくするね。
+R 何もないと言う|Nothing. I'm a little bored.|何もないよ。ちょっとたいくつなんだ。|Oh no! Let's find something exciting!|あらら！ 何かわくわくすることをさがそう！
+M わくわくする時を言おう。|I get excited when ～.;～ is exciting.|I get so excited when I talk about {n}.|{n}の話をすると、すごくわくわくします。
+Q Who's the boy sitting next to you?|となりに座っている男の子は誰？|That's my brother. He wants to say hi!|ぼくの兄弟だよ。あいさつしたいんだって！
+Q Have you seen anything interesting lately?|最近、何かおもしろい物を見た？|Yeah! I saw a video about an AI. It can {ai}. I was surprised!|うん！ AI の動画を見たよ。{ai}ことができるんだ。驚いたよ！
+@rel
+K Do you have any friends who like {n}?|{n}が好きな友達はいる？
+R いると言う|Yes! I have a friend who {does} all the time.|うん！ いつも{do}友達がいるよ。|You're lucky! I want a friend like that.|いいね！ ぼくも、そんな友達がほしいな。
+R さがしていると言う|Not yet. I want a friend who likes {n}.|まだいないの。{n}が好きな友達がほしいな。|There are a lot of people who love {n}!|{n}が大好きな人は、たくさんいるよ！
+R 聞いてくれる人がいると言う|No, but I have a friend who listens to me.|ううん。でも、話を聞いてくれる友達がいるよ。|That's great! Friends who listen are the best.|いいね！ 話を聞いてくれる友達は最高だよね。
+M どんな人が好きかを言おう。|I like people who ～.;I have a friend who ～.|I like people who make me laugh.|私は、笑わせてくれる人が好きです。
+Q Do you have a friend who makes you laugh?|笑わせてくれる友達はいる？|Yes! I have a friend who tells funny jokes.|うん！ おもしろいじょうだんを言う友達がいるよ。
+Q Is there an AI that can {ai}?|{ai}ことができる AI はある？|Yeah, there is! I saw a video that showed it.|うん、あるよ！ それを紹介している動画を見たんだ。
+@indq
+K Can you tell me why you like {n}?|どうして{n}が好きか、教えてくれる？
+R 言葉にできないと言う|I don't know how to say it. I just love {n}!|どう言えばいいか分からないな。とにかく{n}が大好き！|Ha ha! I know what you mean.|ははは！ 言いたいこと、分かるよ。
+R クイズにする|Sure! Do you know what I like best?|いいよ！ いちばん好きな所は、どこだと思う？|Hmm, I don't know what it is. Tell me!|うーん、何か分からないな。教えて！
+R 迷う|I don't know where to start!|どこから話せばいいか、分からない！|Take your time. I want to know!|ゆっくりでいいよ。知りたいな！
+M 答えを言って、相手のことも聞こう。|I want to know what ～.;Do you know ～?|I love {good}. I want to know what you like, too.|私は、{good}が大好きです。あなたが何を好きかも、知りたいです。
+Q Do you know what time it is in Japan?|日本は今、何時か知っている？|I'm not sure. Tell me what time it is!|よく分からないな。何時か教えて！
+Q Do you know how AI works?|AI がどんなしくみで動くか、知っている？|Not really. But I know how to use it!|あまり知らないな。でも、使い方は知っているよ！
+@subj
+K If you had a week off, what would you do?|もし1週間休みがあったら、何をする？
+R 好きなことを言う|I would {do} every day!|毎日、{do}よ！|I knew it! That would be fun.|やっぱり！ 楽しいだろうね。
+R 夢を言う|If I could, I would {v}!|できるなら、{v}よ！|Wow! That would be amazing!|わあ！ それは最高だろうね！
+R 願いを言う|I wish I had a week off!|1週間休みがあったらいいのになあ！|Me, too! I'm so busy.|ぼくも！ すごくいそがしいんだ。
+M もっと時間があったらすることを言おう。|If I had ～, I would ～.;I wish I could ～.|If I had more time, I would {do} more.|もっと時間があったら、もっと{do}のですが。
+Q What would you do if you had a week off?|あなたは、1週間休みがあったら何をする？|I would go to Italy and eat pizza!|イタリアへ行って、ピザを食べるよ！
+Q If AI could cook, would you still cook?|AI が料理できても、あなたは料理をする？|Yes! I would cook because it's fun.|うん！ 楽しいから、料理をするよ。
+@rel2
+K What do you like about {n}?|{n}の、どんな所が好き？
+R 好きな所を言う|What I love is {good}.|大好きなのは、{good}だよ。|I see! I know what you mean.|なるほど！ 言いたいこと、分かるよ。
+R 最近のことを言う|I {vd} last month, which was so fun!|先月、{vd}んだ。それが、すごく楽しかったの！|Nice! That's what I call a good month!|いいね！ それこそ、いい月だね！
+R 友達と話すことを言う|What I love is talking about {n} with my friends!|大好きなのは、友達と{n}の話をすることだよ！|Nice! That's what makes it so fun, right?|いいね！ だから、すごく楽しいんだよね。
+M 次にしたいことを言おう。|What I want to do is ～.;～, which is ～.|What I want to do next is {v}.|私が次にしたいのは、{v}ことです。
+Q What do you like about rugby?|ラグビーの、どんな所が好き？|What I like is playing with my friends.|好きなのは、友達といっしょにできる所だよ。
+Q AI can {ai}, which is cool. What do you think?|AI は{ai}ことができるんだって。すごいよね。どう思う？|Yeah! But what people can do is even cooler.|うん！ でも、人ができることは、もっとすごいよ。
+@reladv
+K Do you remember when you first got into {n}?|{n}を好きになった時のこと、覚えている？
+R 覚えていると言う|Yes! It was when I first {vd}.|うん！ 初めて{vd}時だよ。|Cool! So that's how it started!|いいね！ そうやって始まったんだね！
+R 友達のことを言う|Yeah! My friend showed me a video. That's how I started.|うん！ 友達が動画を見せてくれたの。それがきっかけだよ。|Nice! That's why friends are great.|いいね！ だから、友達って最高なんだよね。
+R 覚えていないと言う|Not really. I've just always loved {n}!|あまり覚えていないな。ずっと前から、{n}が大好きなの！|Ha ha! That's how it goes sometimes!|ははは！ そういうこともあるよね！
+M 「だから」を使って、好きな気持ちを言おう。|～. That's why ～.;I want to go to a place where ～.|{ING} is so fun. That's why I {do} all the time.|{n}は、すごく楽しいです。だから、いつも{te}います。
+Q Is there a place where you can relax?|あなたには、ほっとできる場所がある？|Yeah, the lake. That's where I go to relax.|うん、湖だよ。ほっとしたい時に行く場所なんだ。
+Q Why do you study Japanese?|どうして日本語を勉強しているの？|I love Japanese food. That's why!|日本の食べ物が大好きなんだ。だからだよ！
+@modal2
+K I watched videos about {n} until two in the morning!|夜中の2時まで、{n}の動画を見ていたよ！
+R 心配する|You must be tired!|つかれているでしょう！|A little. I should have gone to bed.|少しね。早くねればよかったよ。
+R 共感する|That must have been fun!|楽しかったでしょう！|It was! But I should have stopped earlier.|うん！ でも、もっと早くやめればよかったよ。
+R おもしろがる|You should have called me!|電話してくれればよかったのに！|Ha ha! You must have been asleep!|ははは！ もう、ねていたでしょう！
+M 「～すればよかった」と思うことを言おう。|I should have ～.;～ must be ～.|I should have {done} last weekend.|この前の週末、{ba}よかったです。
+Q What time did you get up?|何時に起きたの？|At eleven! I should have set an alarm.|11時！ 目覚ましをかければよかったよ。
+Q Some of those videos might have been AI! Did you check?|その動画、AI が作ったのもあったかもしれないよ！ 確かめた？|No! I should have checked.|ううん！ 確かめればよかったな。
+@conj2
+K You're so into {n} that now I'm curious!|あなたが{n}にすごくはまっているから、ぼくも気になってきたよ！
+R 楽しさを言う|{ING} is so fun that I lose track of time!|{n}は、時間を忘れるくらい楽しいの！|I know that feeling!|その気持ち、分かるよ！
+R やめられないと言う|Even though I'm tired, I can't stop!|つかれていても、やめられないの！|Ha ha! Get some sleep, OK?|ははは！ ちゃんと、ねてね。
+R できれば幸せと言う|I'm happy as long as I can {do}!|{do}ことができれば、それだけで幸せなの！|Ha ha! I'm happy as long as I can eat!|ははは！ ぼくは、食べられれば幸せだよ！
+M 「～だけれど」を使って言おう。|Even though ～, I ～.;～ is so ～ that ～.|Even though I'm busy, I still {do} a lot.|いそがしいけれど、それでもよく{st}ます。
+Q What do you do even when you're tired?|つかれていてもすることは、何かある？|I walk Milo even when I'm tired.|つかれていても、Milo の散歩はするよ。
+Q Is it OK to use AI for homework?|宿題に AI を使ってもいいかな？|It's OK as long as you think first.|先に自分で考えるなら、いいと思うよ。

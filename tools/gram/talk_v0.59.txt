@@ -1,13 +1,13 @@
 # 中学校の文法30の「話をつなぐ」（v0.59）。形：@id／T 絵文字|題／K 英|日／R 意図|英|日|Kai英|日（3つ）／M 指示|型;型|例|日／Q 英|日|Kai英|日（2つ）
 @be
 T 🎮|好きな物を紹介する
-K I am a big game fan.|ぼくは、ゲームが大好きなんだ。
-R 共感する|Me, too! I am a game fan.|私も！ ゲームが好きだよ。|Great! We are the same.|いいね！ 同じだね。
-R 興味を示す|Really? That's cool.|本当？ かっこいいね。|Thank you! Games are fun.|ありがとう！ ゲームは楽しいよ。
-R 自分の好みを言う|I am an anime fan.|私は、アニメが好きだよ。|Nice! Anime is great, too.|いいね！ アニメもすばらしいよね。
-M 自分は何のファンか言おう。|I am a ～ fan.;～ is my favorite.|I am a music fan.|私は、音楽が好きです。
-Q Are you good at games?|ゲームは得意？|No, I'm not. But I am a happy fan!|ううん。でも、楽しんでいるよ！
-Q Is your favorite game new?|好きなゲームは新しいの？|No. It is very old.|ううん。とても古いんだ。
+K This is my favorite game. It's so fun!|これ、ぼくのいちばん好きなゲーム。すごく楽しいんだ！
+R 共感する|Wow, it's so cool!|わあ、すごくかっこいい！|Right? It's my number one!|だよね？ ぼくの一番なんだ！
+R 興味を示す|Cool! Is it new?|いいね！ 新しいゲーム？|No, it's old. But it's so good!|ううん、古いよ。でも、すごくいいんだ！
+R 自分の好みを言う|Nice! My favorite is a music game.|いいね！ 私のいちばん好きなのは、音楽のゲーム。|Oh, music games are fun, too!|おお、音楽のゲームも楽しいよね！
+M 好きな物を紹介しよう。|My favorite ～ is ～.;～ is my favorite.|My favorite anime is old, but it's so good.|私のいちばん好きなアニメは古いですが、すごくいいです。
+Q Are you good at games?|ゲームは得意？|No, I'm not. But it's OK! Games are fun.|ううん。でも、いいんだ！ ゲームは楽しいから。
+Q Is it a hard game?|むずかしいゲーム？|A little. But it's so fun!|少しね。でも、すごく楽しいよ！
 T 📰|身近なニュースを話す
 K This is my town's new robot. It is a guide.|これは、ぼくの町の新しいロボットだよ。案内をするんだ。
 R 驚く|Wow! It is so cute.|わあ！ とてもかわいいね。|Yes. It is popular with children.|うん。子どもたちに人気だよ。
@@ -15,7 +15,7 @@ R くわしく聞く|Is it an AI robot?|それは AI のロボット？|Yes, it 
 R 共感する|That's nice. I am happy for your town.|すてきだね。私もうれしいよ。|Thank you. We are happy, too.|ありがとう。ぼくたちもうれしいよ。
 M 自分の町や学校の、好きな物を紹介しよう。|This is ～.;～ is ～ and ～.|This is our library. It is quiet and warm.|これは、私たちの図書館です。静かで、暖かいです。
 Q Is the robot big?|そのロボットは大きいの？|No. It is small and white.|ううん。小さくて白いよ。
-Q Are you a robot fan?|ロボットは好き？|Yes! Robots are my new favorite.|うん！ 最近のお気に入りなんだ。
+Q Is it your friend?|あなたの友達？|Ha ha, yes! It's my new friend.|ははは、そうだよ！ 新しい友達なんだ。
 @gv
 T 🎵|好きなことを話す
 K I listen to anime songs every day.|ぼくは、毎日アニメの歌を聞くよ。

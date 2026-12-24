@@ -1,21 +1,21 @@
 # 好きなもの（v0.60）。@id 絵文字 名前（日|英）。左＝英語、右＝日本語。会話の型は likes_talk.txt
 @fish 🎣 釣り|Fishing
 n fishing|釣り
-do fish|釣りをする
-does fishes|
-did fished|釣りをした
-done fished|
+do go fishing|釣りに行く
+does goes fishing|
+did went fishing|釣りに行った
+done gone fishing|
 ing fishing|釣りをしている
 ing1 fishing|
-te |釣りをして
-st |釣りをし
-ba |釣りをすれば
+te |釣りに行って
+st |釣りに行き
+ba |釣りに行けば
 its fish names|魚の名前
 v catch a big fish|大きな魚を釣る
 vd caught a big fish|大きな魚を釣った
 vp caught a big fish|
-good the quiet time|静かな時間
-star a famous angler|有名な釣り人
+good the peace and quiet|静かでのんびりした時間
+star a fishing YouTuber|釣り系ユーチューバー
 place by the river|川で
 a the sea|海
 b the river|川
@@ -23,12 +23,12 @@ hard waiting|待つこと
 ai find fish in the sea|海の魚を見つける
 @draw 🎨 イラスト|Drawing
 n drawing|イラスト
-do draw pictures|絵をかく
-does draws pictures|
-did drew pictures|絵をかいた
-done drawn pictures|
-ing drawing pictures|絵をかいている
-ing1 drawing a picture|
+do draw|絵をかく
+does draws|
+did drew|絵をかいた
+done drawn|
+ing drawing|絵をかいている
+ing1 drawing|
 te |絵をかいて
 st |絵をかき
 ba |絵をかけば
@@ -37,7 +37,7 @@ v draw a big picture|大きな絵をかく
 vd drew a big picture|大きな絵をかいた
 vp drawn a big picture|
 good choosing the colors|色を選ぶこと
-star a young artist|若いアーティスト
+star a famous artist|有名なアーティスト
 place in my room|部屋で
 a pencils|えんぴつ
 b tablets|タブレット
@@ -59,7 +59,7 @@ v play an old game|昔のゲームをする
 vd played an old game|昔のゲームをした
 vp played an old game|
 good playing with friends|友達とすること
-star a game creator|ゲームクリエイター
+star a famous gamer|有名なゲーマー
 place at home|家で
 a old games|昔のゲーム
 b new games|新しいゲーム
@@ -124,7 +124,7 @@ its recipes|レシピ
 v make a big cake|大きなケーキを作る
 vd made a big cake|大きなケーキを作った
 vp made a big cake|
-good the good smell|いいにおい
+good the smell|におい
 star a famous chef|有名なシェフ
 place in the kitchen|台所で
 a sweet food|あまい物
@@ -133,15 +133,15 @@ hard cutting onions|玉ねぎを切ること
 ai make new recipes|新しいレシピを作る
 @animal 🐾 動物|Animals
 n animals|動物
-do watch animals|動物を見る
-does watches animals|
-did watched animals|動物を見た
-done watched animals|
-ing watching animals|動物を見ている
-ing1 watching animals|
-te |動物を見て
-st |動物を見
-ba |動物を見れば
+do watch animal videos|動物の動画を見る
+does watches animal videos|
+did watched animal videos|動物の動画を見た
+done watched animal videos|
+ing watching animal videos|動物の動画を見ている
+ing1 watching animal videos|
+te |動物の動画を見て
+st |動物の動画を見
+ba |動物の動画を見れば
 its animals|動物
 v see a baby panda|パンダの赤ちゃんを見る
 vd saw a baby panda|パンダの赤ちゃんを見た
@@ -199,21 +199,21 @@ hard understanding all the rules|ルールを全部理解すること
 ai study the players' moves|選手の動きを調べる
 @camp ⛺ キャンプ|Camping
 n camping|キャンプ
-do camp|キャンプをする
-does camps|
-did camped|キャンプをした
-done camped|
+do go camping|キャンプに行く
+does goes camping|
+did went camping|キャンプに行った
+done gone camping|
 ing camping|キャンプをしている
 ing1 camping|
-te |キャンプをして
-st |キャンプをし
-ba |キャンプをすれば
+te |キャンプに行って
+st |キャンプに行き
+ba |キャンプに行けば
 its camping places|キャンプの場所
 v sleep under the stars|星空の下でねる
 vd slept under the stars|星空の下でねた
 vp slept under the stars|
 good the fresh air|きれいな空気
-star a camping guide|キャンプのガイド
+star a camping YouTuber|キャンプ系ユーチューバー
 place in the mountains|山で
 a the mountains|山
 b the lake|湖
@@ -231,18 +231,18 @@ te |本を読んで
 st |本を読み
 ba |本を読めば
 its stories|物語
-v read a long story|長い物語を読む
-vd read a long story|長い物語を読んだ
-vp read a long story|
-good the surprising ending|驚く終わり方
+v read a really long book|すごく長い本を読む
+vd read a really long book|すごく長い本を読んだ
+vp read a really long book|
+good the surprise endings|びっくりする終わり方
 star a famous writer|有名な作家
 place in the library|図書館で
 a funny books|おもしろい本
 b scary books|こわい本
 hard reading long books|長い本を読むこと
-ai read books aloud|本を声に出して読む
-@make 💻 プログラミング|Programming
-n programming|プログラミング
+ai read books out loud|本を声に出して読む
+@make 💻 プログラミング|Coding
+n coding|プログラミング
 do make apps|アプリを作る
 does makes apps|
 did made apps|アプリを作った
@@ -257,7 +257,7 @@ v make a small game|小さなゲームを作る
 vd made a small game|小さなゲームを作った
 vp made a small game|
 good solving problems|問題を解くこと
-star a young engineer|若いエンジニア
+star an app developer|アプリの開発者
 place at school|学校で
 a making games|ゲームを作ること
 b making useful apps|便利なアプリを作ること
@@ -287,21 +287,21 @@ hard waiting for the best light|いちばんいい光を待つこと
 ai make old photos clear|古い写真をきれいにする
 @trip 🧳 旅行・おでかけ|Traveling
 n traveling|旅行
-do visit different places|いろいろな場所へ行く
-does visits different places|
-did visited different places|いろいろな場所へ行った
-done visited different places|
-ing visiting different places|いろいろな場所へ行っている
-ing1 looking at travel photos|旅行の写真を見ている
-te |いろいろな場所へ行って
-st |いろいろな場所へ行き
-ba |いろいろな場所へ行けば
+do go somewhere new|新しい場所へ行く
+does goes somewhere new|
+did went somewhere new|新しい場所へ行った
+done gone somewhere new|
+ing going somewhere new|新しい場所へ行っている
+ing1 going somewhere new|
+te |新しい場所へ行って
+st |新しい場所へ行き
+ba |新しい場所へ行けば
 its beautiful places|きれいな場所
 v visit an old town|古い町へ行く
 vd visited an old town|古い町へ行った
 vp visited an old town|
 good the local food|その土地の食べ物
-star a travel writer|旅行の作家
+star a travel YouTuber|旅行系ユーチューバー
 place near my town|町の近くで
 a the sea|海
 b the mountains|山
