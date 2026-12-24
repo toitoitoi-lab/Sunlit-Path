@@ -176,7 +176,9 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.6.2";
+var VERSION="v0.6.3";
+/* 印（school／share）は、中で開いている Sunlit Path のものを出す */
+var EDITION="share";try{if(parent!==window&&parent.EDITION)EDITION=parent.EDITION;}catch(e){}
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
 var WEB=/^https?:/.test(String(location.protocol));
 var KEY="sunlit_quest_01";
@@ -725,7 +727,7 @@ function epsCard(){var pick=!!S.av&&epOpen(2),sn=selEp();
   '<div class="dim">'+J("{数字|すうじ}は、{言|い}えた{文|ぶん}の{数|かず}です。")+'</div><div class="dim">'+J("{話|はなし}は、「{文法|ぶんぽう}を{順|じゅん}に{学|まな}ぶ」のステップ 1〜9 と{同|おな}じ{順番|じゅんばん}で{進|すす}みます。")+'</div></div>';}
 function vTitle(){var sn=selEp(),E=epd(sn).d,goT=epOpen(2)?J("{第|だい}"+sn+"{話|わ}")+'：'+J((sn===1&&!tchOn())||epStarted(sn)?"{続|つづ}きから":"はじめる"):J("{続|つづ}きから");
  var go=(S.av?'<button class="b go" data-a="cont">▶ '+goT+'</button>'+(tchOn()?"":'<button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>')+'<button class="b" data-a="go" data-v="world">🗺 '+J("{世界|せかい}の{地図|ちず}")+'</button>'+'<button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>');
- return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div><span class="logo">Sunlit Quest</span><span class="ver">'+VERSION+'</span></div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
+ return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div><span class="logo">Sunlit Quest</span><span class="ver">'+VERSION+' '+EDITION+'</span></div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
  '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360" role="img" aria-label="'+(S.av?h(S.name||"自分のキャラクター")+"と Kai":"Kai")+'の絵"></canvas><div class="cap"><span class="tag">EPISODE '+E.no+'</span>'+h(E.title)+' ― '+J(E.ja)+(S.av&&S.name?'<br>★ '+h(S.name)+J("の{冒険|ぼうけん}"):"")+'</div></div></div>'+
  '<div class="row ttgo" style="justify-content:center">'+go+'</div>'+
  (WEB&&!EMB?'<p style="text-align:center"><a href="./" style="color:var(--acc2)">◀ Sunlit Path '+J("にもどる")+'</a></p>':"")+
@@ -2409,7 +2411,7 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"){S
 load();S.scr="title";
 if(!String(S.name||"").trim()){var n0=spNick();if(n0){S.name=n0;store();}}
 applyLook();
-try{if(EMB){var ob=parent.document.getElementById("questOv"),os=ob&&ob.querySelector("span");if(os)os.textContent="Sunlit Quest "+VERSION;}}catch(e){}
+try{if(EMB){var ob=parent.document.getElementById("questOv"),os=ob&&ob.querySelector("span");if(os)os.textContent="Sunlit Quest "+VERSION+" "+EDITION;}}catch(e){}
 window.__SQ={W:W,wkUse:wkUse,rvDue:rvDue,RVQ:RVQ,rvKeyOf:rvKeyOf,SHARD:SHARD,shN:shN,adEv:adEv,adRoute:adRoute,scFx:scFx,ck:ck,FIELD:FIELD,wkFree:wkFree,wkPath:wkPath,wkEnts:wkEnts,wkGoals:wkGoals,drawSide:drawSide,wkInit:wkInit,inkImage:inkImage,fixOcr:fixOcr,photoForOcr:photoForOcr,get S(){return S;},T:T,EP1:EP1,EP2:EP2,EPD:EPD,scn:scn,mePos:mePos,epOpen:epOpen,epSwitch:epSwitch,load:load,gateMsg:gateMsg,tchOn:tchOn,ACT:ACT,render:render,norm:norm,drawAv:drawAv,NPC:NPC};
 render();
 try{if(document.fonts&&document.fonts.load)document.fonts.load("700 24px Andika").then(function(){if(S.scr==="walk")wkFit();});}catch(e){}

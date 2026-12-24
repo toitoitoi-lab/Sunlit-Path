@@ -89,7 +89,9 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.5";
+var VERSION="v0.5.1";
+/* 印（school／share）は、中で開いている Sunlit Path のものを出す */
+var EDITION="share";try{if(parent!==window&&parent.EDITION)EDITION=parent.EDITION;}catch(e){}
 var KEY="sunlit_sounds_01";
 function $(s){return document.querySelector(s);}
 function h(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -521,7 +523,7 @@ resetT();
 var RATES=[0.5,0.6,0.7,0.85,1,1.1],FSS=[[0.9,"小"],[1,"中"],[1.15,"大"],[1.3,"特大"]];
 function bar(title,back){var fi=0;FSS.forEach(function(x,i){if(Math.abs(x[0]-S.fs)<0.01)fi=i;});var dn="漢字";DISP.forEach(function(x){if(x[0]===S.disp)dn=x[1];});
  return '<div class="bar"><div class="r">'+(back?'<button class="b sm" data-a="home">◀ '+J("{音|おと}をえらぶ")+'</button>':'<span class="b sm" style="border:0;background:none" aria-hidden="true">🔤</span>')+
-  '<span class="ttl'+(back?" ltr":"")+'" style="'+(back?"text-align:center;font-size:26px":"")+'">'+title+'</span><button class="b sm" data-a="set" aria-label="設定">⚙</button></div>'+
+  '<span class="ttl'+(back?" ltr":"")+'" style="'+(back?"text-align:center;font-size:26px":"")+'">'+title+(EMB?"":'<small style="font-size:13px;font-weight:400;opacity:.85;margin-left:.5em;font-family:inherit">'+VERSION+' '+EDITION+'</small>')+'</span><button class="b sm" data-a="set" aria-label="設定">⚙</button></div>'+
   '<div class="r" style="margin-top:6px"><span class="dim">'+J("{速|はや}さ")+'</span><button class="b sm" data-a="rdn" aria-label="読み上げを遅く">−</button><span class="dim" style="min-width:2.6em;text-align:center">×'+S.rate.toFixed(2)+'</span><button class="b sm" data-a="rup" aria-label="読み上げを速く">＋</button>'+
   '<button class="b sm" data-a="fs">'+J("{文字|もじ}")+'：'+FSS[fi][1]+'</button><button class="b sm" data-a="disp">'+dn+'</button></div>'+
   (back?stepsBar():"")+'</div>';}
@@ -768,6 +770,7 @@ var rzT=null;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=s
 load();applyLook();if(S.scr==="sound"&&!unlocked(S.id))S.scr="home";render();
 loadCfg();
 try{if(document.fonts&&document.fonts.load)document.fonts.load("400 40px Andika").then(function(){PTC={};render();});}catch(e){}
+try{if(EMB){var ob=parent.document.getElementById("questOv"),os=ob&&ob.querySelector("span");if(os)os.textContent="Sunlit Sounds "+VERSION+" "+EDITION;}}catch(e){}
 window.__SS={CFG:CFG,get EMB(){return EMB;},unlocked:unlocked,get S(){return S;},get T(){return T;},ORDER:ORDER,READ:READ,WRITE:WRITE,LISTEN:LISTEN,STROKES:STROKES,render:render,ACT:ACT,learned:learned,hasStep:hasStep,traceScore:traceScore,strokePts:strokePts,allDone:allDone,VERSION:VERSION,letters:letters,graphs:graphs,sndOf:sndOf,lab:lab,CLIP:CLIP,CLB:CLB,PH:PH,phDur:phDur,playPh:playPh,phKey:phKey,tiles:tiles,GROUPS:GROUPS};
 </script>
 </body>
