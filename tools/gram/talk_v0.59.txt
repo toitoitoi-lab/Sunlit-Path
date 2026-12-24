@@ -1,0 +1,511 @@
+# 中学校の文法30の「話をつなぐ」（v0.59）。形：@id／T 絵文字|題／K 英|日／R 意図|英|日|Kai英|日（3つ）／M 指示|型;型|例|日／Q 英|日|Kai英|日（2つ）
+@be
+T 🎮|好きな物を紹介する
+K I am a big game fan.|ぼくは、ゲームが大好きなんだ。
+R 共感する|Me, too! I am a game fan.|私も！ ゲームが好きだよ。|Great! We are the same.|いいね！ 同じだね。
+R 興味を示す|Really? That's cool.|本当？ かっこいいね。|Thank you! Games are fun.|ありがとう！ ゲームは楽しいよ。
+R 自分の好みを言う|I am an anime fan.|私は、アニメが好きだよ。|Nice! Anime is great, too.|いいね！ アニメもすばらしいよね。
+M 自分は何のファンか言おう。|I am a ～ fan.;～ is my favorite.|I am a music fan.|私は、音楽が好きです。
+Q Are you good at games?|ゲームは得意？|No, I'm not. But I am a happy fan!|ううん。でも、楽しんでいるよ！
+Q Is your favorite game new?|好きなゲームは新しいの？|No. It is very old.|ううん。とても古いんだ。
+T 📰|身近なニュースを話す
+K This is my town's new robot. It is a guide.|これは、ぼくの町の新しいロボットだよ。案内をするんだ。
+R 驚く|Wow! It is so cute.|わあ！ とてもかわいいね。|Yes. It is popular with children.|うん。子どもたちに人気だよ。
+R くわしく聞く|Is it an AI robot?|それは AI のロボット？|Yes, it is. It is smart.|うん、そうだよ。かしこいんだ。
+R 共感する|That's nice. I am happy for your town.|すてきだね。私もうれしいよ。|Thank you. We are happy, too.|ありがとう。ぼくたちもうれしいよ。
+M 自分の町や学校の、好きな物を紹介しよう。|This is ～.;～ is ～ and ～.|This is our library. It is quiet and warm.|これは、私たちの図書館です。静かで、暖かいです。
+Q Is the robot big?|そのロボットは大きいの？|No. It is small and white.|ううん。小さくて白いよ。
+Q Are you a robot fan?|ロボットは好き？|Yes! Robots are my new favorite.|うん！ 最近のお気に入りなんだ。
+@gv
+T 🎵|好きなことを話す
+K I listen to anime songs every day.|ぼくは、毎日アニメの歌を聞くよ。
+R 共感する|Me, too! I love anime songs.|私も！ アニメの歌が大好き。|Really? I sing them, too.|本当？ ぼくは歌うこともあるよ。
+R くわしく聞く|Do you sing them, too?|歌うこともあるの？|Yes, I do. I sing in the kitchen.|うん。台所で歌うよ。
+R 自分の好みを言う|I see. I like game music.|そうなんだ。私は、ゲームの音楽が好き。|Oh, I like it, too!|おお、ぼくも好きだよ！
+M 好きで、いつもしていることを言おう。|I like ～.;I ～ every day.|I like manga. I read it every day.|私は、マンガが好きです。毎日読みます。
+Q Do you play the guitar?|ギターはひくの？|No, I don't. But I want one.|ううん。でも、1本ほしいな。
+Q Do you watch anime, too?|アニメも見るの？|Yes. I watch it on Sundays.|うん。日曜日に見るよ。
+T 🤖|AI との付き合い方を話す
+K I talk to an AI in English and Japanese.|ぼくは、AI と英語と日本語で話すよ。
+R 驚く|Wow! You speak Japanese!|わあ！ 日本語を話すんだね！|Only a little. I study every day.|少しだけだよ。毎日勉強しているんだ。
+R くわしく聞く|Do you like it?|それは好き？|Yes. But I talk to my friends, too.|うん。でも、友達とも話すよ。
+R 自分のことを言う|I see. I talk to my teacher.|そうなんだ。私は、先生と話すよ。|That's a good way, too.|それも、いいやり方だね。
+M AI やスマホを使って、していることを言おう。|I use ～.;I don't use ～.|I use my phone. I watch videos.|私は、スマホを使います。動画を見ます。
+Q Do you use AI at school?|AI は、学校でも使うの？|Yes. We use it in science class.|うん。理科の授業で使うよ。
+Q Do you read the news?|ニュースは読む？|Yes. I read it at breakfast.|うん。朝ご飯の時に読むよ。
+@wh
+T 🎬|好きな作品をたずね合う
+K What is your favorite anime?|好きなアニメは何？
+R 自分の好みを言う|My favorite is an old robot anime.|いちばん好きなのは、昔のロボットアニメだよ。|Cool! I like robots, too.|かっこいい！ ぼくもロボットが好きだよ。
+R 聞き返す|Good question! What is your favorite?|いい質問！ あなたの好きなのは？|I like an anime about cooking.|料理のアニメが好きだよ。
+R 確かめる|My favorite? Why do you ask?|好きなアニメ？ どうして聞くの？|I want a new anime!|新しいアニメをさがしているんだ！
+M 好きな作品と、主人公を紹介しよう。|My favorite is ～.;The hero is ～.|My favorite is a sports anime. The hero is very kind.|いちばん好きなのは、スポーツのアニメです。主人公は、とてもやさしいです。
+Q Who is your favorite character?|好きなキャラクターは誰？|I like the old cook in my favorite anime. He is funny.|好きなアニメの、料理人のおじいさんだよ。おもしろいんだ。
+Q When do you watch anime?|アニメは、いつ見るの？|I watch it on Sunday night.|日曜の夜に見るよ。
+T 📰|ニュースをたずねる
+K I have big news today!|今日は、大きなニュースがあるよ！
+R くわしく聞く|What is it?|何？|Our town has a new game shop!|町に、新しいゲームの店があるんだ！
+R 共感する|Oh, you look happy! What is the news?|わあ、うれしそう！ 何のニュース？|We have a new game shop in our town!|町に、新しいゲームの店ができたんだ！
+R 予想する|Is it about rugby?|ラグビーのこと？|No. It's about a new game shop!|ううん。新しいゲームの店のことだよ！
+M 自分の「うれしいニュース」を1つ言おう。|I have good news. ～.;～ is ～ now.|I have good news. My favorite manga is back.|いいニュースがあります。好きなマンガが、また始まりました。
+Q Where is the shop?|その店は、どこにあるの？|It is near the lake.|湖の近くだよ。
+Q How do you go there?|そこへは、どうやって行くの？|I go there by bike.|自転車で行くよ。
+@imp
+T 🎧|おすすめを伝える
+K Listen to this song! It's my favorite.|この歌を聞いて！ ぼくのお気に入りなんだ。
+R 共感する|I love it! Play it again, please.|すごくいい！ もう一度かけて。|OK! Let's listen together.|いいよ！ いっしょに聞こう。
+R くわしく聞く|Nice! Tell me the title, please.|いいね！ 曲の名前を教えて。|Sure. Look at the screen.|いいよ。画面を見て。
+R 自分の好みを言う|It's good. Now listen to my favorite.|いいね。今度は、私のお気に入りを聞いて。|Yes, please! I like new songs.|うん、お願い！ 新しい歌が好きなんだ。
+M 好きな物を、すすめよう。|Watch ～.;Try ～. It's ～.|Try this game. It's so fun.|このゲームをしてみて。とても楽しいよ。
+Q Tell me about the singer of your song, please.|あなたの歌の歌手のことを教えて。|She is from my town. She is kind.|ぼくの町の出身なんだ。やさしい人だよ。
+Q Let's sing your song together. Are you ready?|あなたの歌を、いっしょに歌おう。いい？|Yes! Don't laugh at me!|うん！ 笑わないでね！
+T 🔐|ネットの安全を話す
+K Look. This message says, "Click here."|見て。「ここを押して」というメッセージが来たよ。
+R 心配する|Wait! Don't click it.|待って！ 押さないで。|OK. Thank you!|分かった。ありがとう！
+R 提案する|Let's ask a teacher.|先生に聞こう。|Good idea. Let's do that.|いい考えだね。そうしよう。
+R くわしく聞く|Show me the message, please.|そのメッセージを見せて。|Here. The name is strange.|はい。名前が変なんだ。
+M ネットやスマホの、安全な使い方を1つ言おう。|Don't ～.;Please ～.|Don't show your password.|パスワードを見せないで。
+Q What do you do with strange messages?|変なメッセージは、どうするの？|I don't answer them. I tell my mother.|返事はしないよ。母に話すんだ。
+Q Tell me your phone rule, please.|スマホのルールを教えて。|No phone at dinner. That's our rule.|夕食の時はスマホなし。それがルールだよ。
+@pron
+T 🦸|好きなキャラクターを紹介する
+K Look at this girl. She is my favorite character.|この女の子を見て。ぼくの好きなキャラクターだよ。
+R 共感する|I like her, too!|私も、彼女が好き！|Really? Her smile is great.|本当？ 笑顔がいいよね。
+R くわしく聞く|What is her name?|彼女の名前は？|Her name is Mina. She is a pilot.|名前はミナ。パイロットなんだ。
+R 自分の好みを言う|She is cool. I like her robot.|かっこいいね。私は、彼女のロボットが好き。|Yes! Its name is Bolt.|うん！ 名前はボルトだよ。
+M 好きなキャラクターや人を紹介しよう。|He / She is ～. I like his / her ～.;I like them. They are ～.|He is a singer. I like his voice.|彼は歌手です。彼の声が好きです。
+Q Who are her friends?|彼女の友達は誰？|Two boys. She helps them.|2人の男の子だよ。彼女が2人を助けるんだ。
+Q Is that book yours?|その本は、あなたの？|No. It's my friend's. I like his books.|ううん。友達のだよ。彼の本が好きなんだ。
+T 🐾|身近な話題から広げる
+K This is a news photo of a dog. It works at a hospital.|これは、犬のニュースの写真だよ。病院で働いているんだ。
+R 共感する|It is so cute. I love it.|とてもかわいい。大好き。|Me, too. Its eyes are kind.|ぼくも。目がやさしいよね。
+R くわしく聞く|Do people like it?|みんな、その犬が好きなの？|Yes. They are happy with it.|うん。いっしょにいると、うれしそうだよ。
+R 自分の考えを言う|It helps people there. That's great.|病院の人たちの助けになっているんだね。すばらしい。|I think so, too.|ぼくも、そう思うよ。
+M 好きな動物や、友達のことを紹介しよう。|My ～ is ～. I like its ～.;We ～ together. I like them.|My cat is white. I like its ears.|私のねこは白いです。耳が好きです。
+Q Do you walk your dog Milo with your family?|犬の Milo の散歩は、家族といっしょ？|Yes. My grandfather comes with us.|うん。祖父が、ぼくたちといっしょに来るよ。
+Q Does Milo like you?|Milo は、あなたが好き？|Yes! He is my best friend.|うん！ いちばんの友達だよ。
+@he3
+T 🎤|好きな人のことを話す
+K My favorite singer lives in a small town. She sings in English.|ぼくの好きな歌手は、小さな町に住んでいるんだ。英語で歌うよ。
+R くわしく聞く|Does she write songs, too?|彼女は、歌も作るの？|Yes. She writes songs at night.|うん。夜に歌を作るんだ。
+R 驚く|Really? She doesn't live in a big city!|本当？ 大きな町に住んでいないんだね！|No. She loves the sea.|うん。海が大好きなんだ。
+R 自分の好みを言う|Nice. My favorite singer sings in Japanese.|いいね。私の好きな歌手は、日本語で歌うよ。|Cool! I love Japanese songs.|かっこいい！ 日本の歌は大好きだよ。
+M 好きな人やキャラクターが、することを言おう。|He / She ～s.;～ doesn't ～.|He plays the hero. He sings, too.|彼は主人公を演じます。歌も歌います。
+Q Does your favorite singer play the piano?|あなたの好きな歌手は、ピアノをひくの？|No. She plays the guitar.|ううん。ギターをひくよ。
+Q What does your favorite singer like?|あなたの好きな歌手は、何が好き？|She likes cats and tea.|ねこと紅茶が好きなんだ。
+T 🤖|AI・家族の話をする
+K My grandfather talks to an AI every morning.|祖父は、毎朝 AI と話すんだ。
+R 共感する|That's nice. He enjoys it.|すてきだね。楽しんでいるんだね。|Yes. He laughs a lot.|うん。よく笑うよ。
+R くわしく聞く|What does he say to it?|何を話すの？|He asks about the weather and rugby.|天気とラグビーのことを聞くんだ。
+R 自分の家族や友達のことを言う|My friend uses AI, too.|私の友達も、AI を使うよ。|What does your friend do with it?|友達は、AI で何をするの？
+M 家族や友達、先生がすることを言おう。|My ～ uses ～.;My ～ likes ～.|My friend draws pictures. She uses a tablet.|友達は、絵をかきます。タブレットを使います。
+Q Does your grandfather use a phone, too?|おじいさんは、スマホも使うの？|Yes. He sends me funny photos.|うん。おもしろい写真を送ってくれるよ。
+Q Does the AI know Milo's name?|その AI は、Milo の名前を知っているの？|Yes! It says, "Hi, Milo!"|うん！「やあ、Milo！」と言うよ。
+@noun
+T 🃏|集めている物を話す
+K I have fifty game cards.|ぼくは、ゲームのカードを50枚持っているよ。
+R 驚く|Fifty cards? That's a lot!|50枚？ 多いね！|My friend has two hundred cards!|友達は200枚持っているよ！
+R くわしく聞く|How many strong cards do you have?|強いカードは、何枚持っているの？|I have only three strong cards.|強いのは、3枚だけなんだ。
+R 自分の好みを言う|Nice. I have some key rings.|いいね。私は、キーホルダーをいくつか持っているよ。|I like key rings, too.|キーホルダーも好きだよ。
+M 集めている物や、持っている物の数を言おう。|I have ～ ～s.;I have some ～s.|I have ten manga books.|私は、マンガを10冊持っています。
+Q How many games do you have?|ゲームは、いくつ持っているの？|I have six games. Two are old.|6つだよ。2つは古いんだ。
+Q Do you have any pictures of your cards?|カードの写真はある？|Yes. I have some on my phone.|うん。スマホに何枚かあるよ。
+T 📰|数でニュースを話す
+K The news says our town has 500 cats!|ニュースによると、ぼくの町には、ねこが500ぴきいるんだって！
+R 驚く|Wow, 500 cats!|わあ、500ぴきも！|Yes. I see many cats near the lake.|うん。湖の近くで、たくさん見るよ。
+R くわしく聞く|How many people live there?|町には、何人住んでいるの？|About three thousand people.|3000人くらいだよ。
+R 共感する|I love cats. I'm happy to hear that.|ねこが大好き。それを聞いて、うれしいな。|Thank you! They are so cute.|ありがとう！ とてもかわいいんだ。
+M 数を入れて、身の回りのことを話そう。|I see many ～s.;My school has ～ ～s.|My school has two big trees.|私の学校には、大きな木が2本あります。
+Q Do you have any cats?|ねこは飼っているの？|No. I have one dog, Milo.|ううん。犬の Milo が1ぴきいるよ。
+Q How much water do the cats drink?|ねこは、水をどのくらい飲むの？|Just a little, I think.|少しだけだと思うよ。
+@which
+T 🎨|好みをたずね合う
+K Which do you like, anime or manga?|アニメとマンガと、どちらが好き？
+R 自分の好みを言う|I like manga. It's quiet.|マンガが好き。静かに読めるから。|I see. Quiet time is good.|なるほど。静かな時間はいいよね。
+R 迷う|Hmm, I like both!|うーん、両方好き！|Me, too! I can't choose.|ぼくも！ 選べないよね。
+R 聞き返す|I like anime. Which do you like?|アニメが好き。あなたはどちら？|I like anime, too. The music is great.|ぼくもアニメ。音楽がすばらしいんだ。
+M 2つから選んで、好みを言おう。|I like ～.;I like the ～ one.|I like games. I like the old ones.|私は、ゲームが好きです。昔のゲームが好きです。
+Q Whose songs do you like?|誰の歌が好き？|I like my friend's songs. She is a singer.|友達の歌が好き。彼女は歌手なんだ。
+Q Is your favorite anime old or new?|好きなアニメは昔の？ 新しいの？|It's old, but it's great.|昔のだけれど、すばらしいよ。
+T 🤖|AI の絵を見くらべる
+K Look at these two pictures. Which one is by AI?|この2枚の絵を見て。AI がかいたのは、どちら？
+R 予想する|The blue one? I'm not sure.|青いほう？ 自信はないけれど。|Yes! You are right.|うん！ 正解。
+R くわしく聞く|Whose picture is the red one?|赤いほうは、誰の絵？|It's my friend's. The blue one is by AI.|友達のだよ。青いほうが AI なんだ。
+R 自分の好みを言う|I like the red one. It's warm.|赤いほうが好き。温かい感じがする。|It's my friend's! I'm happy to hear that.|それは友達の絵だよ！ そう言ってくれて、うれしいな。
+M どちらが好きか、感想も言おう。|I like the ～ one. It's ～.;～ or ～? I like ～.|I like the small one. It's cute.|私は、小さいほうが好きです。かわいいです。
+Q Which picture do you like?|あなたは、どちらの絵が好き？|I like my friend's. It's from her heart.|友達の絵だよ。心がこもっているから。
+Q Is it OK to use AI pictures or not?|AI の絵は、使ってもいい？ だめ？|Ask first. That's my rule.|まず聞くこと。それが、ぼくのルールだよ。
+@past1
+T 🎬|見た物の感想を話す
+K I watched a great movie yesterday.|きのう、すばらしい映画を見たよ。
+R 共感する|Nice! I love movies.|いいね！ 映画、大好き。|Me, too. I cried at the end.|ぼくも。最後に泣いたよ。
+R くわしく聞く|What was it about?|何についての映画？|It was about a small robot.|小さなロボットの話だったよ。
+R 自分のことを言う|I played games yesterday.|私は、きのうゲームをしたよ。|Good! What game?|いいね！ 何のゲーム？
+M きのうや週末にしたことと、感想を言おう。|I ～ed ～. It was ～.;I went to ～.|I watched anime. It was really funny.|アニメを見ました。とてもおもしろかったです。
+Q Was the movie sad or funny?|その映画は、悲しい話？ おもしろい話？|It was sad, but I liked it.|悲しかったけれど、好きだったよ。
+Q Who was with you?|誰といっしょだったの？|My mother was with me. We cried together.|母といっしょだったよ。2人で泣いたんだ。
+T 📰|最近のニュースを話す
+K I read some good news this morning.|今朝、いいニュースを読んだよ。
+R くわしく聞く|What was it?|どんなニュース？|A lost dog came home after a month.|迷子の犬が、1か月ぶりに家に帰ったんだ。
+R 共感する|I like good news. Tell me!|いいニュースは好き。教えて！|A lost dog walked home. It was so happy!|迷子の犬が、歩いて帰ったんだ。とてもうれしそうだったよ！
+R 自分のことを言う|I saw bad news. I was sad.|私は、悪いニュースを見て、悲しかったよ。|I'm sorry to hear that. In my news, a lost dog came home!|それは悲しかったね。ぼくのは、迷子の犬が家に帰ったニュースだよ！
+M 最近見たり聞いたりしたことを言おう。|I saw ～.;I heard ～. I was ～.|I saw a video of a baby panda. I was happy.|パンダの赤ちゃんの動画を見ました。うれしかったです。
+Q Where was the dog?|その犬は、どこにいたの？|It was in the next town.|となりの町にいたんだ。
+Q Was the family happy?|家族は喜んだ？|Yes. They had a party!|うん。パーティーをしたんだって！
+@can
+T 🎮|できることを話す
+K I can draw my favorite characters.|ぼくは、好きなキャラクターをかけるよ。
+R ほめる|That's great! You can draw!|すごい！ 絵がかけるんだね！|Thanks. I can't draw hands well.|ありがとう。手は、うまくかけないんだ。
+R くわしく聞く|Can you draw animals, too?|動物もかけるの？|Yes, I can. I draw Milo every week.|うん。毎週 Milo をかくよ。
+R 自分のことを言う|I can't draw, but I can sing.|私は絵はかけないけれど、歌えるよ。|Cool! We can make a video together.|いいね！ いっしょに動画を作れるね。
+M できることと、できないことを言おう。|I can ～.;I can't ～, but I can ～.|I can't play the guitar, but I can sing.|ギターはひけないけれど、歌えます。
+Q Can I see your picture?|絵を見てもいい？|Sure! Here is my best one.|もちろん！ これが、いちばんよくかけた絵だよ。
+Q Can you teach me drawing?|絵を教えてくれる？|Yes! We can start with a cat.|うん！ ねこから始めよう。
+T 🤖|AI にできることを話す
+K This AI can make a song in one minute.|この AI は、1分で歌を作れるよ。
+R 驚く|Really? I can't believe it!|本当？ 信じられない！|I was surprised, too.|ぼくも驚いたよ。
+R くわしく聞く|Can it sing, too?|歌うこともできるの？|Yes, it can. The voice is nice.|うん。声もいいんだ。
+R 自分の考えを言う|People can make songs from the heart.|人は、心のこもった歌を作れるよ。|That's true. AI doesn't feel things like us.|たしかに。AI は、ぼくたちのようには感じないからね。
+M 人にできること、AI にできることを言おう。|AI can ～.;AI can't ～.|AI can answer fast, but it can't hug me.|AI は速く答えられますが、私をだきしめることはできません。
+Q Can you make songs?|あなたは歌を作れる？|No, but I can make good curry!|ううん。でも、おいしいカレーを作れるよ！
+Q Can AI cook dinner?|AI は夕食を作れる？|Not yet. But it can find recipes.|まだだね。でも、作り方は見つけられるよ。
+@prog
+T 🎧|今していることを話す
+K I'm watching anime with Milo now.|今、Milo とアニメを見ているよ。
+R 共感する|Oh, I'm watching anime, too!|わあ、私もアニメを見ているよ！|Really? We are doing the same thing!|本当？ 同じことをしているね！
+R くわしく聞く|What are you watching?|何を見ているの？|I'm watching a cooking anime. I'm hungry!|料理のアニメだよ。おなかがすいた！
+R おもしろがる|Is Milo watching, too?|Milo も見ているの？|No. He is sleeping on my feet.|ううん。ぼくの足の上でねているよ。
+M 今していることや、最近していることを言おう。|I'm ～ing now.;I'm ～ing these days.|I'm reading a new manga these days.|最近、新しいマンガを読んでいます。
+Q Are you eating something?|何か食べているの？|Yes. I'm eating popcorn.|うん。ポップコーンを食べているよ。
+Q What are the characters doing now?|キャラクターは、今、何をしているの？|They are making a big cake.|大きなケーキを作っているところだよ。
+T 📰|今のニュースを話す
+K People are building a robot cafe in our town.|ぼくの町で、ロボットのカフェを作っているよ。
+R 興味を示す|Wow! I want to see it.|わあ！ 見てみたい。|Me, too. Everyone is waiting for it.|ぼくも。みんな、待っているよ。
+R くわしく聞く|Are robots building it?|ロボットが作っているの？|No. My uncle is working there!|ううん。おじが働いているんだ！
+R 自分の考えを言う|The world is changing so fast.|世界は、とても速く変わっているね。|Yes. We are living in a new age.|うん。新しい時代に生きているね。
+M 町や学校で、今起きていることを言おう。|People are ～ing ～.;My friend is ～ing.|My friend is making a video for the school festival.|友達は、文化祭の動画を作っています。
+Q Are you doing anything for the cafe?|カフェのために、何かしているの？|Yes. I'm thinking of a menu for fun!|うん。遊びで、メニューを考えているよ！
+Q Is it raining there now?|そちらは、今、雨？|No. The sun is shining on the lake.|ううん。湖に日が当たっているよ。
+@modal
+T 🎮|予定と気持ちを話す
+K A new game will come out tomorrow!|明日、新しいゲームが出るんだ！
+R 共感する|You must be excited!|わくわくしているよね！|I am! I can't wait.|うん！ 待ちきれないよ。
+R くわしく聞く|Are you going to play it all day?|1日中するの？|No. I'm going to help my mother first.|ううん。先に、母の手伝いをするよ。
+R 提案する|You should sleep well tonight.|今夜は、よくねたほうがいいよ。|You're right. I'll go to bed early.|そうだね。早く寝るよ。
+M 楽しみにしている予定を言おう。|I'm going to ～.;I will ～.|I'm going to watch a movie this weekend.|この週末、映画を見る予定です。
+Q Could you tell me about the game?|そのゲームのことを教えてくれる？|Sure. You have to build a town.|いいよ。町を作るゲームなんだ。
+Q May I play it with you?|いっしょにしてもいい？|Of course! It will be fun.|もちろん！ きっと楽しいよ。
+T 🤖|AI の使い方を考える
+K Should we use AI for homework?|宿題に AI を使ったほうがいいのかな？
+R 自分の考えを言う|We should think first.|まず、自分で考えたほうがいいよ。|I agree. Then we can ask AI.|賛成。そのあと、AI に聞けるよね。
+R 条件を付けて言う|We can use it, but we must check the answers.|使ってもいいけれど、答えを確かめないとね。|Yes. AI can make mistakes.|うん。AI もまちがえるからね。
+R 聞き返す|I'm not sure. What will you do?|分からないな。あなたはどうする？|I'll ask my teacher first.|まず、先生に聞くよ。
+M AI やスマホの使い方について、考えを言おう。|We should ～.;We must not ～.|We should ask a teacher first.|まず、先生に聞いたほうがいいです。
+Q Do you have to write long reports?|長いレポートを書かないといけないの？|Yes. I have to write one this week.|うん。今週、1つ書かないといけないんだ。
+Q Will AI be our friend?|AI は、友達になると思う？|Maybe. But I'll keep my real friends.|そうかも。でも、本当の友達を大切にするよ。
+@past2
+T 📺|見たかどうかを話す
+K Did you watch the last episode?|最終回、見た？
+R 共感する|Yes, I did! It was great.|見たよ！ すばらしかった。|I know! I cried a lot.|だよね！ たくさん泣いたよ。
+R まだと言う|No, I didn't. Don't tell me the ending!|見ていない。終わりを言わないで！|OK! I won't say a word.|分かった！ 何も言わないよ。
+R 聞き返す|Yes. Did you like the ending?|見たよ。終わり方は好きだった？|I liked it, but it was too short.|好きだったけれど、短すぎたな。
+M 見た物・見なかった物の感想を言おう。|I watched ～, but I didn't ～.;I didn't ～.|I watched it, but I didn't understand the ending.|見ましたが、終わり方が分かりませんでした。
+Q What did you do after the show?|見終わったあと、何をした？|I sent a message to my friend.|友達にメッセージを送ったよ。
+Q Did you like the music?|音楽は好きだった？|Yes, I did. I sang the last song!|うん。最後の歌は、いっしょに歌ったよ！
+T 📰|最近の出来事を話す
+K I didn't use my phone last Sunday.|この前の日曜日、スマホを使わなかったんだ。
+R 驚く|Really? Why did you do that?|本当？ どうしてそうしたの？|I wanted a quiet day.|静かな日がほしかったんだ。
+R 共感する|That's nice. I didn't use mine last night.|いいね。私も、きのうの夜は使わなかったよ。|Good! We need quiet nights, too.|いいね！ 静かな夜も必要だよね。
+R くわしく聞く|What did you do all day?|1日中、何をしたの？|I walked around the lake with Milo.|Milo と湖のまわりを歩いたよ。
+M 最近、したこと・しなかったことを言おう。|I didn't ～ last ～.;I ～ed ～ last ～.|I didn't play games last night. I read a book.|きのうの夜は、ゲームをしませんでした。本を読みました。
+Q Did you miss your phone?|スマホがなくて、さびしかった？|A little. But I felt good.|少しね。でも、気持ちよかったよ。
+Q Did you miss any news?|知らなかったニュースはあった？|Yes. My friend told me about it.|うん。友達が教えてくれたよ。
+@pastprog
+T 🎮|その時のことを話す
+K I called you at eight, but you didn't answer.|8時に電話したけれど、出なかったね。
+R 理由を言う|Sorry! I was playing a game.|ごめん！ ゲームをしていたんだ。|No problem! I love games, too.|だいじょうぶ！ ぼくもゲームは大好きだよ。
+R あやまる|I'm sorry! I was helping my mother.|ごめんね！ 母の手伝いをしていたの。|I see. That's OK.|そうか。いいよ。
+R 聞き返す|Sorry. What were you doing then?|ごめん。その時、何をしていたの？|I was watching our favorite show!|ぼくたちの好きな番組を見ていたんだ！
+M きのうの夜8時に、していたことを言おう。|I was ～ing at eight.;I was ～ing with ～.|I was drawing a picture at eight.|8時に、絵をかいていました。
+Q Were you calling from home?|家から電話していたの？|Yes. I was sitting on the sofa.|うん。ソファーに座っていたよ。
+Q What was Milo doing?|Milo は何をしていた？|He was sleeping, of course!|もちろん、ねていたよ！
+T 📰|ニュースの時、何をしていたか話す
+K I was cooking when I heard big news from space.|宇宙からの大きなニュースを聞いた時、料理をしていたよ。
+R くわしく聞く|What news was it?|何のニュース？|A Japanese astronaut was walking in space!|日本の宇宙飛行士が、宇宙遊泳をしていたんだ！
+R 自分のことを言う|I was eating dinner when I heard it.|私は、それを聞いた時、夕食を食べていたよ。|We were both thinking about food!|2人とも、食べ物のことを考えていたんだね！
+R おもしろがる|Did you burn the food?|料理をこがさなかった？|Yes! I was looking at my phone.|こがしたよ！ スマホを見ていたんだ。
+M 最近、驚いた時に、していたことを言おう。|I was ～ing when ～.;We were ～ing.|I was riding a bus when I saw the rainbow.|にじを見た時、バスに乗っていました。
+Q What were you making?|何を作っていたの？|I was making curry for my family.|家族のカレーを作っていたよ。
+Q Were you surprised?|驚いた？|Yes. I was thinking about space all night.|うん。一晩中、宇宙のことを考えていたよ。
+@excl
+T 🎨|作品をほめる
+K I drew this for you.|これ、あなたのためにかいたよ。
+R ほめる|What a beautiful picture!|なんてきれいな絵でしょう！|Thank you! I'm so happy.|ありがとう！ とてもうれしいよ。
+R お礼を言う|How kind! Thank you.|なんて親切なの！ ありがとう。|You're welcome!|どういたしまして！
+R くわしく聞く|What nice colors! How did you do it?|なんてすてきな色！ どうやったの？|I used my tablet.|タブレットを使ったんだ。
+M 好きな物を、気持ちをこめてほめよう。|What a ～!;How ～!|What a cool robot! I love it.|なんてかっこいいロボット！ 大好きです。
+Q What a cute dog! Is this Milo?|なんてかわいい犬！ これは Milo？|Yes! He was sitting by me.|うん！ ぼくのそばに座っていたんだ。
+Q How pretty! Did you draw it in one day?|きれい！ 1日でかいたの？|Yes. I drew it in two hours.|うん。2時間でかいたよ。
+T 📰|ニュースに反応する
+K A ten-year-old girl made a new app.|10歳の女の子が、新しいアプリを作ったよ。
+R 驚く|Wow! How amazing!|わあ！ なんてすごいの！|I know! I was surprised, too.|だよね！ ぼくも驚いたよ。
+R ほめる|What a great idea she had!|なんてすばらしい考えなの！|Yes. It tells people the trash day.|うん。ごみの日を教えてくれるんだ。
+R くわしく聞く|How cool! What can it do?|かっこいい！ 何ができるの？|It can tell us the trash day.|ごみの日を教えてくれるんだ。
+M 最近のうれしいニュースに、ひとこと言おう。|What a ～ story!;How ～! I ～.|What a happy story! I want to tell my friends.|なんてうれしい話でしょう！ 友達に話したいです。
+Q What a smart girl! Can you use the app?|かしこい女の子だね！ そのアプリは使える？|Yes. I use it every week.|うん。毎週使っているよ。
+Q How old were you when you got your first phone?|初めてスマホを持ったのは、何歳の時？|I was thirteen.|13歳だったよ。
+@there
+T 🗺|好きな場所を話す
+K There is a small game shop near my school.|学校の近くに、小さなゲームの店があるよ。
+R 共感する|Nice! There is a manga shop near my house.|いいね！ 私の家の近くには、マンガの店があるよ。|I want to go there!|行ってみたいな！
+R くわしく聞く|Are there any old games?|昔のゲームはある？|Yes. There are many old games.|うん。昔のゲームがたくさんあるよ。
+R 興味を示す|That sounds fun. Is there a cafe, too?|楽しそう。カフェもあるの？|No, but there are two chairs.|ないけれど、いすが2つあるよ。
+M 町の、好きな場所を紹介しよう。|There is a ～ near ～.;There are ～ in ～.|There is a big park near my house.|家の近くに、大きな公園があります。
+Q How many games are there in the shop?|その店には、ゲームがいくつあるの？|There are about three hundred.|300くらいあるよ。
+Q Is there a game about rugby?|ラグビーのゲームはある？|Yes! It was on the top shelf.|うん！ いちばん上のたなにあったよ。
+T 📰|町のニュースを話す
+K There was a robot in the bus station today.|今日、バスターミナルにロボットがいたよ。
+R 驚く|A robot? In the bus station?|ロボット？ バスターミナルに？|Yes. There were many people around it.|うん。まわりに、人がたくさんいたよ。
+R くわしく聞く|Was there a sign on it?|何か書いてあった？|Yes. It said, "Ask me."|うん。「聞いてね」と書いてあったよ。
+R 自分のことを言う|There is one in our library.|私たちの図書館にも、いるよ。|Really? There are robots everywhere now!|本当？ 今は、あちこちにロボットがいるね！
+M 町や学校で、新しくできた物を言おう。|There is a new ～ in ～.;There are some ～ at ～.|There is a new elevator in the station.|駅に、新しいエレベーターがあります。
+Q Is there a ramp at the bus station?|バスターミナルに、スロープはある？|Yes. My grandfather uses it.|うん。祖父が使っているよ。
+Q Is there any good news in your town?|町に、いいニュースはある？|Yes. There is a new bus to the lake.|うん。湖へ行く新しいバスがあるんだ。
+@ing1
+T 🎤|好きなこと・得意なことを話す
+K I like making short videos.|ぼくは、短い動画を作るのが好きなんだ。
+R 共感する|Me, too! I like watching them.|私も！ 見るのが好き。|Great! Please watch mine.|いいね！ ぼくのも見てね。
+R くわしく聞く|Are you good at editing?|編集は得意？|Not yet. I'm learning.|まだなんだ。勉強中だよ。
+R 自分の好みを言う|Cool. I like drawing characters.|いいね。私は、キャラクターをかくのが好き。|Me, too! I like drawing Milo.|ぼくも！ Milo をかくのが好きだよ。
+M 好きなこと・得意なことを言おう。|I like ～ing.;I'm good at ～ing.|I like singing anime songs.|アニメの歌を歌うのが好きです。
+Q Do you like being in the videos?|動画に出るのは好き？|No. I like filming Milo.|ううん。Milo をとるのが好きなんだ。
+Q Is Milo good at acting?|Milo は演技が得意？|He is good at sleeping!|ねるのが得意だよ！
+T 🤖|AI・ニュースについて話す
+K I don't like reading sad news every day.|毎日、悲しいニュースを読むのは好きじゃないんだ。
+R 共感する|I understand. I feel tired, too.|分かるよ。私も、つかれるよ。|Thank you. It's good to rest.|ありがとう。休むのは大事だよね。
+R 提案する|Do you like reading animal news?|動物のニュースを読むのは好き？|Yes! Panda news is the best.|うん！ パンダのニュースがいちばんだね。
+R くわしく聞く|What do you like reading?|何を読むのが好き？|I like reading about food.|食べ物の記事を読むのが好きだよ。
+M ニュースや動画の、好きな楽しみ方を言おう。|I like reading about ～.;I don't like ～ing.|I like reading about space.|宇宙の記事を読むのが好きです。
+Q Do you like talking to AI?|AI と話すのは好き？|I like asking it about words.|言葉について聞くのが好きだよ。
+Q Is AI good at telling jokes?|AI は、じょうだんを言うのが得意？|No! But my grandfather is.|ううん！ でも、祖父は得意だよ。
+@inf
+T 🎮|したいこと・夢を話す
+K I want to make my own game someday.|いつか、自分のゲームを作りたいんだ。
+R 応援する|That's great! I want to play it.|すごい！ それをしてみたいな。|Thank you! I will try hard.|ありがとう！ がんばるよ。
+R くわしく聞く|What do you need to learn?|何を学ぶ必要があるの？|I need to learn how to write programs.|プログラムの書き方を学ぶ必要があるんだ。
+R 自分のことを言う|I want to write a story someday.|私は、いつか物語を書きたい。|Then we can work together!|じゃあ、いっしょに作れるね！
+M してみたいことと、そのためにすることを言おう。|I want to ～.;I ～ to ～.|I practice every day to be a singer.|歌手になるために、毎日練習します。
+Q Is it hard to make a game?|ゲームを作るのは、むずかしい？|Yes, but it's fun to think about it.|うん。でも、考えるのは楽しいよ。
+Q Do you have time to study?|勉強する時間はある？|I study on the bus.|バスの中で勉強しているよ。
+T 📰|最近のことから考える
+K I went to the lake to pick up trash.|ごみを拾うために、湖へ行ったんだ。
+R ほめる|That's a great thing to do.|それは、すばらしいことだね。|Thank you. Many people came to help.|ありがとう。多くの人が手伝いに来たよ。
+R 理由を聞く|Why did you decide to do that?|どうして、そうしようと決めたの？|I wanted to keep the lake clean.|湖を、きれいにしておきたかったんだ。
+R 自分の考えを言う|It's important to help our town.|町の役に立つのは、大切だね。|I think so, too.|ぼくも、そう思うよ。
+M 誰かや町のために、したいことを言おう。|I want to ～ to ～.;It's important to ～.|I want to learn English to help visitors.|旅行者を助けるために、英語を学びたいです。
+Q Did you find anything to laugh about?|何か、笑える物は見つけた？|Yes. I found a shoe with a fish in it!|うん。魚が入った靴を見つけたよ！
+Q What do people need to do to join?|参加するには、何をすればいいの？|They just need to come on Sunday.|日曜日に来るだけでいいんだ。
+@conj
+T 💖|理由を付けて好きを語る
+K I like this anime because the hero never gives up.|主人公があきらめないから、このアニメが好きなんだ。
+R 共感する|I think so, too! He is so strong.|私も、そう思う！ とても強いよね。|Yes! When he smiles, I feel happy.|うん！ 彼が笑うと、うれしくなるよ。
+R くわしく聞く|What do you do when you feel down?|落ちこんだ時は、何をするの？|I watch my favorite scene. Then I feel good.|好きな場面を見るよ。すると、元気が出るんだ。
+R 自分の考えを言う|I think that the music is great, too.|音楽もすばらしいと思うよ。|You're right! I listen to it a lot.|その通り！ よく聞くよ。
+M 好きな物を、理由を付けて言おう。|I like ～ because ～.;When I ～, I ～.|I like this game because I can play with friends.|友達とできるので、このゲームが好きです。
+Q Do you think that it's for children?|それは、子ども向けだと思う？|No. I think that everyone can enjoy it.|ううん。誰でも楽しめると思うよ。
+Q If I like it, what should I watch next?|気に入ったら、次は何を見ればいい？|If you like it, watch the movie!|気に入ったら、映画を見て！
+T 🤖|AI・ニュースについて考えを言う
+K I think that AI will change our schools.|AI は、学校を変えると思うんだ。
+R 賛成する|I think so, too, because it answers fast.|私もそう思う。すぐ答えてくれるから。|Yes, but we need teachers, too.|うん。でも、先生も必要だよね。
+R ちがう意見を言う|I don't think so. Friends make school fun.|そうは思わないな。学校が楽しいのは、友達がいるからだよ。|That's a good point.|いい意見だね。
+R 理由を聞く|Why do you think so?|どうして、そう思うの？|Because my class uses it every day.|ぼくのクラスが、毎日使っているからだよ。
+M AI や学校について、考えを言おう。|I think that ～ because ～.;If ～, I ～.|I think that AI is useful because it explains hard words.|AI はむずかしい言葉を説明してくれるので、便利だと思います。
+Q What do you do if AI is wrong?|AI がまちがっていたら、どうする？|If it looks strange, I ask my teacher.|変だと思ったら、先生に聞くよ。
+Q Were you surprised when you first used it?|初めて使った時、驚いた？|Yes. I was surprised when it spoke Japanese.|うん。日本語を話した時は、驚いたよ。
+@ger
+T 🎮|楽しんでいることを話す
+K Playing games with friends is my favorite thing.|友達とゲームをするのが、いちばん好きなんだ。
+R 共感する|I enjoy playing with friends, too.|私も、友達とするのが楽しいよ。|Talking while playing is fun, right?|話しながらするのが、楽しいよね。
+R くわしく聞く|How about playing alone?|一人でするのは、どう？|I enjoy playing alone on rainy days.|雨の日は、一人でするのも楽しいよ。
+R 自分の好みを言う|Reading manga is my favorite thing.|私は、マンガを読むのがいちばん好きだよ。|Reading is good for relaxing.|読むのは、リラックスするのにいいよね。
+M 楽しんでいることや、好きな時間を言おう。|I enjoy ～ing.;～ing is fun.|I enjoy drawing after school.|放課後、絵をかくのを楽しんでいます。
+Q When do you stop playing?|いつ、やめるの？|I stop playing before dinner.|夕食の前に、やめるよ。
+Q Are you interested in making games?|ゲームを作ることに、興味はある？|Yes! Thank you for asking.|うん！ 聞いてくれて、ありがとう。
+T 📰|最近のことを話す
+K I finished reading a book about space.|宇宙の本を読み終えたよ。
+R ほめる|Great! Finishing a book feels good.|すごい！ 本を読み終えると、気分がいいよね。|Yes! I'm proud of it.|うん！ ちょっと自慢なんだ。
+R くわしく聞く|Is living in space hard?|宇宙でくらすのは、大変なの？|Yes. Washing your hair is hard!|うん。髪を洗うのが大変なんだ！
+R 興味を示す|I'm interested in going to space.|私は、宇宙に行くことに興味があるよ。|Me, too! How about going together?|ぼくも！ いっしょに行くのは、どう？
+M 最近、終えたこと・始めたことを言おう。|I finished ～ing.;I started ～ing.|I started learning the guitar.|ギターを習い始めました。
+Q How about writing about the book?|その本について書くのは、どう？|Good idea! I'll write to my friend.|いい考え！ 友達に書いてみるよ。
+Q Do you enjoy reading the news about space?|宇宙のニュースを読むのは楽しい？|Yes. I read it before going to bed.|うん。寝る前に読んでいるよ。
+@svo
+T 🎁|見せる・教える
+K My friend showed me a funny video of his singing cat.|友達が、歌うねこのおもしろい動画を見せてくれたよ。
+R 頼む|Please show me the video, too!|私にも、その動画を見せて！|Sure! I'll show you now.|いいよ！ 今、見せるね。
+R 共感する|You look happy!|うれしそうだね！|Yes. The video made me happy.|うん。動画のおかげで、うれしくなったよ。
+R くわしく聞く|Can you tell me more about it?|もっとくわしく教えてくれる？|Sure. The cat sings when you give it fish.|いいよ。魚をあげると、歌うんだ。
+M 友達や家族がしてくれたことを言おう。|～ showed me ～.;～ gave me ～.|My sister gave me her old manga.|姉が、昔のマンガをくれました。
+Q What do you call the cat?|そのねこを、何と呼んでいるの？|We call it King.|「キング」と呼んでいるよ。
+Q Did the song sound good?|その歌は、よかった？|No, it sounded strange!|ううん、変な歌だったよ！
+T 📰|ニュースを伝え合う
+K My teacher told us some interesting news.|先生が、おもしろいニュースを話してくれたよ。
+R くわしく聞く|Tell me the news, please.|そのニュースを教えて。|A robot gave a man his lost bag.|ロボットが、男の人に、なくしたかばんを渡したんだ。
+R 興味を示す|That sounds interesting.|おもしろそうだね。|It was! A robot gave a man his lost bag.|そうなんだ！ ロボットが、男の人に、なくしたかばんを渡したんだよ。
+R お返しをする|I'll tell you my news, too.|私も、ニュースを教えるね。|Great! Mine is about a robot. It gave a man his lost bag.|いいね！ ぼくのは、ロボットが、男の人に、なくしたかばんを渡したニュースだよ。
+M 誰かに教えたいことを1つ言おう。|I'll tell you ～.;～ makes me happy.|I'll tell you my favorite song.|私の好きな歌を教えます。
+Q Did the man give the robot anything?|その男の人は、ロボットに何かあげたの？|Yes. He gave it a big smile!|うん。大きな笑顔をあげたよ！
+Q Does good news make you happy?|いいニュースを聞くと、うれしくなる？|Yes. It makes my day bright.|うん。1日が明るくなるよ。
+@tov
+T 🎮|人にすすめる・頼む
+K I want you to play this game with me.|このゲームを、いっしょにしてほしいんだ。
+R 引き受ける|Sure! Let me try.|いいよ！ やらせて。|Great! I'll help you start.|やった！ 始め方を手伝うよ。
+R くわしく聞く|Can you help me understand the rules?|ルールが分かるように、手伝ってくれる？|Of course. Let me show you.|もちろん。見せてあげるね。
+R やさしく断る|Sorry, I'm busy now. Ask me again later.|ごめん、今はいそがしいの。あとで、また聞いて。|No problem. Let me know when you are free.|だいじょうぶ。ひまになったら教えてね。
+M 友達に見てほしい物・してほしいことを言おう。|I want you to ～.;Let me ～.|I want you to watch this anime.|あなたに、このアニメを見てほしいです。
+Q Did someone ask you to buy it?|誰かに、買うようにたのまれたの？|No. My friend told me to try it.|ううん。友達に、やってみるように言われたんだ。
+Q Does the game make you laugh?|そのゲームは、笑える？|Yes! It makes everyone laugh.|うん！ みんなが笑うよ。
+T 🤖|AI に手伝ってもらう
+K AI helped me write a letter in Japanese.|AI が、日本語の手紙を書くのを手伝ってくれたよ。
+R 興味を示す|Let me read it!|読ませて！|Sure, but don't laugh!|いいけれど、笑わないでね！
+R くわしく聞く|What did you ask it to do?|何をするように、たのんだの？|I asked it to check my words.|言葉を確かめるように、たのんだよ。
+R 申し出る|I can help you write, too.|私も、書くのを手伝えるよ。|Thank you! I want you to teach me.|ありがとう！ 教えてほしいな。
+M AI や友達に、手伝ってほしいことを言おう。|I want AI to ～.;～ helped me ～.|I want AI to help me learn English.|AI に、英語を学ぶのを手伝ってほしいです。
+Q Who did you write to?|誰に書いたの？|To you! I wanted you to be happy.|あなたにだよ！ 喜んでほしかったんだ。
+Q Does your teacher let you use AI?|先生は、AI を使わせてくれる？|Yes, but she tells us to think first.|うん。でも、先に考えるように言うよ。
+@cmp
+T 🏆|いちばん好きな物を語る
+K I think this is the best anime of the year.|これが、今年いちばんのアニメだと思うよ。
+R 共感する|I think so, too! It's better than the first season.|私もそう思う！ 最初のシーズンよりいいよね。|Yes! The story is more exciting.|うん！ 話が、もっとわくわくするよね。
+R ちがう好みを言う|It's good, but I like the old one better.|いいけれど、私は前のほうが好き。|I see. The old one is as good as this.|なるほど。前のも、これと同じくらいいいよね。
+R くわしく聞く|Who is the most popular character?|いちばん人気のキャラクターは誰？|The youngest girl is the most popular.|いちばん年下の女の子が、いちばん人気だよ。
+M いちばん好きな物や、2つをくらべた感想を言おう。|～ is the best.;I like ～ better than ～.|I like games better than movies.|私は、映画よりゲームが好きです。
+Q Is the anime as good as the manga?|アニメは、マンガと同じくらいいい？|I think the manga is funnier.|マンガのほうが、おもしろいと思うよ。
+Q What is the saddest scene?|いちばん悲しい場面は？|The last scene. It's the most beautiful, too.|最後の場面。いちばん美しい場面でもあるよ。
+T 🤖|AI と人をくらべる
+K AI can play chess better than people.|AI は、人よりチェスが強いよ。
+R 驚く|Wow. It learns faster than us.|わあ。私たちより速く覚えるんだね。|Yes. But it's not as funny as my grandfather.|うん。でも、祖父ほどおもしろくはないよ。
+R 自分の考えを言う|But playing with people is more fun.|でも、人とするほうが楽しいよ。|I agree. I like playing with friends the best.|賛成。友達とするのが、いちばん好き。
+R くわしく聞く|What is the most useful AI for you?|あなたに、いちばん役立つ AI は？|The one for finding recipes.|作り方をさがす AI だよ。
+M 人と AI、昔と今などを、くらべて言おう。|～ is ～er than ～.;～ is as ～ as ～.|AI is faster than me, but I am kinder.|AI は私より速いですが、私のほうがやさしいです。
+Q Is news on the phone better than news on TV?|スマホのニュースは、テレビよりいい？|It's faster, but TV is easier to understand.|速いけれど、テレビのほうが分かりやすいよ。
+Q What is the biggest news for you this year?|今年、あなたにとっていちばん大きなニュースは？|Talking with you is the biggest news!|あなたと話していることが、いちばんのニュースだよ！
+@pas
+T 🎨|作品のことを紹介する
+K This anime is loved all over the world.|このアニメは、世界中で愛されているんだ。
+R 共感する|I love it, too. It was made in Japan.|私も大好き。日本で作られたんだよ。|Yes! That's why I study Japanese.|うん！ だから、日本語を勉強しているんだ。
+R くわしく聞く|When was it made?|いつ作られたの？|It was made in 1995.|1995年に作られたよ。
+R 驚く|Really? Is it shown in New Zealand?|本当？ ニュージーランドでも放送されているの？|Yes. It is shown on Saturday mornings.|うん。土曜の朝に放送されているよ。
+M 好きな作品や物を、「～された」で紹介しよう。|～ was made by ～.;～ is loved by ～.|This song was written by my favorite singer.|この歌は、私の好きな歌手によって書かれました。
+Q Who was the anime written by?|そのアニメは、誰が書いたの？|It was written by two sisters.|姉妹2人が書いたんだ。
+Q Was your grandfather surprised by the story?|おじいさんは、話に驚いていた？|Yes. He was moved by the ending.|うん。終わり方に感動していたよ。
+T 📰|ニュースを確かめる
+K This photo was made by AI. Many people were surprised.|この写真は、AI が作ったんだ。多くの人が驚いたよ。
+R 驚く|I was surprised, too! It looks real.|私も驚いた！ 本物に見えるね。|Right? We have to be careful.|だよね？ 気をつけないとね。
+R くわしく聞く|Where was it posted?|どこにのせられていたの？|It was posted on social media.|SNS にのせられていたよ。
+R 自分の考えを言う|AI photos should be marked.|AI の写真には、印を付けたほうがいいね。|I think so, too. But we should still check.|ぼくもそう思う。それでも、確かめたほうがいいよね。
+M 最近見た写真やニュースを、「～された」で言おう。|～ was found in ～.;～ was built in ～.|A new park was built in my town.|私の町に、新しい公園がつくられました。
+Q Was the photo used in the news?|その写真は、ニュースで使われたの？|No. It was removed yesterday.|ううん。きのう消されたよ。
+Q Are you helped by AI, too?|あなたも、AI に助けられている？|Yes. My Japanese is checked by AI.|うん。日本語を、AI に確かめてもらっているよ。
+@pp
+T 🎮|経験を話す
+K I have played this game three times.|このゲームを、3回したことがあるよ。
+R 驚く|Three times! You really love it.|3回も！ 本当に好きなんだね。|Yes! I have never been bored.|うん！ あきたことがないよ。
+R まだと言う|I have never played it. Is it fun?|したことがないな。楽しい？|Yes! You will love it.|うん！ きっと好きになるよ。
+R くわしく聞く|Have you finished it?|もう、クリアした？|Not yet. I have just reached the last stage.|まだだよ。最後のステージに着いたところなんだ。
+M したことがあること・ないことを言おう。|I have ～ before.;I have never ～.|I have seen this movie twice.|この映画を、2回見たことがあります。
+Q How long have you liked games?|ゲームは、いつから好き？|I have liked them since I was five.|5歳の時から好きだよ。
+Q Have you ever been to a game event?|ゲームのイベントに行ったことはある？|No, I haven't. I want to go someday.|ないんだ。いつか行きたいな。
+T 📰|最近のニュースを話す
+K Have you heard the news? They have found a new dinosaur!|ニュース、聞いた？ 新しい恐竜が見つかったんだ！
+R 共感する|Yes, I have! It's so exciting.|聞いたよ！ とてもわくわくするね。|I have already read three articles.|もう、記事を3つ読んだよ。
+R まだと言う|No, I haven't. Tell me more!|まだ聞いていない。もっと教えて！|It was as small as a cat!|ねこくらい小さかったんだ！
+R 興味を示す|I have loved dinosaurs since I was little.|小さいころから、恐竜が大好きなの。|Me, too! They are so cool.|ぼくも！ かっこいいよね。
+M 最近見聞きしたこと・まだしていないことを言おう。|I have just ～.;I haven't ～ yet.|I have just read news about a new robot.|新しいロボットのニュースを、読んだところです。
+Q Have you ever seen dinosaur bones?|恐竜の骨を見たことはある？|Yes. I saw them on a school trip.|うん。学校の遠足で見たよ。
+Q Have you told your family?|家族には、もう話した？|Yes. My grandfather has already heard it.|うん。祖父は、もう知っていたよ。
+@ppc
+T 🎤|続けていることを話す
+K I have been practicing this song all day.|1日中、この歌を練習しているんだ。
+R 共感する|You must be tired. Take a break!|つかれたでしょう。休んでね！|Thanks. I have been singing for five hours.|ありがとう。5時間、歌い続けているよ。
+R くわしく聞く|How long have you been learning to sing?|歌は、どのくらい習っているの？|I have been learning since last year.|去年から習っているよ。
+R 自分のことを言う|I have been drawing since this morning.|私は、今朝からずっと絵をかいているよ。|Great! We are both working hard.|いいね！ 2人とも、がんばっているね。
+M ずっと続けていることを言おう。|I have been ～ing for ～.;I have been ～ing since ～.|I have been playing this game for two years.|このゲームを、2年間続けています。
+Q What have you been listening to these days?|最近、何を聞いているの？|I have been listening to Japanese songs.|日本の歌を聞いているよ。
+Q Has Milo been listening to you?|Milo は、ずっと聞いているの？|No! He has been hiding from me.|ううん！ ずっとかくれているよ。
+T 📰|変わってきたことを話す
+K It has been raining here for a week.|こちらでは、1週間、雨がふり続いているよ。
+R 心配する|Oh, no. Are you OK?|ええっ。だいじょうぶ？|Yes, thank you. We have been staying home.|うん、ありがとう。ずっと家にいるよ。
+R くわしく聞く|What have you been doing at home?|家で、何をしているの？|I have been cooking with my mother.|母と料理をしているよ。
+R 共感する|It has been raining here, too.|こちらも、ずっと雨だよ。|I hope we'll see the sun soon.|早く晴れるといいね。
+M 最近ずっと続いていることを言おう。|It has been ～ing.;People have been ～ing.|People have been talking about AI a lot.|みんな、AI の話をよくしています。
+Q Have you been checking the news?|ニュースは見ている？|Yes. I have been checking the weather every morning.|うん。毎朝、天気を確かめているよ。
+Q How has Milo been feeling?|Milo の調子はどう？|He has been waiting at the door!|ドアのところで、ずっと待っているよ！
+@ptc
+T 🎬|好きな場面を、くわしく言う
+K Look at the boy standing on the hill. He is my favorite.|丘の上に立っている男の子を見て。ぼくのお気に入りだよ。
+R 共感する|He looks cool! I like his torn jacket.|かっこいい！ 破れた上着がいいね。|Me, too. It has a sad story.|ぼくも。悲しい話があるんだ。
+R くわしく聞く|Who is the girl talking to him?|彼に話しかけている女の子は誰？|She is his lost sister.|はぐれていた妹だよ。
+R 感想を言う|What an exciting scene!|なんてわくわくする場面！|Yes! I was so excited.|うん！ とてもわくわくしたよ。
+M 好きな絵や場面の、人や物をくわしく言おう。|I like the ～ ～ing ～.;～ is an anime made in ～.|I like the cat sleeping on the robot.|ロボットの上でねているねこが好きです。
+Q Is it an anime made in Japan?|日本で作られたアニメ？|Yes. It's based on a book written long ago.|うん。昔書かれた本が、もとになっているよ。
+Q Were you surprised at the ending?|終わり方に驚いた？|Yes. It was a surprising ending.|うん。驚くような終わり方だったよ。
+T 📰|ニュースの写真を説明する
+K This is a photo taken from space.|これは、宇宙からとられた写真だよ。
+R 感動を伝える|It's amazing! I'm moved.|すごい！ 感動したよ。|Look at the lights shining in Japan.|日本で光っている明かりを見て。
+R くわしく聞く|What is the white thing covering the sea?|海をおおっている白い物は何？|It's a big cloud.|大きな雲だよ。
+R 確かめる|Is it a picture made by AI?|AI が作った画像なの？|No. It's a real photo. I checked it.|ううん。本物の写真だよ。確かめたんだ。
+M 最近見た写真やニュースを、くわしく言おう。|I saw a ～ ～ing ～.;I read news written by ～.|I saw a video of a dog wearing glasses.|めがねをかけている犬の動画を見ました。
+Q Are you interested in space?|宇宙に興味はある？|Yes. It's an exciting topic for me.|うん。わくわくする話題だよ。
+Q Who is the person taking photos from space?|宇宙から写真をとっている人は誰？|An astronaut living on the space station.|宇宙ステーションでくらしている宇宙飛行士だよ。
+@rel
+T 🦸|好きなキャラクターを語る
+K I like characters who make mistakes.|ぼくは、失敗をするキャラクターが好きなんだ。
+R 共感する|Me, too! I like heroes who are not perfect.|私も！ 完ぺきではない主人公が好き。|Right? They feel like friends.|だよね？ 友達みたいに感じるよ。
+R くわしく聞く|Is there a character that you like the best?|いちばん好きなキャラクターはいる？|Yes. A cook who can't cook!|うん。料理ができない料理人だよ！
+R ちがう好みを言う|I see. I like characters who are smart.|なるほど。私は、かしこいキャラクターが好き。|They are cool, too.|それも、かっこいいよね。
+M どんな人・キャラクターが好きか言おう。|I like characters who ～.;～ is a game that ～.|I like characters who help their friends.|友達を助けるキャラクターが好きです。
+Q Is there a story that you read again and again?|何度も読む話はある？|Yes. It's a manga my friend gave me.|うん。友達がくれたマンガだよ。
+Q Do you have a friend who likes anime, too?|アニメが好きな友達はいる？|Yes. I have a friend who knows every line of my favorite show.|うん。ぼくの好きな作品のせりふを、全部知っている友達がいるよ。
+T 🤖|役に立つ物を紹介する
+K I found an app that reads books to people.|人に本を読んでくれるアプリを見つけたよ。
+R 興味を示す|That's an app I want to use!|それは、私も使いたいアプリだ！|It has many books that are free.|無料の本が、たくさんあるよ。
+R くわしく聞く|Who are the people who use it?|それを使うのは、どんな人たち？|People who can't see well love it.|目が見えにくい人たちに、とても人気だよ。
+R 自分のことを言う|I use an app that turns my voice into words.|私は、言ったことを文字にするアプリを使うよ。|That sounds useful!|便利そうだね！
+M 役に立つ物や、ほしい物を紹介しよう。|I use an app that ～.;I want a robot that ～.|I want a robot that carries my bag.|かばんを運んでくれるロボットがほしいです。
+Q Is the voice that your app uses natural?|あなたのアプリの声は、自然？|Yes. It's a voice that I like.|うん。ぼくの好きな声だよ。
+Q Do you know anyone who uses the app every day?|そのアプリを毎日使っている人はいる？|Yes. My grandfather is the person who uses it the most.|うん。いちばん使っているのは、祖父だよ。
+@indq
+T 💬|やわらかくたずねる
+K Do you know what I'm playing now?|ぼくが今、何のゲームをしているか分かる？
+R 予想する|I think I know what it is. Is it a puzzle game?|何か、分かる気がする。パズルのゲーム？|You know me so well!|ぼくのことを、よく知っているね！
+R たずねる|I don't know. Tell me what it is.|分からない。何か教えて。|It's a puzzle game about cats.|ねこのパズルゲームだよ。
+R 興味を示す|No, but I want to know why you like it.|分からないけれど、どうして好きか知りたいな。|Because it makes me calm.|気持ちが落ち着くからだよ。
+M 好きな物について、教えたいこと・知りたいことを言おう。|I know what ～.;I want to know how ～.|I want to know how they make anime.|アニメを、どうやって作るのか知りたいです。
+Q Do you know who made the game?|そのゲームを誰が作ったか、知っている？|No, but I want to know who made it, too!|ううん。でも、ぼくも誰が作ったか知りたいな！
+Q Can you tell me where I can get it?|どこで手に入るか、教えてくれる？|You can get it at a game shop. Ask your family first!|ゲームの店で買えるよ。先に、おうちの人に聞いてね！
+T 📰|ニュースの分からない所を聞く
+K I don't know if this news is true.|このニュースが本当か、分からないんだ。
+R 提案する|Let's check who wrote it.|誰が書いたか、確かめよう。|Good idea. I can't find the name.|いい考えだね。名前が見つからないよ。
+R くわしく聞く|Tell me what it says.|何と書いてあるか、教えて。|It says chocolate makes you taller.|チョコレートで背がのびる、だって。
+R 共感する|I know how you feel. It's hard to tell.|気持ちは分かるよ。見分けるのは、むずかしいよね。|Yes. I'll ask my teacher.|うん。先生に聞いてみるよ。
+M 最近のニュースや AI で、知りたいことを言おう。|I want to know why ～.;I don't know how ～.|I don't know how AI makes pictures.|AI がどうやって絵を作るのか、分かりません。
+Q Do you know when the news was written?|そのニュースがいつ書かれたか、分かる？|It doesn't say when it was written.|いつ書かれたかは、書いていないよ。
+Q Do you know where we can check it?|どこで確かめられるか、知っている？|The library can tell us where to look.|図書館で、どこを見ればいいか教えてくれるよ。
+@subj
+T 🦄|「もしも」で楽しむ
+K If I could enter any anime, I would go to the cooking one.|どのアニメにでも入れるなら、料理のアニメに行くよ。
+R 共感する|That sounds fun! I would go with you.|楽しそう！ 私も、いっしょに行くよ。|Yes! We could eat everything.|うん！ 全部食べられるね。
+R くわしく聞く|What would you eat first?|最初に、何を食べる？|I would eat the hero's ramen.|主人公のラーメンを食べるよ。
+R 自分のことを言う|I wish I could fly like the characters.|私は、キャラクターたちのように飛べたらいいな。|Me, too! I would fly to Japan.|ぼくも！ 日本に飛んで行くよ。
+M 好きな世界に入れたら、何をするか言おう。|If I were ～, I would ～.;I wish I could ～.|If I were in a game, I would ride a dragon.|もしゲームの中にいたら、ドラゴンに乗ります。
+Q Who would you be if you were a character?|キャラクターになるなら、誰になりたい？|I would be the funny friend.|おもしろい友達の役がいいな。
+Q What would Milo say if he could talk?|Milo が話せたら、何と言うかな？|He would say, "More food!"|「もっとごはん！」と言うだろうね。
+T 🤖|AI と未来を想像する
+K If I had a robot, I would teach it to laugh.|ロボットを持っていたら、笑うことを教えるよ。
+R おもしろがる|I wish I could see that!|それ、見てみたいな！|It would laugh at my jokes.|ぼくのじょうだんに、笑ってくれるだろうね。
+R くわしく聞く|How would you teach it?|どうやって教えるの？|I would tell it my grandfather's jokes.|祖父のじょうだんを聞かせるよ。
+R 自分の考えを言う|If I had one, I would ask it to help people.|私が持っていたら、人を助けるように頼むよ。|That's a kind idea.|やさしい考えだね。
+M AI やロボットがいたら、何をしてほしいか言おう。|If I had a robot, I would ～.;I wish AI could ～.|If I had a robot, I would play games with it.|ロボットを持っていたら、いっしょにゲームをします。
+Q What would you do if there were no phones?|スマホがなかったら、どうする？|I would write letters to you.|あなたに手紙を書くよ。
+Q If you could send news to the world, what would you say?|世界にニュースを伝えられるなら、何と言う？|I would say, "Let's eat together!"|「いっしょに食べよう！」と言うよ。
