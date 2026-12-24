@@ -79,6 +79,8 @@ ruby rt{font-size:.55em}
 .sp{flex:1}
 .after{display:flex;flex-direction:column;gap:.35rem}.aft{display:flex;align-items:center;gap:.7rem;padding:.45rem .7rem;border:2px dashed rgba(255,255,255,.22);border-radius:.6rem;opacity:.62}.aftl{flex:none;min-width:6.2em;font-size:1.15em}.aft span:nth-child(2){flex:1;min-width:0}.aftk{flex:none}
 .sumrow{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin:.2rem 0 .6rem}.sumbar{flex:1 1 100%;height:.55rem;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.sumbar i{display:block;height:100%;background:#ffc94d;border-radius:999px}
+.r2s{display:none}
+@media (max-width:520px){.bar .r2{display:none}.r2s{display:block}.bar{padding-top:3px;padding-bottom:3px}.mnote{font-size:13px;padding:.25rem .5rem;margin:.2rem 0;line-height:1.45}.wrap .card{padding:.4rem .6rem;margin:.4rem 0}.wrap .card h3{margin:.1rem 0 .3rem}.sumrow{margin:.2rem 0}}
 </style>
 </head>
 <body>
@@ -89,7 +91,7 @@ ruby rt{font-size:.55em}
 /* Sunlit Sounds：音と文字（Sunlit Path の音と文字編）
    シンセティック・フォニックスで、42 の音を順に練習する。AI は呼ばない。
    入れていない物：教材の歌・アクション・お話・絵・書体・単語集の丸写し。 */
-var VERSION="v0.5.1";
+var VERSION="v0.5.2";
 /* 印（school／share）は、中で開いている Sunlit Path のものを出す */
 var EDITION="share";try{if(parent!==window&&parent.EDITION)EDITION=parent.EDITION;}catch(e){}
 var KEY="sunlit_sounds_01";
@@ -521,11 +523,14 @@ resetT();
 
 /* ---------- 部品 ---------- */
 var RATES=[0.5,0.6,0.7,0.85,1,1.1],FSS=[[0.9,"小"],[1,"中"],[1.15,"大"],[1.3,"特大"]];
+/* v0.5.2 速さ・文字・表示の行。スマホの縦画面では帯に出さず、⚙ の中に出す（画面を広く使う） */
+function barCtl(dn,fi,c){return '<div class="r '+c+'" style="margin-top:6px"><span class="dim">'+J("{速|はや}さ")+'</span><button class="b sm" data-a="rdn" aria-label="読み上げを遅く">−</button><span class="dim" style="min-width:2.6em;text-align:center">×'+S.rate.toFixed(2)+'</span><button class="b sm" data-a="rup" aria-label="読み上げを速く">＋</button>'+
+  '<button class="b sm" data-a="fs">'+J("{文字|もじ}")+'：'+FSS[fi][1]+'</button><button class="b sm" data-a="disp">'+dn+'</button></div>';}
+function barNow(){var fi=0,dn="漢字";FSS.forEach(function(x,i){if(Math.abs(x[0]-S.fs)<0.01)fi=i;});DISP.forEach(function(x){if(x[0]===S.disp)dn=x[1];});return barCtl(dn,fi,"");}
 function bar(title,back){var fi=0;FSS.forEach(function(x,i){if(Math.abs(x[0]-S.fs)<0.01)fi=i;});var dn="漢字";DISP.forEach(function(x){if(x[0]===S.disp)dn=x[1];});
  return '<div class="bar"><div class="r">'+(back?'<button class="b sm" data-a="home">◀ '+J("{音|おと}をえらぶ")+'</button>':'<span class="b sm" style="border:0;background:none" aria-hidden="true">🔤</span>')+
   '<span class="ttl'+(back?" ltr":"")+'" style="'+(back?"text-align:center;font-size:26px":"")+'">'+title+(EMB?"":'<small style="font-size:13px;font-weight:400;opacity:.85;margin-left:.5em;font-family:inherit">'+VERSION+' '+EDITION+'</small>')+'</span><button class="b sm" data-a="set" aria-label="設定">⚙</button></div>'+
-  '<div class="r" style="margin-top:6px"><span class="dim">'+J("{速|はや}さ")+'</span><button class="b sm" data-a="rdn" aria-label="読み上げを遅く">−</button><span class="dim" style="min-width:2.6em;text-align:center">×'+S.rate.toFixed(2)+'</span><button class="b sm" data-a="rup" aria-label="読み上げを速く">＋</button>'+
-  '<button class="b sm" data-a="fs">'+J("{文字|もじ}")+'：'+FSS[fi][1]+'</button><button class="b sm" data-a="disp">'+dn+'</button></div>'+
+  barCtl(dn,fi,"r2")+
   (back?stepsBar():"")+'</div>';}
 function stClass(id,n){return (hasStep(id,n)?"":" x")+(stepDone(id,n)?" done":"")+(S.step===n?" now":"");}
 function stepsBar(){var id=S.id,o='<div class="steps" role="tablist" aria-label="レッスンの流れ">';for(var n=1;n<=8;n++)o+='<button class="st'+stClass(id,n)+'" data-a="step" data-v="'+n+'" aria-label="'+n+'">'+(hasStep(id,n)?n:"×")+'</button>';return o+'</div>';}
@@ -626,7 +631,7 @@ function vSegment(id){var list=WRITE[id],i=T.i;
     '<div class="r"><button class="b" data-a="clr">'+J("{消|け}す")+'</button><span class="sp"></span>'+(T.show?'<button class="b" data-a="shno">'+J("ちがった")+'</button><button class="b go" data-a="shok">'+J("{合|あ}っていた")+' ✔</button>':'<button class="b go" data-a="show">'+J("{答|こた}えを{見|み}る")+'</button>')+'</div>'));}
 
 /* 設定 */
-function vSet(){return '<div class="ov"><div class="card"><h2>⚙ '+J("{設定|せってい}")+'</h2>'+
+function vSet(){return '<div class="ov"><div class="card"><h2>⚙ '+J("{設定|せってい}")+'</h2><div class="card r2s"><b>'+J("{読|よ}み{上|あ}げの{速|はや}さと、{文字|もじ}")+'</b>'+barNow()+'</div>'+
  (EMB&&!CFG.teacher?"":'<div class="card"><b>'+J("{先生|せんせい}{用|よう}")+'</b><div class="r" style="margin-top:.4rem"><button class="b'+(S.open?" on":"")+'" data-a="open" aria-pressed="'+!!S.open+'">'+J(S.open?"{全部|ぜんぶ}の{音|おと}を{開|ひら}いています":"{全部|ぜんぶ}の{音|おと}を{開|ひら}く")+'</button></div><div class="dim">'+J("オンにすると、{前|まえ}の{音|おと}が{終|お}わっていなくても、どの{音|おと}も{選|えら}べます。")+'</div></div>')+
  '<div class="card"><b>'+J("{記録|きろく}")+'</b><div class="dim">'+J(EMB&&CFG.reg?"{終|お}わった{段|だん}は、{先生|せんせい}の{記録|きろく}（スプレッドシート）にも{残|のこ}ります。":"{記録|きろく}は、{使|つか}っている{人|ひと}の iPad・スマホ・パソコンの{中|なか}だけに{残|のこ}ります。")+'</div>'+(EMB&&CFG.reg?"":'<div class="r" style="margin-top:.4rem"><button class="b" data-a="wipe">'+J(T.wipe?"{本当|ほんとう}に{消|け}す（もう{一度|いちど}{押|お}す）":"{記録|きろく}を{全部|ぜんぶ}{消|け}す")+'</button></div>')+'</div>'+
  '<div class="card"><b>'+J("{音|おと}が{出|で}ないとき")+'</b><div class="dim">'+J("{音量|おんりょう}を{上|あ}げます。iPhone は、{横|よこ}の{消音|しょうおん}スイッチ（マナーモード）も{確|たし}かめます。")+'</div></div>'+

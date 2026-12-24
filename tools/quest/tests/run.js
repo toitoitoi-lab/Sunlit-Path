@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 for(const [w,hh,tag,how,LV] of [[1180,820,'ipadL','type','a1'],[820,1180,'ipadP','tile','a1'],[390,844,'phone','type','a2'],[390,844,'phoneT','tile','a2'],[1180,820,'ipadL2','tile','a2']]){
  const p=await (await b.newContext({viewport:{width:w,height:hh},deviceScaleFactor:1})).newPage();p.on('pageerror',e=>errs.push(tag+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(tag+' console: '+m.text());});
  await p.addInitScript(()=>{window.__said=[];const S=window.speechSynthesis;if(S){S.speak=function(u){window.__said.push(u.text);};S.cancel=function(){};}});
- await p.goto('file:///home/claude/sunlit-path/quest.html');await p.waitForTimeout(200);
+ await p.goto('file:///home/claude/sunlit-path/quest.html');await p.waitForTimeout(200);await p.evaluate(()=>{const d=document.querySelector('.tset');if(d)d.open=true;});await p.waitForTimeout(100);
  let over=0;const chk=async()=>{const o=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(o)over++;};
  const shot=async n=>{if(tag==='phoneT'||tag==='ipadL2')return;await p.waitForTimeout(320);await p.evaluate(()=>scrollTo(0,0));if(tag!=='phoneT')await p.screenshot({path:'/home/claude/sq/shot/'+tag+'_'+n+'.png',fullPage:false});};
  await chk();await shot('01title');if(LV==='a2'){await p.click('[data-a=lv][data-v=a2]');await chk();}

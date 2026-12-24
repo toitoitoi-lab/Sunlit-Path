@@ -169,6 +169,8 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 .rcbot{display:block}
 @media (max-width:480px){.hud .lv+.lv{display:none}}
 @media (prefers-reduced-motion: reduce){.rcl [data-i]{transition:none}}
+.tset>summary{cursor:pointer;font-weight:700;font-size:1.1rem;min-height:44px;padding:.5rem 0;margin-top:.4rem}
+@media (max-width:599px){.ttl .sub{display:none}.ttl{padding:.2rem 0;margin:0}.ttl .logo{font-size:1.45rem}.ttl .dim{font-size:.82rem;line-height:1.4}.ttl>div{margin:0}.ttleft .stage canvas{max-height:24vh;object-fit:cover}.ttleft .card{padding:.35rem}.ttbot{padding:.3rem 0}.qbar{padding-bottom:.2rem;margin-bottom:.2rem;flex-wrap:nowrap}.qbar>.qg:first-child,.qbar [data-a=qfs]{display:none}.qbar .b{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -176,7 +178,7 @@ button.ep{font:inherit;color:inherit;background:transparent;width:100%;text-alig
 <script>
 /* Sunlit Quest v0.4 public — 英語で進む冒険（Sunlit Path の冒険編）
    会話は台本。AI は呼ばない。記録は使っている人の端末のブラウザにだけ残る。 */
-var VERSION="v0.6.3";
+var VERSION="v0.6.4";
 /* 印（school／share）は、中で開いている Sunlit Path のものを出す */
 var EDITION="share";try{if(parent!==window&&parent.EDITION)EDITION=parent.EDITION;}catch(e){}
 var EMB=false;try{EMB=String(location.href).indexOf("about:srcdoc")===0;}catch(e){}/* Sunlit Path の中で開いているとき */
@@ -725,13 +727,14 @@ function epsCard(){var pick=!!S.av&&epOpen(2),sn=selEp();
   return pick&&open?'<button class="'+cls+'" data-a="epsel" data-v="'+n+'" aria-pressed="'+sel+'">'+inner+'</button>':(made&&!open?'<button class="'+cls+' lk" data-a="eplock" data-v="'+n+'">'+inner+'</button>'+(T.epMsg&&T.epLk===n?'<div class="gatebox" role="status" id="gatebox" style="margin:0"><b>🚧 '+J("まだ{入|はい}れない")+'</b><div>'+J(T.epMsg)+'</div></div>':""):'<div class="'+cls+'">'+inner+'</div>');}).join("")+'</div>'+
   (pick?'<div>'+J("{話|はなし}を{押|お}してえらび、「▶」のボタンで{始|はじ}めます。")+'</div>':"")+
   '<div class="dim">'+J("{数字|すうじ}は、{言|い}えた{文|ぶん}の{数|かず}です。")+'</div><div class="dim">'+J("{話|はなし}は、「{文法|ぶんぽう}を{順|じゅん}に{学|まな}ぶ」のステップ 1〜9 と{同|おな}じ{順番|じゅんばん}で{進|すす}みます。")+'</div></div>';}
+window.__TSET=function(v){T.tset=v;};
 function vTitle(){var sn=selEp(),E=epd(sn).d,goT=epOpen(2)?J("{第|だい}"+sn+"{話|わ}")+'：'+J((sn===1&&!tchOn())||epStarted(sn)?"{続|つづ}きから":"はじめる"):J("{続|つづ}きから");
  var go=(S.av?'<button class="b go" data-a="cont">▶ '+goT+'</button>'+(tchOn()?"":'<button class="b" data-a="newgame">'+(T.reset?J("{記録|きろく}を{消|け}して{始|はじ}める（もう{一度|いちど}{押|お}す）"):J("{最初|さいしょ}から"))+'</button>')+'<button class="b" data-a="go" data-v="world">🗺 '+J("{世界|せかい}の{地図|ちず}")+'</button>'+'<button class="b" data-a="go" data-v="maker">'+J("キャラクターを{変|か}える")+'</button>':'<button class="b go" data-a="newgame">▶ '+J("はじめる")+'</button>');
  return '<div class="ttl"><div class="sub">SUNLIT PATH : ADVENTURE</div><div><span class="logo">Sunlit Quest</span><span class="ver">'+VERSION+' '+EDITION+'</span></div><div class="dim">'+J("{英語|えいご}で{話|はな}して、{町|まち}を{進|すす}む{冒険|ぼうけん}")+'</div></div>'+
  '<div class="two tt2"><div class="ttleft"><div class="card"><div class="stage"><canvas id="cv" width="640" height="360" role="img" aria-label="'+(S.av?h(S.name||"自分のキャラクター")+"と Kai":"Kai")+'の絵"></canvas><div class="cap"><span class="tag">EPISODE '+E.no+'</span>'+h(E.title)+' ― '+J(E.ja)+(S.av&&S.name?'<br>★ '+h(S.name)+J("の{冒険|ぼうけん}"):"")+'</div></div></div>'+
  '<div class="row ttgo" style="justify-content:center">'+go+'</div>'+
  (WEB&&!EMB?'<p style="text-align:center"><a href="./" style="color:var(--acc2)">◀ Sunlit Path '+J("にもどる")+'</a></p>':"")+
- '</div><div>'+mysCard()+epsCard()+nameCard()+'<h2 style="margin-top:.6rem">⚙ '+J("{設定|せってい}（あとで ⚙ からも{変|か}えられます）")+'</h2>'+setCards()+tchCard()+'</div></div>'+
+ '</div><div>'+mysCard()+epsCard()+nameCard()+'<details class="tset"'+(T.tset==null?((window.innerWidth||900)<600?"":" open"):T.tset?" open":"")+' ontoggle="window.__TSET&&__TSET(this.open)"><summary>⚙ '+J("{会話|かいわ}のむずかしさ・{進|すす}み{方|かた}・{読|よ}み{上|あ}げ")+'<span class="dim sm">　'+J("あとで ⚙ からも{変|か}えられます")+'</span></summary>'+setCards()+tchCard()+'</details>'+'</div></div>'+
  '<div class="ttbot"><div class="row" style="justify-content:center">'+go+'</div></div>'+
  '<p class="dim sm" style="text-align:center">Sunlit Quest '+VERSION+' ／ '+J("{記録|きろく}は、{使|つか}っている{人|ひと}の iPad やスマホの{中|なか}だけに{残|のこ}ります。")+'</p>';}
 

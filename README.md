@@ -2,7 +2,7 @@
 
 An English learning web app for high-school students (Logic and Expression I), designed for students with physical and intellectual disabilities. Runs in the browser; no login and no data is sent to a server in this public version.
 
-- Version: v0.66 share
+- Version: v0.67 share
 - Levels: Junior high review (CEFR A1–A2), up to B1, and up to B2. C1–C2 are in preparation.
 - Dictionary: CEFR A1–A2 (2,557 words), B1 (2,325 words) and B2 (2,552 words)
 - Grammar focus: practice one grammar point at a time (present perfect, present perfect progressive). Each use (e.g. completion, experience, continuation) has its own lesson — meaning and form, model sentences (listen, read aloud, voice input, typing, handwriting), sentence building, a short check and your own sentence — followed by mixed practice, careful comparisons with similar grammar (past tense, present tense, been/gone, present progressive) and a final check with results for each use.
@@ -16,6 +16,7 @@ An English learning web app for high-school students (Logic and Expression I), d
 - v0.34: More cities in Italy (Milan, Florence, Venice, Naples, Parma) and Taiwan (Jiufen, Tainan, Kaohsiung, Taichung), each with its own tab. Local foods and souvenirs (e.g. prosciutto, shrimp crackers, pineapple cakes) are added for these countries. Directions now say how far to go (to the corner, for two blocks, until you see a traffic light) after each turn, and Kai suggests a bus, ferry or subway when a place is too far to walk.
 - v0.54 (school version): teachers can change a learner's nickname from the teacher page, for example when a real name was registered by mistake (tools/nameserver.gs).
 - Sunlit Quest v0.6.2: The review before "Continue" now shows katakana readings and Japanese translations, with buttons to hide them. The same buttons are on the walking conversations.
+- v0.67: Redesigned for phones in portrait: a one-line top bar, folded sections, and practice screens that use the whole height.
 - v0.66: The map is now written for learners ("Learning map"), and all four entrances on the home screen show their version.
 - v0.65: Learning map: what you learn at each stage (grade 5 to senior high) and where to find it in Sunlit Path — grammar steps, scenes, quest episodes and sounds — by grade or on one page.
 - v0.64: A Course of Study coverage page (elementary, junior high and senior high, in the order of the national curriculum, with links to MEXT). Added "I'd been ~ing", "It seems that ~" and "I saw him ~ing". Each app now shows its version next to its title.
